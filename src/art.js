@@ -3,7 +3,7 @@
 'use strict';
 const INK = '#0B2B33', PAPER = '#F4F8F3';
 const S = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
-const TC = { atom: '#7A4FBF', gas: '#F08A24', coal: '#5A626B', hydro: '#2C6FCB', wind: '#5BB5E8', sun: '#FFC629', batt: '#35A66B', bonus: '#9CC55A' };
+const TC = { atom: '#7A4FBF', gas: '#F08A24', coal: '#5A626B', hydro: '#2C6FCB', wind: '#5BB5E8', sun: '#FFC629', batt: '#35A66B', bonus: '#9CC55A', geo: '#E4412B', fuzio: '#C9A8FF' };
 
 /* Erőművek 80×80-as dobozban, a talpvonal y=72 */
 const SPR = {
@@ -91,6 +91,7 @@ function mapSvg() {
   }
   h += `<g class="wires" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round">${LINES.map(([a, b]) => `<path d="${wire(cityPos(a), cityPos(b))}"/>`).join('')}<path d="${wire(cityPos('szelfok'), FOREIGN)}"/><path d="${wire(cityPos('kagylopart'), FOREIGN)}"/></g>`;
   h += `<g transform="translate(${FOREIGN[0]} ${FOREIGN[1]})"><path d="M-30 26 V6 L0 -18 L30 6 V26Z" fill="#E4412B" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M3 -6 L-8 10 H0 L-4 22 L10 4 H2Z" fill="#FFC629" stroke="${INK}" stroke-width="2"/><text class="lbl" y="52" text-anchor="middle">${window.I18n.L('Külföld', 'Abroad')}</text></g>`;
+  h += '<g class="own" fill="none" stroke-linejoin="round" pointer-events="none"></g>'; // a saját ország kerete, minden szomszéd fölött
   for (const id in TILES) { const [x, y] = T0(id); h += `<g class="live" data-live="${id}" pointer-events="none"><g class="sky"></g>${city(...cityPos(id))}<g class="plants"></g><g class="tag"></g><g class="pop"></g></g>`; }
   return h + '<g class="fxlayer" pointer-events="none"></g></svg>';
 }
@@ -114,5 +115,7 @@ function skySvg(id, w) {
   if (w.wind >= 0.7) h += `<g class="gust" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M${x - 40} ${y - 62} h44 a8 8 0 1 0 -8 -9"/><path d="M${x - 26} ${y - 46} h56"/></g>`;
   return h;
 }
-window.Art = { INK, TC, SPR, sprite, eventArt, COIN, icon, mapSvg, plantsSvg, skySvg, TILES, cityPos, FOREIGN, wire, SPOTS, LANDC, shape };
+/* Nagyberuházások jelvényei a város mellett */
+const medals = (id, list) => { const [x, y] = T0(id); return list.map((pid, i) => { const [bg, g] = IC[window.Engine.project(pid).icon]; return `<g class="medal" transform="translate(${x - 40} ${y + 24 - i * 38})"><circle r="19" fill="${bg}" stroke="${INK}" stroke-width="3"/><g transform="translate(-12 -12) scale(.24)">${g}</g></g>`; }).join(''); };
+window.Art = { medals, INK, TC, SPR, sprite, eventArt, COIN, icon, mapSvg, plantsSvg, skySvg, TILES, cityPos, FOREIGN, wire, SPOTS, LANDC, shape };
 })();

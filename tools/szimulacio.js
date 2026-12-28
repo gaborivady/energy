@@ -15,6 +15,7 @@ function play(names, countries, rounds, seed) {
   while (s.phase !== 'end' && g++ < 999) {
     if (s.phase === 'setup' || s.phase === 'build') s.pl.forEach(p => E.botBuild(s, p.i));
     else if (s.phase === 'dispatch') s.pl.forEach(p => E.botDispatch(s, p.i));
+    else if (s.phase === 'auction') s.pl.forEach(p => E.botBid(s, p.i));
     else for (let k = 0; k < 10; k++) E.marketTick(s, all);
     E.advance(s);
   }

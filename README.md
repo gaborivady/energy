@@ -36,7 +36,7 @@ A gépek ajánlatai a piac nyitásakor azonnal látszanak, de az első 30 másod
 
 A győztes az, akinek a végén a legnagyobb a vagyona: **pénz + erőművek értéke − hitel + díjak**. Mindenki 250 tallérral és 80 MW igénnyel indul.
 
-Egy kör: **hírek** (igény, időjárás, üzemanyagárak, esemény) → **termelés** (atom, gáz, szén szabályozása) → **piac** (adás-vétel 0,50 és 1,00 tallér között) → **elszámolás és építés**.
+Egy kör: **hírek** (igény, időjárás, üzemanyagárak, esemény vagy döntési kártya) → **termelés** (atom, gáz, szén szabályozása) → **piac** (adás-vétel 0,50 és 1,50 tallér között) → **elszámolás** → minden harmadik körben **árverés** → **építés**.
 
 | Erőmű | MW | Ár | Üzemanyag/MW | Állítható körönként | Legfeljebb | Értékvesztés/kör |
 |---|---|---|---|---|---|---|
@@ -50,7 +50,20 @@ Egy kör: **hírek** (igény, időjárás, üzemanyagárak, esemény) → **term
 
 - Az azonos típusú erőművek egyre drágábbak (atom +5%, gáz és szén +8%, nap és akkumulátor +15%, szél +20%, víz +35% darabonként).
 - Új erőmű értéke az alapár 70%-a, utána körönként csökken, de 30% alá nem megy.
-- Külföld 1,00 tallérért ad és 0,20 tallérért vesz áramot.
+- Külföld 1,00 tallérért ad és 0,20 tallérért vesz áramot, de egy országnak körönként legfeljebb 10 MW-ot ad.
+- **Áramszünet:** ami az import után is hiányzik, MW-onként 1,50 tallérba kerül, és az ország elsötétül a térképen.
+- **Döntési kártyák** (3., 6., 9., 12., 15. kör): hét különböző kártya, mindenki titokban választ, a termelés lezárása után derül ki az eredmény.
+- **Árverés** (a 2., 5., 8., 11., 14. kör végén): zárt borítékos licit hat egyedi nagyberuházásra. Csak a győztes fizet, a legkisebb licit 20 tallér.
+
+| Nagyberuházás | Hatás | Értéke a vagyonban |
+|---|---|---|
+| Fúziós kísérleti erőmű | 25 MW körönként, üzemanyag nélkül | 60 |
+| Geotermikus mező | 15 MW megújuló körönként | 45 |
+| Hegyi víztározó | 60 MW tárolás | 40 |
+| Tenger alatti kábel | +40 MW import, +0,25 tallér/MW export | 40 |
+| Kutatóközpont | 15%-kal olcsóbb építés | 40 |
+| Okoshálózat | 40%-kal olcsóbb üzemanyag | 40 |
+
 - Hitel: 100 tallér, körönként 7 tallér kamat, legfeljebb 3 darab.
 - Négy díj a végén: Zöld nagydíj, A piac királya, Önellátó ország, Energiamix-díj.
 

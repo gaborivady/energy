@@ -32,7 +32,7 @@ const EN = {
     zoldpalyazat: ['Green grant', 'At the end of this round, solar, wind and hydro cost 20% less to build.'],
     akkuvasar: ['Battery sale', 'At the end of this round, batteries cost 40% less.'],
     epitoipar: ['Idle cranes', 'At the end of this round, everything costs 10% less to build.'],
-    hatar: ['Border bottleneck', 'Power from abroad costs 1.20 thalers this round. Buying from each other really pays off now.'],
+    hatar: ['Border bottleneck', 'Power from abroad costs 1.20 thalers this round, and only 5 MW per country can get through.'],
     exportlaz: ['Export fever', 'Buyers abroad pay 0.45 thalers for your surplus instead of 0.20.'],
     dugulas: ['Congested lines', 'Buyers abroad pay only 0.05 thalers for your surplus right now.'],
     donto: ['World Cup final', 'Everyone is in front of the TV. Demand rises by 6 MW.'],
@@ -42,10 +42,18 @@ const EN = {
     golya: ['Stork nest on the line', 'Conservationists give 15 thalers to the country in last place.'],
     nyiltnap: ['Power plant open day', 'Everyone gets 2 thalers for each different type of plant they own.'],
     kamat: ['Interest holiday', 'No interest is due this round.'],
+    d_vihar: ['Storm warning', 'A huge storm is coming. There is a 50% chance that it hits the continent.', 'Reinforce the lines (10 thalers)', 'Risk it: if it hits, I lose 20 MW'],
+    d_hacker: ['Hacker attack', 'Someone is attacking the control centres. There is a 50% chance that they get in.', 'Buy protection (10 thalers)', 'Risk it: if they get in, I lose 25 thalers'],
+    d_kozos: ['Shared power line', 'Together you can build a new line. It only gets built if at least two thirds of the countries join.', 'Join for 15 thalers: if it is built, I get 40', 'Stay out'],
+    d_kutat: ['Bold experiment', 'Your scientists want money for an experiment. Each country has its own 50% chance of success.', 'Pay 20 thalers: if it works, I get 45', 'Play it safe'],
+    d_kincs: ['Sunken gold ship', 'Treasure worth 60 thalers lies on the sea floor. Everyone who goes for it shares it equally.', 'Go for it (15 thalers)', 'Stay home'],
+    d_karban: ['Worn-out parts', 'Maintenance is due. If you put it off, each country has its own 1 in 3 chance of a breakdown.', 'Repair now: I lose 8 MW this round', 'Put it off: a breakdown costs 30 MW'],
+    d_zold: ['Climate treaty', 'For every signature, every country gets 4 thalers, even those that do not sign.', 'Sign it (10 thalers)', 'Do not sign'],
   },
-  awards: { zold: ['Green Grand Prize', 'Highest share of renewables in production'], piac: ['Market Champion', 'Most power traded between players'], onallo: ['Self-Sufficient Nation', 'Least power imported from abroad'], mix: ['Energy Mix Award', 'Most types of plant (batteries count too)'] },
+  projects: { fuzio: ['Experimental fusion plant', '25 MW every round, with no fuel.'], geo: ['Geothermal field', '15 MW of renewable power every round, in any weather.'], tarozo: ['Mountain reservoir', 'Stores up to 60 MW of surplus for rounds when you run short.'], kabel: ['Undersea cable', '40 MW more can reach you from abroad, and your surplus earns 0.25 thalers more per MW.'], kutato: ['Research centre', 'Every new plant costs you 15% less.'], halozat: ['Smart grid', 'Your fuel costs 40% less.'] },
+  awards: { zold: ['Green Grand Prize', 'Highest share of renewables in production'], piac: ['Market Champion', 'Most power traded between players'], onallo: ['Self-Sufficient Nation', 'Fewest imports and blackouts'], mix: ['Energy Mix Award', 'Most types of plant (batteries count too)'] },
   msg: { // a motor és a kapcsolat üzenetei; a gazda magyarul küldi, a fogadó fordítja
-    'Nincs ilyen játékos.': 'No such player.', 'Most nem állíthatod a termelést.': "You can't adjust production now.", 'Nincs ilyen erőmű.': 'No such plant.', 'Most nem építhetsz.': "You can't build now.",
+    'Nincs ilyen játékos.': 'No such player.', 'Most nem állíthatod a termelést.': "You can't adjust production now.", 'Nincs ilyen erőmű.': 'No such plant.', 'Most nem választhatsz.': "You can't choose now.", 'Most nincs árverés.': 'There is no auction now.', 'Ez a legkisebb licitnél is kevesebb.': 'This is below the minimum bid.', 'Most nem építhetsz.': "You can't build now.",
     'Nincs több alkalmas hely ehhez az erőműhöz.': 'There are no more suitable sites for this plant.', 'Nincs rá elég pénzed.': "You can't afford this.", 'Nincs mit visszavonni.': 'There is nothing to undo.',
     'Most nem kezelhetsz hitelt.': "You can't manage loans now.", 'Több hitelt nem adnak.': 'The bank will not lend you any more.', 'Nincs elég pénzed a törlesztéshez.': "You don't have enough money to repay the loan.",
     'Most zárva a piac.': 'The market is closed.', 'Nincs többleted vagy hiányod.': 'You have no surplus or shortage.', 'Ezt az ajánlatot már elvitték.': 'Someone has already taken this offer.',
@@ -58,7 +66,8 @@ const EN = {
 const live = (o, key, en) => { const hu = o[key]; Object.defineProperty(o, key, { get: () => lang === 'en' ? en : hu, enumerable: true }); };
 for (const t in E.TYPES) live(E.TYPES[t], 'name', EN.types[t]);
 for (const c of E.COUNTRIES) { live(c, 'name', EN.countries[c.id][0]); live(c, 'perk', EN.countries[c.id][1]); }
-for (const e of E.EVENTS) { live(e, 'name', EN.events[e.id][0]); live(e, 'text', EN.events[e.id][1]); }
+for (const e of E.EVENTS) { live(e, 'name', EN.events[e.id][0]); live(e, 'text', EN.events[e.id][1]); if (e.opt) { live(e.opt, 0, EN.events[e.id][2]); live(e.opt, 1, EN.events[e.id][3]); } }
+for (const x of E.PROJECTS) { live(x, 'name', EN.projects[x.id][0]); live(x, 'text', EN.projects[x.id][1]); }
 for (const s in E.STYLES) live(E.STYLES[s], 'name', EN.styles[s]);
 
 window.I18n = {

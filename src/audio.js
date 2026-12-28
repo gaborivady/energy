@@ -28,6 +28,7 @@ const FX = {
   good: t => [60, 64, 67, 72].forEach((n, i) => tone(n, t + i * 0.09, 0.35, 'triangle', 0.18)), bad: t => [60, 57, 53].forEach((n, i) => tone(n, t + i * 0.14, 0.4, 'triangle', 0.18)),
   round: t => { [55, 62, 67, 71].forEach((n, i) => tone(n, t + i * 0.05, 0.7, 'triangle', 0.12)); }, warn: t => { tone(81, t, 0.1, 'square', 0.06); tone(81, t + 0.16, 0.1, 'square', 0.06); },
   win: t => { [60, 64, 67, 72, 67, 72, 76, 79].forEach((n, i) => { tone(n, t + i * 0.13, 0.4, 'triangle', 0.22); tone(n - 12, t + i * 0.13, 0.4, 'square', 0.05); }); [72, 76, 79, 84].forEach(n => tone(n, t + 1.1, 1.6, 'triangle', 0.13)); },
+  dark: t => { tone(57, t, 1.1, 'sawtooth', 0.16, null, -30); tone(50, t + 0.05, 1.2, 'triangle', 0.3, null, -26); hiss(t, 0.3, 3000, 0.2); }, gavel: t => { [0, 0.22, 0.5].forEach(d => { hiss(t + d, 0.09, 900, 0.7, 'lowpass'); tone(48, t + d, 0.12, 'triangle', 0.35); }); },
   pop: t => tone(70, t, 0.1, 'sine', 0.25, null, 14),
   // erőművek építése
   b_atom: t => { tone(38, t, 0.9, 'sine', 0.4); tone(45, t + 0.1, 0.8, 'triangle', 0.2); hiss(t + 0.15, 0.9, 700, 0.12); }, b_gas: t => { hiss(t, 0.5, 500, 0.4, 'bandpass', 2200); tone(50, t, 0.3, 'triangle', 0.25); },

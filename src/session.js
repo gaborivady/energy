@@ -133,7 +133,7 @@ class Session {
     const mult = g.phase === 'setup' ? 2 : 1; this.deadline = this.doc.timer && g.phase !== 'end' ? now + this.doc.timer * 1000 * mult + (g.phase === 'dispatch' ? 6000 : 0) : 0;
     for (const p of g.pl) this.jobs[p.i] = now + 900 + Math.random() * 2600; this.nextTick = now + 1800; this.holdUntil = 0;
     if (g.phase === 'trade' && !g.noMarket && g.pl.some(p => this.auto(p) && p.pos) && g.pl.some(p => !this.auto(p) && !p.ready)) {
-      E.botOpen(g, p => this.auto(p)); this.holdUntil = now + THINK; if (this.deadline) this.deadline += THINK;
+      E.botOpen(g, p => this.auto(p)); this.holdUntil = now + THINK + (g.reveal ? 8000 : 0); if (this.deadline) this.deadline += THINK;
     }
   }
   tick() {
@@ -155,7 +155,7 @@ class Session {
       else if (this.holdUntil) { if (now >= this.holdUntil) { this.holdUntil = 0; this.nextTick = now + 1200; ch = true; } }
       else if (now > this.nextTick) { this.nextTick = now + PACE; const before = JSON.stringify([g.offers, g.trades.length, g.pl.map(p => p.ready)]); E.marketTick(g, p => this.auto(p), true); if (JSON.stringify([g.offers, g.trades.length, g.pl.map(p => p.ready)]) !== before) ch = true; }
     } else for (const p of g.pl) if (this.auto(p) && !p.ready && now > this.jobs[p.i]) {
-      if (g.phase === 'dispatch') E.botDispatch(g, p.i); else E.botBuild(g, p.i); p.ready = true; ch = true;
+      if (g.phase === 'dispatch') E.botDispatch(g, p.i); else if (g.phase === 'auction') E.botBid(g, p.i); else E.botBuild(g, p.i); p.ready = true; ch = true;
     }
     if (g.pl.every(p => p.ready)) {
       if (!this.allReadyAt) this.allReadyAt = now + (g.phase === 'trade' && g.trades.length ? 900 : 350);
