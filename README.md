@@ -1,0 +1,68 @@
+# Feszültség
+
+Körökre osztott, online energiapiaci társasjáték 1–6 főre, 13 éves kortól. Böngészőben fut, telefonon is. Egyetlen fájl az egész (`index.html`), szerver nem kell hozzá. Magyarul és angolul is játszható.
+
+> **High Voltage** is a turn-based online board game about running a country's power supply, for 1–6 players aged 13 and up. It runs in any modern browser, on phones too, in Hungarian and English. Pick your language on the start screen.
+
+![Játék közben](kepek/jatek.jpg)
+
+## Közzététel GitHub Pagesen
+
+1. A GitHubon hozz létre egy új, **Public** tárolót (New repository), például `feszultseg` néven.
+2. Az **Add file › Upload files** gombbal húzd be ennek a mappának a teljes tartalmát, majd **Commit changes**.
+3. **Settings › Pages**: a *Source* legyen *Deploy from a branch*, a *Branch* pedig `main` és `/ (root)`. **Save**.
+4. Pár perc múlva a játék itt él: `https://FELHASZNÁLÓNÉV.github.io/feszultseg/`
+
+## Online játék
+
+Aki szobát nyit, az a gazda. A többiek QR-kóddal, linkkel vagy a hatjegyű kóddal lépnek be, regisztráció nincs. Az üres helyeket gépi játékosok tölthetik be.
+
+- A játékosok böngészői két nyilvános, ingyenes MQTT-közvetítőn (HiveMQ, EMQX) keresztül üzennek egymásnak a 8884-es és a 8084-es porton. Elég, ha az egyik működik. Ezekre a szolgáltatásokra nincs rendelkezésre állási garancia.
+- Az üzenetek titkosítva mennek, a kulcs a szobakódból készül. Baráti játékhoz ez elég, bizalmas adatot viszont ne írj a névmezőbe.
+- Ha valaki 20 másodpercre eltűnik, gépi játékos helyettesíti, és ugyanazzal a kóddal visszatérhet. Ha a gazda tűnik el, körülbelül 15 másodperc múlva egy másik játékos gépe viszi tovább a játékot.
+- Saját közvetítő: írd át a `BROKERS` listát a `src/net.js` elején, és futtasd újra az összerakást.
+
+## Piac gépi játékosokkal
+
+A gépek ajánlatai a piac nyitásakor azonnal látszanak, de az első 30 másodpercben csak az emberek köthetnek üzletet. Utána a gépek 3 másodpercenként legfeljebb egy üzletet kötnek egymás közt vagy veletek. Ha minden ember lezárta a kereskedést, nem kell kivárni az időt. A két érték a `src/session.js` elején írható át (`THINK`, `PACE`).
+
+## Nyelv
+
+- A nyelv a kezdőképernyőn választható, játék közben pedig a felső sávban (számítógépen) vagy a **?** gomb alatt a szabályoknál (telefonon is) váltható.
+- Mindenki a saját nyelvén játszik, egy szobában is lehet magyar és angol játékos.
+- Első megnyitáskor a böngésző nyelve dönt. Link, amely mindig angolul nyílik meg: `…/feszultseg/?lang=en`, magyarul: `?lang=hu`.
+
+## Szabályok
+
+A győztes az, akinek a végén a legnagyobb a vagyona: **pénz + erőművek értéke − hitel + díjak**. Mindenki 250 tallérral és 80 MW igénnyel indul.
+
+Egy kör: **hírek** (igény, időjárás, üzemanyagárak, esemény) → **termelés** (atom, gáz, szén szabályozása) → **piac** (adás-vétel 0,50 és 1,00 tallér között) → **elszámolás és építés**.
+
+| Erőmű | MW | Ár | Üzemanyag/MW | Állítható körönként | Legfeljebb | Értékvesztés/kör |
+|---|---|---|---|---|---|---|
+| Atom | 20–100 | 450 | 0,15–0,25 | ±10 | 3 | 1% |
+| Gáz | 10–50 | 120 | 0,20–0,40 | ±25 | 4 | 3% |
+| Szén | 10–60 | 100 | 0,25–0,45 | ±15 | 3 | 5% |
+| Víz | 0–30, átlag 21 | 80 | – | – | 3 | 1% |
+| Szél | 0–20, átlag 12 | 50 | – | – | 5 | 3% |
+| Nap | 0–10, átlag 6 | 20 | – | – | 8 | 3% |
+| Akkumulátor | 20 tárolás | 40 | – | – | 4 | 4% |
+
+- Az azonos típusú erőművek egyre drágábbak (atom +5%, gáz és szén +8%, nap és akkumulátor +15%, szél +20%, víz +35% darabonként).
+- Új erőmű értéke az alapár 70%-a, utána körönként csökken, de 30% alá nem megy.
+- Külföld 1,00 tallérért ad és 0,20 tallérért vesz áramot.
+- Hitel: 100 tallér, körönként 7 tallér kamat, legfeljebb 3 darab.
+- Négy díj a végén: Zöld nagydíj, A piac királya, Önellátó ország, Energiamix-díj.
+
+## Fejlesztőknek
+
+- `src/engine.js`: szabályok, számok, események, gépi játékosok. **Az értékeket itt lehet átírni.**
+- `src/i18n.js`: az országok, erőművek és események angol szövegei. A felület szövegei a `src/ui.js`-ben állnak `L('magyar', 'English')` párokban.
+- `src/session.js`, `src/net.js`: online játék. `src/ui.js`, `src/art.js`, `src/audio.js`, `src/style.css`: felület, rajzok, hangok.
+- `node tools/build.js` újra összerakja az `index.html`-t. Csak Node kell hozzá, külső csomag nem.
+- `node tools/szimulacio.js 1500` gépi játékosokat játszat egymás ellen, és kiírja a stratégiák és országok győzelmi arányát. Szabálymódosítás után érdemes lefuttatni.
+
+## Felhasznált munkák
+
+- QR-kód: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), Kazuhiko Arase, MIT licenc.
+- Betűtípusok: Sansita és Signika, SIL Open Font License 1.1 (`src/fonts`).
