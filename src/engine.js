@@ -228,7 +228,7 @@ function resolve(s) { // a döntési kártya eredménye
 }
 function toTrade(s) {
   resolve(s);
-  s.phase = 'trade'; s.tick = 0; s.offers = []; s.trades = [];
+  s.phase = 'trade'; s.prep = false; s.tick = 0; s.offers = []; s.trades = [];
   for (const p of s.pl) { p.ownSupply = supply(s, p); p.pos = p.ownSupply - p.demand; p.ready = p.pos === 0; }
   const up = s.pl.some(p => p.pos > 0), dn = s.pl.some(p => p.pos < 0);
   s.noMarket = !(up && dn);
@@ -308,14 +308,14 @@ function act(s, i, a) {
       if (!p.loans || p.cash < RULES.loan) return 'Nincs elég pénzed a törlesztéshez.'; p.loans--; p.cash = r2(p.cash - RULES.loan); return null;
     }
     case 'offer': {
-      if (s.phase !== 'trade') return 'Most zárva a piac.';
+      if (s.phase !== 'trade') return 'Most zárva a piac.'; if (s.prep) return 'A piac még nem nyitott ki.';
       const side = p.pos > 0 ? 'sell' : p.pos < 0 ? 'buy' : null; if (!side) return 'Nincs többleted vagy hiányod.';
       const q = clamp(Math.round(+a.q || 0), 1, Math.abs(p.pos)), pr = r2(clamp(Math.round((+a.price || 0) * 20) / 20, RULES.minTrade, RULES.maxTrade));
       s.offers = s.offers.filter(o => o.i !== i); s.offers.push({ id: s.oid++, i, side, q, price: pr }); return null;
     }
     case 'cancel': s.offers = s.offers.filter(o => o.i !== i); return null;
     case 'take': {
-      if (s.phase !== 'trade') return 'Most zárva a piac.';
+      if (s.phase !== 'trade') return 'Most zárva a piac.'; if (s.prep) return 'A piac még nem nyitott ki.';
       const o = s.offers.find(q => q.id === a.id); if (!o || o.i === i) return 'Ezt az ajánlatot már elvitték.';
       const other = s.pl[o.i], seller = o.side === 'sell' ? other : p, buyer = o.side === 'sell' ? p : other;
       const q = Math.min(Math.round(+a.q || o.q), o.q, seller.pos, -buyer.pos); if (!(q > 0)) return o.side === 'sell' ? 'Csak akkor vehetsz, ha hiányod van.' : 'Csak akkor adhatsz el, ha többleted van.';
@@ -327,7 +327,7 @@ function act(s, i, a) {
       for (const z of [seller, buyer]) if (z.pos === 0) z.ready = true;
       return null;
     }
-    case 'ready': if (s.phase === 'end') return null; p.ready = a.on !== false; return null;
+    case 'ready': if (s.phase === 'end') return null; if (s.prep) return 'A piac még nem nyitott ki.'; p.ready = a.on !== false; return null;
   }
   return 'Ismeretlen lépés.';
 }

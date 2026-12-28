@@ -4,7 +4,7 @@
 'use strict';
 const E = window.Engine;
 const HB = 4000, AWAY = 20000, HOST_LOST = 14000;
-const THINK = 30000, PACE = 3000; // piac: ennyi ideig csak az emberek köthetnek üzletet, utána ilyen ütemben alkudoznak a gépek
+const THINK = 30000, PACE = 3000, PREP = 5000; // piac: ennyi ideig csak az emberek köthetnek üzletet, utána ilyen ütemben alkudoznak a gépek
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem('feszultseg.' + k)); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem('feszultseg.' + k, JSON.stringify(v)); } catch (e) {} },
@@ -40,7 +40,8 @@ class Session {
   get game() { return this.doc && this.doc.game; }
   get me() { return this.game ? this.game.pl.find(p => p.pid === this.pid) || null : null; }
   mySeat() { const s = this.doc && this.doc.seats; return s ? Object.keys(s).find(c => s[c].pid === this.pid) || null : null; }
-  stamp() { const n = Date.now(); this.doc.left = this.deadline ? Math.max(1, this.deadline - n) : 0; this.doc.hold = this.holdUntil ? Math.max(0, this.holdUntil - n) : 0; }
+  stamp() { const n = Date.now(); this.doc.left = this.deadline ? Math.max(1, this.deadline - n) : 0; this.doc.prep = this.prepUntil ? Math.max(1, this.prepUntil - n) : 0; this.doc.hold = this.holdUntil ? Math.max(0, this.holdUntil - n) : 0; }
+  prepMs() { return this.doc && this.doc.prep ? Math.max(0, this.doc.prep - (Date.now() - this.leftAt)) : 0; }
   holdMs() { return this.doc && this.doc.hold ? Math.max(0, this.doc.hold - (Date.now() - this.leftAt)) : 0; }
   leftMs() { return this.doc && this.doc.left ? Math.max(0, this.doc.left - (Date.now() - this.leftAt)) : null; }
 
@@ -131,9 +132,14 @@ class Session {
   enterPhase() {
     const g = this.game; this.jobs = {}; this.allReadyAt = 0; if (!g) return; const now = Date.now();
     const mult = g.phase === 'setup' ? 2 : 1; this.deadline = this.doc.timer && g.phase !== 'end' ? now + this.doc.timer * 1000 * mult + (g.phase === 'dispatch' ? 6000 : 0) : 0;
-    for (const p of g.pl) this.jobs[p.i] = now + 900 + Math.random() * 2600; this.nextTick = now + 1800; this.holdUntil = 0;
-    if (g.phase === 'trade' && !g.noMarket && g.pl.some(p => this.auto(p) && p.pos) && g.pl.some(p => !this.auto(p) && !p.ready)) {
-      E.botOpen(g, p => this.auto(p)); this.holdUntil = now + THINK + (g.reveal ? 8000 : 0); if (this.deadline) this.deadline += THINK;
+    for (const p of g.pl) this.jobs[p.i] = now + 900 + Math.random() * 2600; this.nextTick = now + 1800; this.holdUntil = 0; this.prepUntil = 0;
+    if (g.phase !== 'trade') return;
+    if (g.prep) { const t = PREP + (g.reveal ? 5000 : 0); this.prepUntil = now + t; if (this.deadline) this.deadline += t; } else this.openMarket();
+  }
+  openMarket() { // felkészülés után: a gépek ajánlatai megjelennek, és indul az emberek ideje
+    const g = this.game, now = Date.now();
+    if (!g.noMarket && g.pl.some(p => this.auto(p) && p.pos) && g.pl.some(p => !this.auto(p) && !p.ready)) {
+      E.botOpen(g, p => this.auto(p)); this.holdUntil = now + THINK; if (this.deadline) this.deadline += THINK;
     }
   }
   tick() {
@@ -149,6 +155,7 @@ class Session {
     const g = this.game; if (!g || g.phase === 'end') return; let ch = false;
     if (this.mode === 'online') for (const p of g.pl) if (p.pid && p.pid !== this.pid) { if (!this.seen[p.pid]) this.seen[p.pid] = this.seen[p.pid] === 0 ? 0 : now; const aw = now - this.seen[p.pid] > AWAY || this.seen[p.pid] === 0; if (aw !== p.away) { p.away = aw; ch = true; } }
     if (this.deadline && now > this.deadline + 1500) { for (const p of g.pl) if (!p.ready) { p.ready = true; ch = true; } }
+    if (this.prepUntil) { if (now < this.prepUntil) { if (ch) this.changed(); return; } this.prepUntil = 0; g.prep = false; this.openMarket(); return this.changed(); }
     if (g.phase === 'trade') {
       const humans = g.pl.some(p => !this.auto(p) && !p.ready);
       if (!humans) { this.holdUntil = 0; for (let k = 0; k < 12 && g.pl.some(p => !p.ready); k++) E.marketTick(g, p => this.auto(p)); ch = true; for (const p of g.pl) p.ready = true; }
@@ -159,7 +166,7 @@ class Session {
     }
     if (g.pl.every(p => p.ready)) {
       if (!this.allReadyAt) this.allReadyAt = now + (g.phase === 'trade' && g.trades.length ? 900 : 350);
-      if (now >= this.allReadyAt) { E.advance(g); this.enterPhase(); if (g.phase === 'end') this.deadline = 0; ch = true; }
+      if (now >= this.allReadyAt) { E.advance(g); if (g.phase === 'trade') g.prep = !g.noMarket && g.pl.some(p => !this.auto(p)); this.enterPhase(); if (g.phase === 'end') this.deadline = 0; ch = true; }
     } else this.allReadyAt = 0;
     if (ch) this.changed();
   }
