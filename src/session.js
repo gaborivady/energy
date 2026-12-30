@@ -4,7 +4,7 @@
 'use strict';
 const E = window.Engine;
 const HB = 4000, AWAY = 20000, HOST_LOST = 14000;
-const THINK = 30000, PACE = 3000, PREP = 5000; // piac: ennyi ideig csak az emberek köthetnek üzletet, utána ilyen ütemben alkudoznak a gépek
+const THINK = 30000, PACE = 3000, PREP = 15000; // piac: ennyi ideig csak az emberek köthetnek üzletet, utána ilyen ütemben alkudoznak a gépek
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem('feszultseg.' + k)); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem('feszultseg.' + k, JSON.stringify(v)); } catch (e) {} },
@@ -133,7 +133,7 @@ class Session {
     const g = this.game; this.jobs = {}; this.allReadyAt = 0; if (!g) return; const now = Date.now();
     const mult = g.phase === 'setup' ? 2 : 1; this.deadline = this.doc.timer && g.phase !== 'end' ? now + this.doc.timer * 1000 * mult + (g.phase === 'dispatch' ? 6000 : 0) : 0;
     for (const p of g.pl) this.jobs[p.i] = now + 900 + Math.random() * 2600; this.nextTick = now + 1800; this.holdUntil = 0; this.prepUntil = 0;
-    if (this.deadline && g.trades.length && (g.phase === 'auction' || (g.phase === 'build' && !g.sale))) this.deadline += 20000; // a piaci összefoglaló ideje
+    if (this.deadline && g.trades.length && (g.phase === 'auction' || (g.phase === 'build' && !g.sale))) this.deadline += 30000; // a piaci összefoglaló ideje
     if (g.phase !== 'trade') return;
     if (g.prep) { const t = PREP + (g.reveal ? 5000 : 0); this.prepUntil = now + t; if (this.deadline) this.deadline += t; } else this.openMarket();
   }
@@ -156,7 +156,7 @@ class Session {
     const g = this.game; if (!g || g.phase === 'end') return; let ch = false;
     if (this.mode === 'online') for (const p of g.pl) if (p.pid && p.pid !== this.pid) { if (!this.seen[p.pid]) this.seen[p.pid] = this.seen[p.pid] === 0 ? 0 : now; const aw = now - this.seen[p.pid] > AWAY || this.seen[p.pid] === 0; if (aw !== p.away) { p.away = aw; ch = true; } }
     if (this.deadline && now > this.deadline + 1500) { for (const p of g.pl) if (!p.ready) { p.ready = true; ch = true; } }
-    if (this.prepUntil) { if (now < this.prepUntil) { if (ch) this.changed(); return; } this.prepUntil = 0; g.prep = false; this.openMarket(); return this.changed(); }
+    if (this.prepUntil) { const go = g.pl.every(p => this.auto(p) || p.go); if (now < this.prepUntil && !go) { if (ch) this.changed(); return; } if (this.deadline) this.deadline -= Math.max(0, this.prepUntil - now); this.prepUntil = 0; g.prep = false; this.openMarket(); return this.changed(); }
     if (g.phase === 'trade') {
       const humans = g.pl.some(p => !this.auto(p) && !p.ready);
       if (!humans) { this.holdUntil = 0; for (let k = 0; k < 12 && g.pl.some(p => !p.ready); k++) E.marketTick(g, p => this.auto(p)); ch = true; for (const p of g.pl) p.ready = true; }

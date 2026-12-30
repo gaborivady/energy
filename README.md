@@ -24,9 +24,9 @@ Aki szobát nyit, az a gazda. A többiek QR-kóddal, linkkel vagy a hatjegyű k�
 
 ## Piac gépi játékosokkal
 
-A termelés lezárása után 5 másodperc felkészülés következik (döntési kártyánál 10, hogy az eredményt is el lehessen olvasni). A gépek ajánlatai a piac nyitásakor azonnal látszanak, de az első 30 másodpercben csak az emberek köthetnek üzletet. Utána a gépek 3 másodpercenként legfeljebb egy üzletet kötnek egymás közt vagy veletek. Ha minden ember lezárta a kereskedést, nem kell kivárni az időt. Az értékek a `src/session.js` elején írhatók át (`THINK`, `PACE`, a felkészülés pedig `PREP`).
+A termelés lezárása után 15 másodperc felkészülés következik (döntési kártyánál 20, hogy az eredményt is el lehessen olvasni). Ha minden ember megnyomta a „Kész vagyok” gombot, a piac azonnal nyit. A gépek ajánlatai a piac nyitásakor azonnal látszanak, de az első 30 másodpercben csak az emberek köthetnek üzletet. Utána a gépek 3 másodpercenként legfeljebb egy üzletet kötnek egymás közt vagy veletek. Ha minden ember lezárta a kereskedést, nem kell kivárni az időt. Az értékek a `src/session.js` elején írhatók át (`THINK`, `PACE`, a felkészülés pedig `PREP`).
 
-A kereskedés lezárása után egy összefoglaló mutatja folyamábrán és táblázatban, ki kinek, mennyi áramot, mennyiért adott el. 20 másodperc után magától bezárul, a Tovább gombbal hamarabb is. Ha a körben nem volt üzlet, kimarad.
+A kereskedés lezárása után egy összefoglaló mutatja folyamábrán és táblázatban, ki kinek, mennyi áramot, mennyiért adott el. 30 másodperc után magától bezárul, a Tovább gombbal hamarabb is. Ha a körben nem volt üzlet, kimarad.
 
 ## Nyelv
 

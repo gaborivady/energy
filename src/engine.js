@@ -234,7 +234,7 @@ function resolve(s) { // a döntési kártya eredménye
 function toTrade(s) {
   resolve(s);
   s.phase = 'trade'; s.prep = false; s.tick = 0; s.offers = []; s.trades = [];
-  for (const p of s.pl) { p.ownSupply = supply(s, p); p.pos = p.ownSupply - p.demand; p.ready = p.pos === 0; }
+  for (const p of s.pl) { p.ownSupply = supply(s, p); p.pos = p.ownSupply - p.demand; p.go = false; p.ready = p.pos === 0; }
   const up = s.pl.some(p => p.pos > 0), dn = s.pl.some(p => p.pos < 0);
   s.noMarket = !(up && dn);
 }
@@ -332,6 +332,7 @@ function act(s, i, a) {
       for (const z of [seller, buyer]) if (z.pos === 0) z.ready = true;
       return null;
     }
+    case 'go': if (s.phase === 'trade' && s.prep) p.go = true; return null; // kész a kereskedésre
     case 'ready': if (s.phase === 'end') return null; if (s.prep) return 'A piac még nem nyitott ki.'; p.ready = a.on !== false; return null;
   }
   return 'Ismeretlen lépés.';
