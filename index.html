@@ -3146,7 +3146,7 @@ class Session {
     const g = this.game; this.jobs = {}; this.allReadyAt = 0; if (!g) return; const now = Date.now();
     const mult = g.phase === 'setup' ? 2 : 1; this.deadline = this.doc.timer && g.phase !== 'end' ? now + this.doc.timer * 1000 * mult + (g.phase === 'dispatch' ? 6000 : 0) : 0;
     for (const p of g.pl) this.jobs[p.i] = now + 900 + Math.random() * 2600; this.nextTick = now + 1800; this.holdUntil = 0; this.prepUntil = 0;
-    if (this.deadline && g.trades.length && (g.phase === 'auction' || (g.phase === 'build' && !g.sale))) this.deadline += 20000; // a piaci összefoglaló ideje
+    if (this.deadline && g.trades.length && (g.phase === 'auction' || (g.phase === 'build' && !g.sale))) this.deadline += 30000; // a piaci összefoglaló ideje
     if (g.phase !== 'trade') return;
     if (g.prep) { const t = PREP + (g.reveal ? 5000 : 0); this.prepUntil = now + t; if (this.deadline) this.deadline += t; } else this.openMarket();
   }
@@ -3744,7 +3744,7 @@ function gifts(c, q) { // az ország megújuló adottsága és a mostani megúju
   return `<div class="gift">${A.icon('w_' + c.bonus)}<div><b>${L(`+10 MW ${SRC[c.bonus]()} minden körben`, `+10 MW of ${SRC[c.bonus]()} every round`)}</b><small>${L('Ez az ország adottsága, erőmű és jó idő sem kell hozzá.', 'This is the country\'s natural advantage. It needs no plant and no good weather.')}</small></div></div>${o ? `<p class="wx">${L('Megújuló termelés most:', 'Renewable output now:')} ${['hydro', 'wind', 'sun'].sort((a, b) => o[b] - o[a]).map(t => `<span>${A.icon('w_' + t)}${{ hydro: L('víz', 'hydro'), wind: L('szél', 'wind'), sun: L('nap', 'sun') }[t]} <b>${o[t]} MW</b></span>`).join('')}${o.therm ? `<span>${L('geotermikus', 'geothermal')} <b>${o.therm} MW</b></span>` : ''}${o.bio ? `<span>${L('biomassza', 'biomass')} <b>${o.bio} MW</b></span>` : ''}</p>` : ''}<div class="gift">${A.sprite(uniqT(c))}<div><b>${uniq(c)}</b></div></div>`;
 }
 /* Piaci összefoglaló: ki kinek, mennyit, mennyiért. Egy körben mindenki vagy elad, vagy vesz, ezért két oszlop elég. */
-const DEALS_SEC = 20;
+const DEALS_SEC = 30;
 function dealsBox(g, p, done) {
   const M = new Map(); for (const t of g.trades) { const k = t.from + '>' + t.to, o = M.get(k) || { from: t.from, to: t.to, q: 0, m: 0 }; o.q += t.q; o.m += t.q * t.price; M.set(k, o); }
   const F = [...M.values()].sort((a, b) => a.from - b.from || a.to - b.to), Q = F.reduce((a, f) => a + f.q, 0), T = F.reduce((a, f) => a + f.m, 0), N = g.trades.length;
