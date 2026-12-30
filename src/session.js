@@ -133,6 +133,7 @@ class Session {
     const g = this.game; this.jobs = {}; this.allReadyAt = 0; if (!g) return; const now = Date.now();
     const mult = g.phase === 'setup' ? 2 : 1; this.deadline = this.doc.timer && g.phase !== 'end' ? now + this.doc.timer * 1000 * mult + (g.phase === 'dispatch' ? 6000 : 0) : 0;
     for (const p of g.pl) this.jobs[p.i] = now + 900 + Math.random() * 2600; this.nextTick = now + 1800; this.holdUntil = 0; this.prepUntil = 0;
+    if (this.deadline && g.trades.length && (g.phase === 'auction' || (g.phase === 'build' && !g.sale))) this.deadline += 20000; // a piaci összefoglaló ideje
     if (g.phase !== 'trade') return;
     if (g.prep) { const t = PREP + (g.reveal ? 5000 : 0); this.prepUntil = now + t; if (this.deadline) this.deadline += t; } else this.openMarket();
   }

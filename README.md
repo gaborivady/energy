@@ -26,6 +26,8 @@ Aki szobát nyit, az a gazda. A többiek QR-kóddal, linkkel vagy a hatjegyű k�
 
 A termelés lezárása után 5 másodperc felkészülés következik (döntési kártyánál 10, hogy az eredményt is el lehessen olvasni). A gépek ajánlatai a piac nyitásakor azonnal látszanak, de az első 30 másodpercben csak az emberek köthetnek üzletet. Utána a gépek 3 másodpercenként legfeljebb egy üzletet kötnek egymás közt vagy veletek. Ha minden ember lezárta a kereskedést, nem kell kivárni az időt. Az értékek a `src/session.js` elején írhatók át (`THINK`, `PACE`, a felkészülés pedig `PREP`).
 
+A kereskedés lezárása után egy összefoglaló mutatja folyamábrán és táblázatban, ki kinek, mennyi áramot, mennyiért adott el. 20 másodperc után magától bezárul, a Tovább gombbal hamarabb is. Ha a körben nem volt üzlet, kimarad.
+
 ## Nyelv
 
 - A nyelv a kezdőképernyőn választható, játék közben pedig a felső sávban (számítógépen) vagy a **?** gomb alatt a szabályoknál (telefonon is) váltható.
@@ -47,8 +49,11 @@ Egy kör: **hírek** (igény, időjárás, üzemanyagárak, esemény vagy dönt�
 | Szél | 0–20, átlag 12 | 50 | – | – | 5 | 3% |
 | Nap | 0–10, átlag 6 | 20 | – | – | 8 | 3% |
 | Akkumulátor | 20 tárolás | 40 | – | – | 4 | 4% |
+| **Geotermikus** (csak hegyvidék) | mindig 15 | 70 | – | – | 3 | 3% |
+| **Biomassza** (csak síkság) | 10–30 | 75 | 0,15–0,25 | ±10 | 3 | 3% |
+| **Olaj** (csak tengerpart) | 0–40 | 50 | 0,30–0,50 | ±40 | 3 | 3% |
 
-- Az azonos típusú erőművek egyre drágábbak (atom +5%, gáz és szén +8%, nap és akkumulátor +15%, szél +20%, víz +35% darabonként).
+- Az azonos típusú erőművek egyre drágábbak (atom +5%, gáz és szén +8%, nap és akkumulátor +15%, szél +20%, víz +35%, geotermikus +35%, biomassza +30%, olaj +5% darabonként).
 - Új erőmű értéke az alapár 70%-a, utána körönként csökken, de 30% alá nem megy.
 - Külföld 1,00 tallérért ad és 0,20 tallérért vesz áramot, de egy országnak körönként legfeljebb 10 MW-ot ad.
 - **Áramszünet:** ami az import után is hiányzik, MW-onként 1,50 tallérba kerül, és az ország elsötétül a térképen.
@@ -58,7 +63,7 @@ Egy kör: **hírek** (igény, időjárás, üzemanyagárak, esemény vagy dönt�
 | Nagyberuházás | Hatás | Értéke a vagyonban |
 |---|---|---|
 | Fúziós kísérleti erőmű | 25 MW körönként, üzemanyag nélkül | 60 |
-| Geotermikus mező | 15 MW megújuló körönként | 45 |
+| Árapály-erőmű | 15 MW megújuló körönként | 45 |
 | Hegyi víztározó | 60 MW tárolás | 40 |
 | Tenger alatti kábel | +40 MW import, +0,25 tallér/MW export | 40 |
 | Kutatóközpont | 15%-kal olcsóbb építés | 40 |

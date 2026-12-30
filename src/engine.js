@@ -7,13 +7,17 @@ const TYPES = {
   atom:  { name: 'Atomerőmű',    min: 20, max: 100, start: 80, ramp: 10, cost: 450, fuel: [0.15, 0.25], esc: 0.05, limit: 3, dep: 0.010, thermal: true },
   gas:   { name: 'Gázerőmű',     min: 10, max: 50,  start: 40, ramp: 25, cost: 120, fuel: [0.20, 0.40], esc: 0.08, limit: 4, dep: 0.030, thermal: true },
   coal:  { name: 'Szénerőmű',    min: 10, max: 60,  start: 48, ramp: 15, cost: 100, fuel: [0.25, 0.45], esc: 0.08, limit: 3, dep: 0.05, thermal: true },
+  // tájegységhez kötött erőművek: csak az ilyen földrajzú országok építhetik
+  therm: { name: 'Geotermikus erőmű', land: 'mountain', min: 15, max: 15, avg: 1, cost: 70, esc: 0.35, limit: 3, dep: 0.03 },
+  bio:   { name: 'Biomassza-erőmű', land: 'plain', min: 10, max: 30, start: 25, ramp: 10, cost: 75, fuel: [0.15, 0.25], esc: 0.30, limit: 3, dep: 0.03, thermal: true, green: true },
+  oil:   { name: 'Olajerőmű', land: 'coast', min: 0, max: 40, start: 20, ramp: 40, cost: 50, fuel: [0.30, 0.50], esc: 0.05, limit: 3, dep: 0.03, thermal: true },
   sun:   { name: 'Naperőmű',     min: 2,  max: 10,  avg: 0.55, cost: 20,  esc: 0.15, limit: 8, dep: 0.030 },
   wind:  { name: 'Szélerőmű',    min: 2,  max: 20,  avg: 0.60, cost: 50,  esc: 0.20, limit: 5,  dep: 0.030 },
   hydro: { name: 'Vízerőmű',     min: 5,  max: 30,  avg: 0.70, cost: 80,  esc: 0.35, limit: 3,  dep: 0.010 },
   batt:  { name: 'Akkumulátor',  min: 0,  max: 20,  cost: 40,  esc: 0.15, limit: 4,  dep: 0.040 },
 };
-const ORDER = ['atom', 'gas', 'coal', 'hydro', 'wind', 'sun', 'batt'];
-const THERMAL = ['atom', 'gas', 'coal'];
+const ORDER = ['therm', 'bio', 'oil', 'atom', 'gas', 'coal', 'hydro', 'wind', 'sun', 'batt'];
+const THERMAL = ['atom', 'gas', 'coal', 'bio', 'oil'];
 const RENEW = ['sun', 'wind', 'hydro'];
 
 const COUNTRIES = [
@@ -37,7 +41,7 @@ const DEMAND_DECK = [-20, -10, -5, 0, 5, 10, 15, 20, 25, 30];
 /* Egyedi nagyberuházások: minden harmadik körben árverés, zárt borítékos licittel. worth = állandó értéke a vagyonban */
 const PROJECTS = [
   { id: 'fuzio',   icon: 'atom',  name: 'Fúziós kísérleti erőmű', text: 'Minden körben 25 MW, üzemanyag nélkül.', mw: 25, worth: 60 },
-  { id: 'geo',     icon: 'gas',   name: 'Geotermikus mező', text: 'Minden körben 15 MW megújuló energia, bármilyen időben.', mw: 15, green: true, worth: 45 },
+  { id: 'geo',     icon: 'wind',  name: 'Árapály-erőmű', text: 'Minden körben 15 MW megújuló energia, bármilyen időben.', mw: 15, green: true, worth: 45 },
   { id: 'tarozo',  icon: 'drop',  name: 'Hegyi víztározó', text: '60 MW többletet tud eltenni a hiányos körökre.', store: 60, worth: 40 },
   { id: 'kabel',   icon: 'plug',  name: 'Tenger alatti kábel', text: 'Külföldről 40 MW-tal több jöhet hozzád, és a többletedért 0,25 tallérral többet fizetnek.', cap: 40, exp: 0.25, worth: 40 },
   { id: 'kutato',  icon: 'crane', name: 'Kutatóközpont', text: 'Minden új erőmű 15%-kal olcsóbb neked.', build: 0.85, worth: 40 },
@@ -64,11 +68,11 @@ const EVENTS = [
   { id: 'tanker',    icon: 'gas',   name: 'Megérkezett a gáztanker',text: 'Bőséges a kínálat, a gáz olcsóbb.', f: { gas: -0.1 } },
   { id: 'sztrajk',   icon: 'coal',  name: 'Bányászsztrájk',         text: 'Fogy a készlet, a szén megdrágul.', f: { coal: 0.1 } },
   { id: 'szenvonat', icon: 'coal',  name: 'Teli szénvonatok',       text: 'Túlkínálat van szénből, olcsóbb lett.', f: { coal: -0.1 } },
-  { id: 'karbon',    icon: 'leaf',  name: 'Karbonadó',              text: 'A szén- és gázerőművek üzemanyaga 0,05-dal drágul.', f: { coal: 0.05, gas: 0.05 } },
+  { id: 'karbon',    icon: 'leaf',  name: 'Karbonadó',              text: 'A szén, a gáz és az olaj 0,05-dal drágul.', f: { coal: 0.05, gas: 0.05, oil: 0.05 } },
   { id: 'futoelem',  icon: 'atom',  name: 'Új fűtőelemek',          text: 'Az atomerőművek üzemanyaga 0,05-dal olcsóbb.', f: { atom: -0.05 } },
-  { id: 'zoldpalyazat', icon: 'leaf', name: 'Zöld pályázat',        text: 'A kör végén a nap-, szél- és vízerőművek 20%-kal olcsóbban épülnek.', b: { sun: 0.8, wind: 0.8, hydro: 0.8 } },
+  { id: 'zoldpalyazat', icon: 'leaf', name: 'Zöld pályázat',        text: 'A kör végén minden megújuló erőmű 20%-kal olcsóbban épül.', b: { sun: 0.8, wind: 0.8, hydro: 0.8, therm: 0.8, bio: 0.8 } },
   { id: 'akkuvasar', icon: 'batt',  name: 'Akkumulátorvásár',       text: 'A kör végén az akkumulátor 40%-kal olcsóbb.', b: { batt: 0.6 } },
-  { id: 'epitoipar', icon: 'crane', name: 'Ráérnek a daruk',        text: 'A kör végén minden új erőmű 10%-kal olcsóbb.', b: { atom: 0.9, gas: 0.9, coal: 0.9, sun: 0.9, wind: 0.9, hydro: 0.9, batt: 0.9 } },
+  { id: 'epitoipar', icon: 'crane', name: 'Ráérnek a daruk',        text: 'A kör végén minden új erőmű 10%-kal olcsóbb.', b: { atom: 0.9, gas: 0.9, coal: 0.9, sun: 0.9, wind: 0.9, hydro: 0.9, batt: 0.9, therm: 0.9, bio: 0.9, oil: 0.9 } },
   { id: 'hatar',     icon: 'plug',  name: 'Szűk a határkeresztező',  text: 'A külföldi áram ebben a körben 1,2 tallér. Ráadásul legfeljebb 5 MW fér át országonként.', imp: 1.2, cap: 5 },
   { id: 'exportlaz', icon: 'plug',  name: 'Exportláz',              text: 'Külföld 0,45 tallért fizet a többletért 0,2 helyett.', exp: 0.45 },
   { id: 'dugulas',   icon: 'plug',  name: 'Dugó a vezetékeken',     text: 'Külföld most csak 0,05 tallért fizet a többletért.', exp: 0.05 },
@@ -100,6 +104,7 @@ function rnd(s) { // mulberry32, az állapot a játékállásban van
 function shuffle(s, a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd(s) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function draw(s, holder, key, src) { if (!holder[key] || !holder[key].length) holder[key] = shuffle(s, src); return holder[key].pop(); }
 const country = id => COUNTRIES.find(c => c.id === id);
+const canBuild = (p, t) => !TYPES[t].land || TYPES[t].land === country(p.c).land;
 const count = (p, t) => p.plants.reduce((n, x) => n + (x.t === t ? 1 : 0), 0);
 const active = p => p.plants.filter(x => !x.isNew);
 const eventOf = s => EVENTS.find(e => e.id === s.event) || null;
@@ -107,9 +112,9 @@ const eventOf = s => EVENTS.find(e => e.id === s.event) || null;
 /* ---------- Új játék ---------- */
 function create({ players, rounds, seed, timer }) {
   const s = {
-    v: 2, rng: (seed || Math.floor(Math.random() * 2 ** 31)) | 0, rounds, timer: timer || 0,
+    v: 3, rng: (seed || Math.floor(Math.random() * 2 ** 31)) | 0, rounds, timer: timer || 0,
     phase: 'setup', round: 0, event: null, seen: [], eventDeck: [], eventTarget: null,
-    base: { atom: 0.2, gas: 0.3, coal: 0.35 }, fuel: { atom: 0.2, gas: 0.3, coal: 0.35 },
+    base: { atom: 0.2, gas: 0.3, coal: 0.35, bio: 0.2, oil: 0.4 }, fuel: { atom: 0.2, gas: 0.3, coal: 0.35, bio: 0.2, oil: 0.4 },
     imp: RULES.importPrice, exp: RULES.exportPrice,
     offers: [], oid: 1, xid: 1, tick: 0, trades: [], pl: [], nxt: null, awards: null, dDeck: [], lots: [], lot: null, sale: null, reveal: null,
   };
@@ -161,12 +166,12 @@ const impCap = (s, p) => ((eventOf(s) || {}).cap || RULES.importCap) + perk(p, '
 const expPrice = (s, p) => r2(s.exp + perk(p, 'exp'));
 const fuelPrice = (s, p, t) => s.fuel[t] * mult(p, 'fuel');
 function breakdown(s, p) {
-  const o = { atom: 0, gas: 0, coal: 0, sun: renewOutput(s, p, 'sun'), wind: renewOutput(s, p, 'wind'), hydro: renewOutput(s, p, 'hydro') };
+  const o = { atom: 0, gas: 0, coal: 0, bio: 0, oil: 0, therm: active(p).filter(x => x.t === 'therm').length * TYPES.therm.max, sun: renewOutput(s, p, 'sun'), wind: renewOutput(s, p, 'wind'), hydro: renewOutput(s, p, 'hydro') };
   for (const x of active(p)) if (TYPES[x.t].thermal) o[x.t] += x.lvl;
   o.bonus = RULES.bonusMW; o.lost = p.lost; o.geo = perk(p, 'mw', x => x.green); o.fuzio = perk(p, 'mw', x => !x.green);
   return o;
 }
-function supply(s, p) { const o = breakdown(s, p); return Math.max(0, o.atom + o.gas + o.coal + o.sun + o.wind + o.hydro + o.bonus + o.geo + o.fuzio - o.lost); }
+function supply(s, p) { const o = breakdown(s, p); return Math.max(0, o.atom + o.gas + o.coal + o.bio + o.oil + o.therm + o.sun + o.wind + o.hydro + o.bonus + o.geo + o.fuzio - o.lost); }
 function fuelCost(s, p) { return r2(active(p).reduce((a, x) => a + (TYPES[x.t].thermal ? x.lvl * fuelPrice(s, p, x.t) : 0), 0)); }
 const battCap = p => active(p).filter(x => x.t === 'batt').length * TYPES.batt.max + perk(p, 'store');
 function range(x) { const T = TYPES[x.t]; return [Math.max(T.min, x.base - T.ramp), Math.min(T.max, x.base + T.ramp)]; }
@@ -246,8 +251,8 @@ function settle(s) {
     R.profit = r2(R.revenue - R.fuel + R.sold - R.bought - R.imp - R.dark + R.exp - R.interest + R.gift);
     R.gen = p.ownSupply; R.demand = p.demand;
     p.cash = r2(p.cash + R.profit); p.report = R; p.dark = R.darkMW;
-    const ren = o.sun + o.wind + o.hydro + o.bonus + o.geo;
-    p.st.renew += ren; p.st.gen += ren + o.atom + o.gas + o.coal + o.fuzio; p.st.traded += R.soldMW + R.boughtMW; p.st.imported += R.impMW + R.darkMW; p.st.exported += R.expMW;
+    const ren = o.sun + o.wind + o.hydro + o.therm + o.bio + o.bonus + o.geo;
+    p.st.renew += ren; p.st.gen += ren + o.atom + o.gas + o.coal + o.oil + o.fuzio; p.st.traded += R.soldMW + R.boughtMW; p.st.imported += R.impMW + R.darkMW; p.st.exported += R.expMW;
     p.hist.push(total(p)); p.ready = false;
   }
   s.offers = [];
@@ -292,7 +297,7 @@ function act(s, i, a) {
     }
     case 'buy': {
       if (s.phase !== 'setup' && s.phase !== 'build' || p.ready) return 'Most nem építhetsz.';
-      const T = TYPES[a.t]; if (!T) return 'Nincs ilyen erőmű.';
+      const T = TYPES[a.t]; if (!T) return 'Nincs ilyen erőmű.'; if (!canBuild(p, a.t)) return 'Ez az erőmű a te országodban nem építhető.';
       if (count(p, a.t) >= T.limit) return 'Nincs több alkalmas hely ehhez az erőműhöz.';
       const c = price(s, p, a.t); if (c > p.cash) return 'Nincs rá elég pénzed.';
       p.cash = r2(p.cash - c); p.plants.push({ id: s.xid++, t: a.t, lvl: T.start || 0, base: T.start || 0, age: 0, isNew: true, paid: c }); return null;
@@ -345,7 +350,7 @@ function estimate(cnt, demand, fuel, exv) { // egy kör várható eredménye ado
   for (const t of THERMAL) for (let k = 0; k < cnt[t]; k++) th.push(t);
   th.sort((a, b) => fuel[a] - fuel[b]);
   for (const w of SCEN) {
-    let need = demand - RULES.bonusMW, cost = 0;
+    let need = demand - RULES.bonusMW - cnt.therm * TYPES.therm.max, cost = 0;
     for (const t of RENEW) need -= cnt[t] * TYPES[t].max * w[t];
     let room = need; for (const t of th) room -= TYPES[t].min;
     for (const t of th) { const T = TYPES[t]; let l = T.min; const up = Math.max(0, fuel[t] < exv ? T.max - T.min : Math.min(T.max - T.min, room)); l += up; room -= up; if (t === 'atom') l = Math.max(l, 70); need -= l; cost += l * fuel[t]; }
@@ -355,9 +360,9 @@ function estimate(cnt, demand, fuel, exv) { // egy kör várható eredménye ado
   return (sum + Math.min(ss, sb) * (0.88 - exv)) / SCEN.length;
 }
 const STYLES = {
-  zold:    { name: 'zöldenergia-párti', like: { sun: 1.35, wind: 1.35, hydro: 1.35, batt: 1.2, gas: 0.8, coal: 0.4, atom: 0.6 } },
+  zold:    { name: 'zöldenergia-párti', like: { sun: 1.35, wind: 1.35, hydro: 1.35, therm: 1.35, bio: 1.35, oil: 0.4, batt: 1.2, gas: 0.8, coal: 0.4, atom: 0.6 } },
   atom:    { name: 'atomhívő',          like: { atom: 5, batt: 0.9 } },
-  keresk:  { name: 'kereskedő',         like: { gas: 1.6, coal: 1.1, batt: 1.1, wind: 1.1 } },
+  keresk:  { name: 'kereskedő',         like: { gas: 1.6, oil: 1.4, coal: 1.1, batt: 1.1, wind: 1.1 } },
   vegyes:  { name: 'óvatos portfólióépítő', like: {} },
 };
 function botBuild(s, i, noise) {
@@ -373,6 +378,7 @@ function botBuild(s, i, noise) {
     const exv = 0.2 + 0.4 * (up + dn ? dn / (up + dn) : 0.4);
     const cur = estimate(cnt, dem, s.base, exv); let best = null, save = false;
     for (const t of ORDER) {
+      if (!canBuild(p, t)) continue;
       if (only && !only.includes(t)) continue;
       if (cnt[t] >= TYPES[t].limit) continue;
       const c = price(s, p, t); const T = TYPES[t];
@@ -396,7 +402,7 @@ function botBuild(s, i, noise) {
 }
 function suggest(s, i, extra) { // olcsóbb erőmű előre, a saját igényig (+ extra) töltve
   const p = s.pl[i], th = active(p).filter(x => TYPES[x.t].thermal), m = {};
-  const o = breakdown(s, p); let need = p.demand + (extra || 0) - (o.sun + o.wind + o.hydro + o.bonus + o.geo + o.fuzio - o.lost);
+  const o = breakdown(s, p); let need = p.demand + (extra || 0) - (o.sun + o.wind + o.hydro + o.therm + o.bonus + o.geo + o.fuzio - o.lost);
   for (const x of th) { m[x.id] = range(x)[0]; need -= m[x.id]; }
   for (const x of th.slice().sort((a, b) => s.fuel[a.t] - s.fuel[b.t])) {
     const [lo, hi] = range(x), up = fuelPrice(s, p, x.t) < expPrice(s, p) ? hi - lo : clamp(need, 0, hi - lo); m[x.id] = lo + up; need -= up;
@@ -451,6 +457,6 @@ function marketTick(s, isBot, oneDeal) { // oneDeal: lépésenként legfeljebb e
   for (const i of shuffle(s, s.pl.map(p => p.i))) if (isBot(s.pl[i])) { botTick(s, i); if (oneDeal && s.trades.length > n) break; }
 }
 
-const API = { PROJECTS, project, perk, impCap, expPrice, fuelPrice, urgent, botChoose, botBid, TYPES, ORDER, THERMAL, RENEW, COUNTRIES, RULES, EVENTS, STYLES, create, act, advance, startRound, forecast, breakdown, supply, fuelCost, battCap, range, plantValue, portfolio, total, price, count, active, country, eventOf, ranking, suggest, botBuild, botDispatch, botOpen, marketTick, clamp, r2 };
+const API = { canBuild, PROJECTS, project, perk, impCap, expPrice, fuelPrice, urgent, botChoose, botBid, TYPES, ORDER, THERMAL, RENEW, COUNTRIES, RULES, EVENTS, STYLES, create, act, advance, startRound, forecast, breakdown, supply, fuelCost, battCap, range, plantValue, portfolio, total, price, count, active, country, eventOf, ranking, suggest, botBuild, botDispatch, botOpen, marketTick, clamp, r2 };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.Engine = API;
 })(typeof window !== 'undefined' ? window : globalThis);

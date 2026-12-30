@@ -34,6 +34,7 @@ const FX = {
   b_atom: t => { tone(38, t, 0.9, 'sine', 0.4); tone(45, t + 0.1, 0.8, 'triangle', 0.2); hiss(t + 0.15, 0.9, 700, 0.12); }, b_gas: t => { hiss(t, 0.5, 500, 0.4, 'bandpass', 2200); tone(50, t, 0.3, 'triangle', 0.25); },
   b_coal: t => { [0, 0.09, 0.2, 0.26].forEach(d => hiss(t + d, 0.1, 380, 0.6, 'lowpass')); }, b_hydro: t => { hiss(t, 0.9, 1400, 0.2, 'bandpass', 500); [79, 74, 77].forEach((n, i) => tone(n, t + i * 0.1, 0.16, 'sine', 0.15, null, 5)); },
   b_wind: t => { hiss(t, 0.45, 400, 0.35, 'bandpass', 1300); hiss(t + 0.35, 0.5, 400, 0.3, 'bandpass', 1300); }, b_sun: t => [84, 88, 91, 96].forEach((n, i) => tone(n, t + i * 0.06, 0.35, 'sine', 0.12)),
+  b_therm: t => { tone(36, t, 0.8, 'sine', 0.4); hiss(t + 0.2, 0.9, 1800, 0.22, 'bandpass', 4200); }, b_bio: t => { [0, 0.1, 0.24].forEach(d => hiss(t + d, 0.12, 2400, 0.25)); [64, 67, 71].forEach((n, i) => tone(n, t + 0.1 + i * 0.09, 0.3, 'triangle', 0.16)); }, b_oil: t => { [0, 0.22, 0.44].forEach((d, i) => tone(52 - i * 3, t + d, 0.26, 'sine', 0.35, null, 9)); hiss(t, 0.6, 300, 0.3, 'lowpass'); },
   b_batt: t => { tone(48, t, 0.5, 'sawtooth', 0.08, null, 24); tone(84, t + 0.45, 0.2, 'square', 0.06); },
 };
 /* Halk aláfestés: négyütemes akkordkör, véletlen pentaton dallammal */

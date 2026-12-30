@@ -3,7 +3,7 @@
 'use strict';
 const INK = '#0B2B33', PAPER = '#F4F8F3';
 const S = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
-const TC = { atom: '#7A4FBF', gas: '#F08A24', coal: '#5A626B', hydro: '#2C6FCB', wind: '#5BB5E8', sun: '#FFC629', batt: '#35A66B', bonus: '#9CC55A', geo: '#E4412B', fuzio: '#C9A8FF' };
+const TC = { atom: '#7A4FBF', gas: '#F08A24', coal: '#5A626B', hydro: '#2C6FCB', wind: '#5BB5E8', sun: '#FFC629', batt: '#35A66B', therm: '#D9478F', bio: '#6E9B1F', oil: '#8A5A2B', bonus: '#9CC55A', geo: '#E4412B', fuzio: '#C9A8FF' };
 
 /* Erőművek 80×80-as dobozban, a talpvonal y=72 */
 const SPR = {
@@ -22,6 +22,13 @@ const SPR = {
   wind: `<path d="M37 72 L39 32 H41 L43 72Z" fill="#fff" ${S}/><g class="rotor"><g><path d="M40 30 Q47 14 40 1 Q34 14 40 30Z" fill="${TC.wind}" ${S}/></g><g transform="rotate(120 40 30)"><path d="M40 30 Q47 14 40 1 Q34 14 40 30Z" fill="${TC.wind}" ${S}/></g><g transform="rotate(240 40 30)"><path d="M40 30 Q47 14 40 1 Q34 14 40 30Z" fill="${TC.wind}" ${S}/></g></g><circle cx="40" cy="30" r="4" fill="${INK}"/>`,
   sun: `<path d="M38 72 V54 M26 72 H52" ${S} fill="none"/><path d="M8 58 L20 30 H70 L62 58Z" fill="#23508F" ${S}/><path d="M24 58 L34 30 M42 58 L50 30 M13 45 H67" stroke="#9CC9F5" stroke-width="2" fill="none"/>
     <path class="glint" d="M14 56 L25 31 H32 L21 56Z" fill="#fff" opacity=".75"/><circle cx="62" cy="16" r="8" fill="${TC.sun}" ${S}/>`,
+  therm: `<g class="steam"><circle cx="26" cy="18" r="7" fill="#fff" ${S}/><circle cx="37" cy="10" r="8" fill="#fff" ${S}/></g>
+    <path d="M18 72 L22 30 H34 L38 72Z" fill="#F9D3E4" ${S}/><path d="M20.500 44 H35.500 M19.500 56 H36.500" ${S}/><path d="M38 60 H46" ${S} style="stroke-width:6"/><path d="M44 72 V48 Q58 36 72 48 V72Z" fill="${TC.therm}" ${S}/>
+    <path class="flick" d="M52 66 q-4 -5 0 -9 M58 66 q-4 -5 0 -9 M64 66 q-4 -5 0 -9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  bio: `<g class="steam"><circle cx="63" cy="14" r="6" fill="#DDEBC2" ${S}/><circle cx="70" cy="7" r="5" fill="#DDEBC2" ${S}/></g><path d="M56 72 V22 H67 V72Z" fill="#fff" ${S}/><path d="M56 32 H67" stroke="${TC.bio}" stroke-width="6"/>
+    <path d="M10 72 V42 L32 28 L54 42 V72Z" fill="${TC.bio}" ${S}/><path d="M32 66 V50 M32 58 Q20 58 20 47 Q32 47 32 58 M32 53 Q43 53 43 43 Q32 43 32 53" fill="#DDF0B8" ${S} style="stroke-width:2.400"/>`,
+  oil: `<path d="M8 72 H72" ${S}/><path d="M28 72 L38 34 L48 72 M32 58 H44" fill="none" ${S}/><g class="pump"><path d="M16 38 L60 26" stroke="${TC.oil}" stroke-width="7" stroke-linecap="round"/><path d="M12 30 Q6 40 14 50 L20 34Z" fill="#E4412B" ${S}/><circle cx="60" cy="27" r="7" fill="${TC.oil}" ${S}/></g><circle cx="38" cy="33" r="4" fill="${INK}"/>
+    <path d="M56 72 V54 H74 V72Z" fill="#2B3238" ${S}/><path d="M56 60 H74 M56 66 H74" stroke="#8D949B" stroke-width="2"/>`,
   batt: `<path d="M22 24 H32 V17 H22Z M48 24 H58 V17 H48Z" fill="${INK}"/><rect x="12" y="24" width="56" height="48" rx="6" fill="#E3F3E8" ${S}/><rect class="level" x="17" y="42" width="46" height="25" rx="2" fill="${TC.batt}"/>
     <path d="M43 31 L31 50 H40 L36 65 L50 45 H41Z" fill="#FFC629" ${S}/>`,
 };
@@ -77,7 +84,7 @@ const decor = {
   plain: (x, y) => [-84, -58, 70, 96].map((b, i) => `<path d="M${x - 118 + i * 9} ${y + b} q30 -9 60 0 t60 0 t60 0 t44 0" fill="none" stroke="#93A63C" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 15"/>`).join(''),
   coast: (x, y) => [[-34, -56], [112, -58]].map(([a, b]) => `<g transform="translate(${x + a} ${y + b})"><path d="M0 22 Q4 4 0 -8" fill="none" stroke="#8A6A2E" stroke-width="5" stroke-linecap="round"/><path d="M0 -8 q-16 -12 -26 2 q14 -4 26 -2 q-6 -18 8 -22 q-2 10 -8 22 q18 -12 26 4 q-14 -6 -26 -4z" fill="#2F9E64"/></g>`).join(''),
 };
-const SPOTS = { atom: [-90, 34], gas: [-92, 100], coal: [-28, 102], hydro: [100, 30], wind: [-92, -30], sun: [42, 102], batt: [102, 98] };
+const SPOTS = { atom: [-90, 34], gas: [-104, 98], coal: [-54, 102], therm: [-2, 104], bio: [-2, 104], oil: [-2, 104], hydro: [100, 30], wind: [-92, -30], sun: [50, 102], batt: [104, 98] };
 const city = (x, y) => `<g class="city" transform="translate(${x} ${y})"><path d="M-30 26 V-4 H-14 V26Z M-14 26 V-24 H4 V26Z M4 26 V-10 H18 V26Z M18 26 V4 H32 V26Z" fill="${PAPER}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><g class="win"><path d="M-25 4 H-19 M-25 14 H-19 M-9 -15 H-1 M-9 -5 H-1 M-9 5 H-1 M-9 15 H-1 M9 -1 H13 M9 9 H13 M9 18 H13 M23 12 H27 M23 20 H27" stroke-width="5"/></g></g>`;
 const cityPos = c => [TILES[c].c[0] + 18, TILES[c].c[1] + 6];
 const LINES = [['sziklavar', 'ronasag'], ['ronasag', 'szelfok'], ['fenyves', 'napfold'], ['napfold', 'kagylopart'], ['sziklavar', 'fenyves'], ['ronasag', 'napfold'], ['szelfok', 'kagylopart']];
@@ -99,7 +106,7 @@ const T0 = id => TILES[id].c;
 /* Erőművek a térképen: típusonként legfeljebb három példány látszik, fölötte szám */
 function plantsSvg(id, cnt, w) {
   const [x, y] = T0(id); let h = '', num = '';
-  for (const t of ['wind', 'atom', 'hydro', 'gas', 'coal', 'sun', 'batt']) {
+  for (const t of ['wind', 'atom', 'hydro', 'gas', 'coal', 'therm', 'bio', 'oil', 'sun', 'batt']) {
     const n = cnt[t] || 0; if (!n) continue; const [a, b] = SPOTS[t], k = Math.min(n, 3);
     const sp = t === 'wind' && w ? `--spd:${(3.6 - 3 * w.wind).toFixed(2)}s` : '';
     h += `<g class="plant p-${t}" data-t="${t}" style="${sp}" transform="translate(${x + a} ${y + b})">`;

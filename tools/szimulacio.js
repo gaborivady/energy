@@ -2,7 +2,7 @@
 const E = require('../src/engine.js');
 const N = +process.argv[2] || 600;
 const S = {
-  'Zöld':        { style: 'zold', only: ['sun', 'wind', 'hydro', 'batt'] },
+  'Zöld':        { style: 'zold', only: ['sun', 'wind', 'hydro', 'therm', 'bio', 'batt'] },
   'Atom':        { style: 'atom', like: { atom: 5 } },
   'Gáz':         { style: 'keresk', like: { gas: 2.5 } },
   'Szén':        { style: 'vegyes', like: { coal: 2.5 } },

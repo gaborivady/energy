@@ -7,7 +7,7 @@ const saved = U.store.get('lang'), asked = new URLSearchParams(location.search).
 let lang = known(asked) ? asked : known(saved) ? saved : (navigator.languages || [navigator.language || 'hu']).some(l => /^hu/i.test(l)) ? 'hu' : 'en';
 
 const EN = {
-  types: { atom: 'Nuclear plant', gas: 'Gas plant', coal: 'Coal plant', sun: 'Solar farm', wind: 'Wind farm', hydro: 'Hydro plant', batt: 'Battery' },
+  types: { atom: 'Nuclear plant', gas: 'Gas plant', coal: 'Coal plant', sun: 'Solar farm', wind: 'Wind farm', hydro: 'Hydro plant', batt: 'Battery', therm: 'Geothermal plant', bio: 'Biomass plant', oil: 'Oil plant' },
   countries: {
     sziklavar: ['Stonekeep', 'Nuclear plants cost 6% less here.'], fenyves: ['Pinewood', 'Batteries cost 30% less here.'],
     ronasag: ['Meadowland', 'Gas plants cost 10% less here.'], napfold: ['Sunfloria', 'Solar farms cost 15% less here.'],
@@ -27,9 +27,9 @@ const EN = {
     tanker: ['Gas tanker arrives', 'There is plenty of gas, so the price goes down.'],
     sztrajk: ['Miners on strike', 'Stocks are running low, so coal gets more expensive.'],
     szenvonat: ['Full coal trains', 'There is too much coal around, so it gets cheaper.'],
-    karbon: ['Carbon tax', 'Fuel for coal and gas plants costs 0.05 more.'],
+    karbon: ['Carbon tax', 'Coal, gas and oil cost 0.05 more.'],
     futoelem: ['New fuel rods', 'Fuel for nuclear plants costs 0.05 less.'],
-    zoldpalyazat: ['Green grant', 'At the end of this round, solar, wind and hydro cost 20% less to build.'],
+    zoldpalyazat: ['Green grant', 'At the end of this round, all renewable plants cost 20% less to build.'],
     akkuvasar: ['Battery sale', 'At the end of this round, batteries cost 40% less.'],
     epitoipar: ['Idle cranes', 'At the end of this round, everything costs 10% less to build.'],
     hatar: ['Border bottleneck', 'Power from abroad costs 1.20 thalers this round, and only 5 MW per country can get through.'],
@@ -50,10 +50,10 @@ const EN = {
     d_karban: ['Worn-out parts', 'Maintenance is due. If you put it off, each country has its own 1 in 3 chance of a breakdown.', 'Repair now: I lose 8 MW this round', 'Put it off: a breakdown costs 30 MW'],
     d_zold: ['Climate treaty', 'For every signature, every country gets 4 thalers, even those that do not sign.', 'Sign it (10 thalers)', 'Do not sign'],
   },
-  projects: { fuzio: ['Experimental fusion plant', '25 MW every round, with no fuel.'], geo: ['Geothermal field', '15 MW of renewable power every round, in any weather.'], tarozo: ['Mountain reservoir', 'Stores up to 60 MW of surplus for rounds when you run short.'], kabel: ['Undersea cable', '40 MW more can reach you from abroad, and your surplus earns 0.25 thalers more per MW.'], kutato: ['Research centre', 'Every new plant costs you 15% less.'], halozat: ['Smart grid', 'Your fuel costs 40% less.'] },
+  projects: { fuzio: ['Experimental fusion plant', '25 MW every round, with no fuel.'], geo: ['Tidal power plant', '15 MW of renewable power every round, in any weather.'], tarozo: ['Mountain reservoir', 'Stores up to 60 MW of surplus for rounds when you run short.'], kabel: ['Undersea cable', '40 MW more can reach you from abroad, and your surplus earns 0.25 thalers more per MW.'], kutato: ['Research centre', 'Every new plant costs you 15% less.'], halozat: ['Smart grid', 'Your fuel costs 40% less.'] },
   awards: { zold: ['Green Grand Prize', 'Highest share of renewables in production'], piac: ['Market Champion', 'Most power traded between players'], onallo: ['Self-Sufficient Nation', 'Fewest imports and blackouts'], mix: ['Energy Mix Award', 'Most types of plant (batteries count too)'] },
   msg: { // a motor és a kapcsolat üzenetei; a gazda magyarul küldi, a fogadó fordítja
-    'Nincs ilyen játékos.': 'No such player.', 'Most nem állíthatod a termelést.': "You can't adjust production now.", 'Nincs ilyen erőmű.': 'No such plant.', 'Most nem választhatsz.': "You can't choose now.", 'Most nincs árverés.': 'There is no auction now.', 'Ez a legkisebb licitnél is kevesebb.': 'This is below the minimum bid.', 'Most nem építhetsz.': "You can't build now.",
+    'Nincs ilyen játékos.': 'No such player.', 'Most nem állíthatod a termelést.': "You can't adjust production now.", 'Nincs ilyen erőmű.': 'No such plant.', 'Ez az erőmű a te országodban nem építhető.': "This plant can't be built in your country.", 'Most nem választhatsz.': "You can't choose now.", 'Most nincs árverés.': 'There is no auction now.', 'Ez a legkisebb licitnél is kevesebb.': 'This is below the minimum bid.', 'Most nem építhetsz.': "You can't build now.",
     'Nincs több alkalmas hely ehhez az erőműhöz.': 'There are no more suitable sites for this plant.', 'Nincs rá elég pénzed.': "You can't afford this.", 'Nincs mit visszavonni.': 'There is nothing to undo.',
     'Most nem kezelhetsz hitelt.': "You can't manage loans now.", 'Több hitelt nem adnak.': 'The bank will not lend you any more.', 'Nincs elég pénzed a törlesztéshez.': "You don't have enough money to repay the loan.",
     'Most zárva a piac.': 'The market is closed.', 'A piac még nem nyitott ki.': 'The market is not open yet.', 'Nincs többleted vagy hiányod.': 'You have no surplus or shortage.', 'Ezt az ajánlatot már elvitték.': 'Someone has already taken this offer.',
