@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Feszültség – energiapiaci társasjáték</title>
-<meta name="description" content="Körökre osztott online társasjáték 1–6 főre: építs erőműveket, lásd el az országodat árammal, és kereskedj a szomszédaiddal.">
+<meta name="description" content="Körökre osztott online társasjáték 1–9 főre: építs erőműveket, lásd el az országodat árammal, és kereskedj a szomszédaiddal.">
 <meta name="theme-color" content="#0E4A50">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E4A50'/%3E%3Cpath d='M38 6 14 36h15l-6 22 27-33H34z' fill='%23FFC629' stroke='%230B2B33' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -56,7 +56,7 @@ input:not([type=range]), select { min-height: 46px; padding: 6px 12px; border: v
 .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .cols .wide { grid-column: 1 / -1; } .cols > :first-child:nth-last-child(2) { grid-column: 1 / -1; }
 .invite { display: grid; grid-template-columns: 150px 1fr; gap: 4px 18px; } .invite h2 { grid-column: 1 / -1; } .qr { background: #fff; border: var(--line); border-radius: 8px; padding: 4px; align-self: start; } .qr svg { display: block; width: 100%; height: auto; }
 .code { font: 800 2.1rem/1 var(--disp); letter-spacing: .08em; margin-bottom: 6px; } .invite .btn { margin-top: 10px; } .net { margin-top: 10px; color: #4c666b; } .net.ok { color: var(--green); }
-.opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; } .opt { display: grid; gap: 1px; padding: 12px 8px; border: var(--line); border-radius: 10px; background: #fff; text-align: center; } .opt b { font: 800 1.35rem var(--disp); } .opt[aria-checked=true] { background: var(--sun); box-shadow: 0 4px 0 var(--ink); } .opt:disabled { cursor: default; } .opt:disabled:not([aria-checked=true]) { opacity: .55; }
+.setup .opts + h2 { margin-top: 20px; } .opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .opts.two2 { grid-template-columns: 1fr 1fr; } .fill { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 12px; } .fill .hint { margin: 0; flex: 1 1 260px; } .opt { display: grid; gap: 1px; padding: 12px 4px; border: var(--line); border-radius: 10px; background: #fff; text-align: center; } .opt b { font: 800 1.35rem var(--disp); } .opt[aria-checked=true] { background: var(--sun); box-shadow: 0 4px 0 var(--ink); } .opt:disabled { cursor: default; } .opt:disabled:not([aria-checked=true]) { opacity: .55; }
 .seats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .seat { display: flex; gap: 12px; align-items: center; padding: 11px 13px; border: var(--line); border-radius: 10px; background: #fff; } .seat > div { flex: 1; min-width: 0; } .seat b { font: 800 1.15rem var(--disp); margin-right: 8px; } .seat .who { font-weight: 600; } .seat small { display: block; color: #3a565c; margin-top: 2px; }
 .seat small::first-letter { text-transform: uppercase; } .pick, .picks { font-weight: 600; } .pick { display: inline-flex; align-items: center; gap: 3px; margin-left: 10px; color: #5b6f73; font-size: .88rem; } .pick .ico { width: 17px; height: 17px; } .pick.ok, .picks.ok { color: var(--green); } .picks { margin: -4px 0 12px; } .seat.mine { background: #FFF1C2; } .seat.empty { background: transparent; border-style: dashed; } .acts { display: grid; gap: 6px; justify-items: end; } .hint { margin-top: 12px; }
 .wait { max-width: 440px; margin: 12vh auto; display: grid; gap: 12px; justify-items: center; text-align: center; } .spinner { width: 46px; height: 46px; border: 6px solid var(--tint); border-top-color: var(--red); border-radius: 50%; animation: turn 1s linear infinite; }
@@ -162,6 +162,8 @@ input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; hei
 }
 @media (max-width: 420px) { .pc { grid-template-columns: 48px 1fr auto; gap: 4px 9px; padding: 8px; border-left-width: 8px; } .pc .spr { width: 50px; height: 50px; } .btn.s { padding: 5px 10px; } .invite { grid-template-columns: 118px 1fr; } .cards { grid-template-columns: 1.2fr .85fr 1fr; gap: 6px; } .mini { padding: 8px 7px; } .mini p { font-size: .92rem; } .rnd { font-size: .92rem; } .cta .btn, #cta .btn { padding: 8px 12px; } #cta .btn.big { font-size: 1.08rem; white-space: nowrap; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition: none !important; } .rotor, .spin { animation: none !important; } }
+
+@media (min-width: 900px) { #game.nine #strip { flex-wrap: wrap; gap: 6px; padding-top: 2px; } #game.nine .chip { flex: 1 1 17%; min-width: 0; padding: 3px 7px; gap: 6px; } .invite { align-content: start; } #game.nine .chip span { min-width: 0; overflow: hidden; } #game.nine .chip b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .82rem; } #game.nine .chip em { margin-left: auto; } }
 </style>
 </head>
 <body>
@@ -2507,6 +2509,10 @@ const COUNTRIES = [
   { id: 'napfold',   name: 'Napraforgónia', land: 'plain',    bonus: 'sun',   disc: { sun: 0.85 },  perk: 'A naperőmű itt 15%-kal olcsóbb.' },
   { id: 'szelfok',   name: 'Szélfok',       land: 'coast',    bonus: 'wind',  disc: { wind: 0.9 },  perk: 'A szélerőmű itt 10%-kal olcsóbb.' },
   { id: 'kagylopart',name: 'Kagylópart',    land: 'coast',    bonus: 'wind',  disc: { coal: 0.9 },  perk: 'A szénerőmű itt 10%-kal olcsóbb.' },
+  // a kilencországos térkép harmadik sora
+  { id: 'jegorom',   name: 'Jégorom',       land: 'mountain', bonus: 'hydro', disc: { hydro: 0.95 }, perk: 'A vízerőmű itt 5%-kal olcsóbb.' },
+  { id: 'kalaszfold',name: 'Kalászföld',    land: 'plain',    bonus: 'sun',   disc: { bio: 0.85 },  perk: 'A biomassza-erőmű itt 15%-kal olcsóbb.' },
+  { id: 'kodrev',    name: 'Ködrév',        land: 'coast',    bonus: 'wind',  disc: { oil: 0.85 },  perk: 'Az olajerőmű itt 15%-kal olcsóbb.' },
 ];
 const RULES = {
   startCash: 250, startDemand: 80, bonusMW: 10,
@@ -2584,6 +2590,7 @@ function rnd(s) { // mulberry32, az állapot a játékállásban van
 }
 function shuffle(s, a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd(s) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function draw(s, holder, key, src) { if (!holder[key] || !holder[key].length) holder[key] = shuffle(s, src); return holder[key].pop(); }
+const onMap = n => COUNTRIES.slice(0, n === 9 ? 9 : 6); // a választott térkép országai
 const country = id => COUNTRIES.find(c => c.id === id);
 const canBuild = (p, t) => !TYPES[t].land || TYPES[t].land === country(p.c).land;
 const count = (p, t) => p.plants.reduce((n, x) => n + (x.t === t ? 1 : 0), 0);
@@ -2591,9 +2598,9 @@ const active = p => p.plants.filter(x => !x.isNew);
 const eventOf = s => EVENTS.find(e => e.id === s.event) || null;
 
 /* ---------- Új játék ---------- */
-function create({ players, rounds, seed, timer }) {
+function create({ players, rounds, seed, timer, map }) {
   const s = {
-    v: 4, rng: (seed || Math.floor(Math.random() * 2 ** 31)) | 0, rounds, timer: timer || 0,
+    v: 4, map: map === 9 ? 9 : 6, rng: (seed || Math.floor(Math.random() * 2 ** 31)) | 0, rounds, timer: timer || 0,
     phase: 'setup', round: 0, event: null, seen: [], eventDeck: [], eventTarget: null,
     base: { atom: 0.2, gas: 0.3, coal: 0.35, bio: 0.2, oil: 0.4 }, fuel: { atom: 0.2, gas: 0.3, coal: 0.35, bio: 0.2, oil: 0.4 },
     imp: RULES.importPrice, exp: RULES.exportPrice,
@@ -2980,7 +2987,7 @@ function marketTick(s, isBot, oneDeal) { // oneDeal: lépésenként legfeljebb e
   for (const i of shuffle(s, s.pl.map(p => p.i))) if (isBot(s.pl[i])) { botTick(s, i); if (oneDeal && s.trades.length > n) break; }
 }
 
-const API = { award, fairPrice, dealGain, exNeed, exRest, split, bonusOn, canBuild, PROJECTS, project, perk, impCap, expPrice, fuelPrice, urgent, botChoose, botBid, TYPES, ORDER, THERMAL, RENEW, COUNTRIES, RULES, EVENTS, STYLES, create, act, advance, startRound, forecast, breakdown, supply, fuelCost, battCap, range, plantValue, portfolio, total, price, count, active, country, eventOf, ranking, suggest, botBuild, botDispatch, botOpen, marketTick, clamp, r2 };
+const API = { onMap, award, fairPrice, dealGain, exNeed, exRest, split, bonusOn, canBuild, PROJECTS, project, perk, impCap, expPrice, fuelPrice, urgent, botChoose, botBid, TYPES, ORDER, THERMAL, RENEW, COUNTRIES, RULES, EVENTS, STYLES, create, act, advance, startRound, forecast, breakdown, supply, fuelCost, battCap, range, plantValue, portfolio, total, price, count, active, country, eventOf, ranking, suggest, botBuild, botDispatch, botOpen, marketTick, clamp, r2 };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.Engine = API;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -3041,7 +3048,7 @@ class Channel {
       if (!window.crypto || !crypto.subtle) throw new Error('insecure');
       const h = await crypto.subtle.digest('SHA-256', te.encode('feszultseg/kulcs/' + code));
       this.key = await crypto.subtle.importKey('raw', h, 'AES-GCM', false, ['encrypt', 'decrypt']);
-      const topic = 'feszultseg/7/' + hex(await crypto.subtle.digest('SHA-256', te.encode('feszultseg/szoba/' + code))).slice(0, 32);
+      const topic = 'feszultseg/8/' + hex(await crypto.subtle.digest('SHA-256', te.encode('feszultseg/szoba/' + code))).slice(0, 32);
       const own = new URLSearchParams(location.search).get('broker');
       if (this.closed) return;
       this.links = (own ? [own] : BROKERS).map(u => new Link(u, topic, b => this.receive(b), () => this.onState(this.up())));
@@ -3119,10 +3126,10 @@ const store = {
 };
 const rid = () => Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
 const newCode = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const r = new Uint32Array(6); crypto.getRandomValues(r); return [...r].map(x => A[x % A.length]).join(''); };
-const COLORS = { sziklavar: '#7A4FBF', fenyves: '#1E9E6A', ronasag: '#F08A24', napfold: '#F2B705', szelfok: '#2C7BE5', kagylopart: '#E4412B' };
-const BOT_NAMES = { sziklavar: 'Gránit Gerda', fenyves: 'Toboz Tódor', ronasag: 'Puszta Pál', napfold: 'Napsugár Nóra', szelfok: 'Huzat Huba', kagylopart: 'Kagyló Kata' };
-const BOT_SEX = { sziklavar: 1, fenyves: 0, ronasag: 0, napfold: 1, szelfok: 0, kagylopart: 1 }; // az avatár a névhez illik
-const BOT_STYLE = { sziklavar: 'atom', fenyves: 'zold', ronasag: 'keresk', napfold: 'zold', szelfok: 'vegyes', kagylopart: 'vegyes' };
+const COLORS = { sziklavar: '#7A4FBF', fenyves: '#1E9E6A', ronasag: '#F08A24', napfold: '#F2B705', szelfok: '#2C7BE5', kagylopart: '#E4412B', jegorom: '#35C4D7', kalaszfold: '#8B5A2B', kodrev: '#E864A8' };
+const BOT_NAMES = { sziklavar: 'Gránit Gerda', fenyves: 'Toboz Tódor', ronasag: 'Puszta Pál', napfold: 'Napsugár Nóra', szelfok: 'Huzat Huba', kagylopart: 'Kagyló Kata', jegorom: 'Jégvirág Janka', kalaszfold: 'Kalász Kálmán', kodrev: 'Révész Réka' };
+const BOT_SEX = { sziklavar: 1, fenyves: 0, ronasag: 0, napfold: 1, szelfok: 0, kagylopart: 1, jegorom: 1, kalaszfold: 0, kodrev: 1 }; // az avatár a névhez illik
+const BOT_STYLE = { sziklavar: 'atom', fenyves: 'zold', ronasag: 'keresk', napfold: 'zold', szelfok: 'vegyes', kagylopart: 'vegyes', jegorom: 'keresk', kalaszfold: 'vegyes', kodrev: 'keresk' };
 
 class Session {
   constructor(o) { // {mode:'solo'|'online', code, name, host, doc}
@@ -3130,9 +3137,9 @@ class Session {
     this.pid = o.pid || rid(); this.isHost = !!o.host; this.seen = {}; this.pending = []; this.seq = Date.now(); this.lastHost = Date.now(); this.jobs = {}; this.claims = {}; this.links = 0; this.stopped = false;
     this.doc = o.doc || null; this.leftAt = Date.now(); this.wantName = o.name; this.av = window.Avatar.clean(o.av); this.prev = o.prev || null;
     if (this.isHost && !this.doc) {
-      this.doc = { epoch: 1, v: 1, host: this.pid, mode: this.mode, code: this.code, rounds: 10, timer: 0, seats: {}, game: null, acks: {}, left: 0 };
+      this.doc = { epoch: 1, v: 1, host: this.pid, mode: this.mode, code: this.code, map: 6, rounds: 10, timer: 0, seats: {}, game: null, acks: {}, left: 0 };
       const first = E.COUNTRIES[Math.floor(Math.random() * 6)].id; this.doc.seats[first] = { pid: this.pid, name: this.name, av: this.av };
-      if (this.mode === 'solo') { for (const c of E.COUNTRIES) if (Object.keys(this.doc.seats).length < 5 && !this.doc.seats[c.id]) this.doc.seats[c.id] = { bot: Object.keys(this.doc.seats).length % 2 ? 'konnyu' : 'eros', name: BOT_NAMES[c.id] }; }
+      if (this.mode === 'solo') { for (const c of E.onMap(6)) if (Object.keys(this.doc.seats).length < 5 && !this.doc.seats[c.id]) this.doc.seats[c.id] = { bot: Object.keys(this.doc.seats).length % 2 ? 'konnyu' : 'eros', name: BOT_NAMES[c.id] }; }
     }
     if (this.isHost && o.doc) { this.doc.epoch++; this.doc.host = this.pid; this.enterPhase(); }
     if (this.mode === 'online') {
@@ -3202,7 +3209,7 @@ class Session {
       return this.changed();
     }
     if (Object.values(d.seats).some(s => s.pid === m.pid)) return this.push();
-    const c = E.COUNTRIES.find(c => !d.seats[c.id]) || E.COUNTRIES.find(c => d.seats[c.id].bot);
+    const all = E.onMap(d.map), c = all.find(c => !d.seats[c.id]) || all.find(c => d.seats[c.id].bot);
     if (c) d.seats[c.id] = { pid: m.pid, name: this.unique(name), av: window.Avatar.clean(m.av) }; this.changed();
   }
   unique(n) { const used = Object.values(this.doc.seats).map(s => s.name); let k = 2, x = n; while (used.includes(x)) x = n + ' ' + k++; return x; }
@@ -3217,14 +3224,16 @@ class Session {
     const d = this.doc, host = pid === this.pid;
     if (!d.game) {
       if (a.a === 'pick') { const s = Object.values(d.seats).find(s => s.pid === pid); if (s) s.ok = a.on !== false; return null; }
-      if (a.a === 'seat') { const cur = Object.keys(d.seats).find(c => d.seats[c].pid === pid), t = d.seats[a.c]; if (!cur || !E.country(a.c) || a.c === cur || d.seats[cur].ok) return null; if (t && t.pid) return 'Ez az ország már foglalt.'; const mine = d.seats[cur]; delete d.seats[cur]; if (t) d.seats[cur] = { bot: t.bot, name: BOT_NAMES[cur] }; d.seats[a.c] = mine; return null; }
+      if (a.a === 'seat') { const cur = Object.keys(d.seats).find(c => d.seats[c].pid === pid), t = d.seats[a.c]; if (!cur || !E.onMap(d.map).some(c => c.id === a.c) || a.c === cur || d.seats[cur].ok) return null; if (t && t.pid) return 'Ez az ország már foglalt.'; const mine = d.seats[cur]; delete d.seats[cur]; if (t) d.seats[cur] = { bot: t.bot, name: BOT_NAMES[cur] }; d.seats[a.c] = mine; return null; }
       if (!host) return null;
+      if (a.a === 'cfg' && a.map) return this.setMap(a.map);
+      if (a.a === 'fill') { E.onMap(d.map).forEach((c, k) => { if (!d.seats[c.id]) d.seats[c.id] = { bot: k % 2 ? 'konnyu' : 'eros', name: BOT_NAMES[c.id] }; }); return null; }
       if (a.a === 'cfg') { if (a.rounds) d.rounds = a.rounds; if (a.timer !== undefined) d.timer = a.timer; return null; }
       if (a.a === 'bot') { const t = d.seats[a.c]; if (t && t.pid) return null; if (a.level) d.seats[a.c] = { bot: a.level, name: BOT_NAMES[a.c], av: t && t.av }; else delete d.seats[a.c]; return null; }
       if (a.a === 'start') {
         this.faces();
-        const list = E.COUNTRIES.filter(c => d.seats[c.id]); if (list.length < 2) return 'Legalább két ország kell a játékhoz.';
-        d.game = E.create({ rounds: d.rounds, players: list.map(c => { const s = d.seats[c.id]; return { pid: s.pid || null, name: s.name, av: s.av, c: c.id, color: COLORS[c.id], bot: s.bot ? { level: s.bot, style: BOT_STYLE[c.id] } : null }; }) });
+        const list = E.onMap(d.map).filter(c => d.seats[c.id]); if (list.length < 2) return 'Legalább két ország kell a játékhoz.';
+        d.game = E.create({ rounds: d.rounds, map: d.map, players: list.map(c => { const s = d.seats[c.id]; return { pid: s.pid || null, name: s.name, av: s.av, c: c.id, color: COLORS[c.id], bot: s.bot ? { level: s.bot, style: BOT_STYLE[c.id] } : null }; }) });
         this.enterPhase(); return null;
       }
       return null;
@@ -3234,6 +3243,13 @@ class Session {
     const g = d.game, o = a.a === 'take' && g.phase === 'trade' && g.offers.find(x => x.id === a.id);
     if (o && (o.claims || g.pl.some(q => q.i !== p.i && q.i !== o.i && !this.auto(q) && !q.ready && q.pos * p.pos > 0))) { const e = E.act(g, p.i, { a: 'claim', id: o.id, q: a.q }); if (!e && !this.claims[o.id]) this.claims[o.id] = this.claimEnd(); return e; }
     return E.act(g, p.i, a);
+  }
+  setMap(n) { // kisebb térképre váltva az eltűnő országok játékosai átülnek
+    const d = this.doc, next = E.onMap(n), ids = next.map(c => c.id), out = Object.keys(d.seats).filter(c => !ids.includes(c)); if (n !== 6 && n !== 9) return null;
+    if (Object.values(d.seats).filter(s => s.pid).length > n) return 'Hatnál több játékos van a szobában, ezért csak a kilencországos térkép választható.';
+    for (const c of out) { const s = d.seats[c]; delete d.seats[c]; if (!s.pid) continue; const t = ids.find(x => !d.seats[x]) || ids.find(x => d.seats[x].bot); delete s.ok; d.seats[t] = s; }
+    if (n === 9 && d.map !== 9 && this.mode === 'solo') next.slice(6).forEach((c, k) => { d.seats[c.id] = { bot: k % 2 ? 'konnyu' : 'eros', name: BOT_NAMES[c.id] }; });
+    d.map = n; return null;
   }
   faces() { for (const c in this.doc.seats) { const s = this.doc.seats[c]; if (s.bot && !s.av) s.av = window.Avatar.random(BOT_SEX[c]); } } // a gépek véletlen arcot kapnak
   changed() { // csak a gazdánál fut
@@ -3280,7 +3296,7 @@ class Session {
       const humans = g.pl.some(p => !this.auto(p) && !p.ready);
       if (!humans) { this.holdUntil = 0; for (let k = 0; k < 12 && g.pl.some(p => !p.ready); k++) E.marketTick(g, p => this.auto(p)); ch = true; for (const p of g.pl) p.ready = true; }
       else if (this.holdUntil) { if (now >= this.holdUntil) { this.holdUntil = 0; this.nextTick = now + 1200; ch = true; } }
-      else if (now > this.nextTick) { this.nextTick = now + PACE; const before = JSON.stringify([g.offers, g.trades.length, g.pl.map(p => p.ready)]); E.marketTick(g, p => this.auto(p), true); if (JSON.stringify([g.offers, g.trades.length, g.pl.map(p => p.ready)]) !== before) ch = true; }
+      else if (now > this.nextTick) { this.nextTick = now + PACE * Math.min(1, 6 / g.pl.length); const before = JSON.stringify([g.offers, g.trades.length, g.pl.map(p => p.ready)]); E.marketTick(g, p => this.auto(p), true); if (JSON.stringify([g.offers, g.trades.length, g.pl.map(p => p.ready)]) !== before) ch = true; }
     } else for (const p of g.pl) if (this.auto(p) && !p.ready && now > this.jobs[p.i]) {
       if (g.phase === 'dispatch') E.botDispatch(g, p.i); else if (g.phase === 'auction') E.botBid(g, p.i); else E.botBuild(g, p.i); p.ready = true; ch = true;
     }
@@ -3309,8 +3325,9 @@ const EN = {
     sziklavar: ['Stonekeep', 'Nuclear plants cost 6% less here.'], fenyves: ['Pinewood', 'Batteries cost 30% less here.'],
     ronasag: ['Meadowland', 'Gas plants cost 10% less here.'], napfold: ['Sunfloria', 'Solar farms cost 15% less here.'],
     szelfok: ['Cape Gale', 'Wind farms cost 10% less here.'], kagylopart: ['Shellshore', 'Coal plants cost 10% less here.'],
+    jegorom: ['Frostpeak', 'Hydro plants cost 5% less here.'], kalaszfold: ['Barleyfield', 'Biomass plants cost 15% less here.'], kodrev: ['Mistport', 'Oil plants cost 15% less here.'],
   },
-  bots: { sziklavar: 'Granite Greta', fenyves: 'Pinecone Pete', ronasag: 'Prairie Paul', napfold: 'Sunny Nora', szelfok: 'Gusty Gus', kagylopart: 'Shelly Kate' },
+  bots: { sziklavar: 'Granite Greta', fenyves: 'Pinecone Pete', ronasag: 'Prairie Paul', napfold: 'Sunny Nora', szelfok: 'Gusty Gus', kagylopart: 'Shelly Kate', jegorom: 'Frosty Fiona', kalaszfold: 'Barley Barney', kodrev: 'Misty May' },
   styles: { zold: 'green energy fan', atom: 'nuclear believer', keresk: 'trader', vegyes: 'cautious portfolio builder' },
   events: {
     kanikula: ['Heatwave', 'Air conditioning is on everywhere. Demand rises by 8 MW, but the sun shines brighter too.'],
@@ -3353,6 +3370,7 @@ const EN = {
     'Nincs ilyen játékos.': 'No such player.', 'Most nem állíthatod a termelést.': "You can't adjust production now.", 'Nincs ilyen erőmű.': 'No such plant.', 'Ez az erőmű a te országodban nem építhető.': "This plant can't be built in your country.", 'Most nem választhatsz.': "You can't choose now.", 'Most nincs árverés.': 'There is no auction now.', 'Ez a legkisebb licitnél is kevesebb.': 'This is below the minimum bid.', 'Most nem építhetsz.': "You can't build now.",
     'Nincs több alkalmas hely ehhez az erőműhöz.': 'There are no more suitable sites for this plant.', 'Nincs rá elég pénzed.': "You can't afford this.", 'Nincs mit visszavonni.': 'There is nothing to undo.',
     'Most nem kezelhetsz hitelt.': "You can't manage loans now.", 'Több hitelt nem adnak.': 'The bank will not lend you any more.', 'Nincs elég pénzed a törlesztéshez.': "You don't have enough money to repay the loan.",
+    'Hatnál több játékos van a szobában, ezért csak a kilencországos térkép választható.': 'There are more than six players in the room, so only the nine-country map is available.',
     'Most zárva a piac.': 'The market is closed.', 'Erre az ajánlatodra már jelentkeztek, a visszaszámlálás végén eldől.': 'Players have already applied for this offer. It will be settled when the countdown ends.', 'A piac még nem nyitott ki.': 'The market is not open yet.', 'Nincs többleted vagy hiányod.': 'You have no surplus or shortage.', 'Ezt az ajánlatot már elvitték.': 'Someone has already taken this offer.',
     'Csak akkor vehetsz, ha hiányod van.': 'You can only buy when you have a shortage.', 'Csak akkor adhatsz el, ha többleted van.': 'You can only sell when you have a surplus.', 'Ismeretlen lépés.': 'Unknown move.',
     'Ez az ország már foglalt.': 'This country is already taken.', 'Legalább két ország kell a játékhoz.': 'You need at least two countries to play.', 'Ebben a játékban nincs országod.': 'You have no country in this game.',
@@ -3445,8 +3463,9 @@ const UI = {
 const icon = (n, cls) => `<svg class="ico ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true">${UI[n]}</svg>`;
 
 /* ---------- Térkép ---------- */
-const V = { A: [58, 84], B: [350, 52], C: [674, 62], D: [930, 96], E: [36, 338], F: [358, 330], G: [664, 344], H: [962, 336], I: [82, 604], J: [340, 618], K: [682, 606], L: [908, 586] };
-const TILES = { sziklavar: { v: 'ABFE', c: [205, 206] }, fenyves: { v: 'EFJI', c: [205, 478] }, ronasag: { v: 'BCGF', c: [511, 204] }, napfold: { v: 'FGKJ', c: [511, 482] }, szelfok: { v: 'CDHG', c: [816, 214] }, kagylopart: { v: 'GHLK', c: [812, 474] } };
+const V = { A: [58, 84], B: [350, 52], C: [674, 62], D: [930, 96], E: [36, 338], F: [358, 330], G: [664, 344], H: [962, 336], I: [82, 604], J: [340, 618], K: [682, 606], L: [908, 586], M: [56, 868], N: [352, 884], O: [668, 872], P: [934, 850] };
+const TILES = { sziklavar: { v: 'ABFE', c: [205, 206] }, fenyves: { v: 'EFJI', c: [205, 478] }, ronasag: { v: 'BCGF', c: [511, 204] }, napfold: { v: 'FGKJ', c: [511, 482] }, szelfok: { v: 'CDHG', c: [816, 214] }, kagylopart: { v: 'GHLK', c: [812, 474] },
+  jegorom: { v: 'IJNM', c: [205, 744] }, kalaszfold: { v: 'JKON', c: [511, 750] }, kodrev: { v: 'KLPO', c: [806, 740] } };
 const LANDC = { mountain: ['#8FB8A6', '#5E8C7C'], plain: ['#C9D96B', '#93A63C'], coast: ['#F1D98A', '#C2A24B'] };
 const FOREIGN = [1040, 344];
 function edge(a, b) { // közös, egyszer kisorsolt hullámos határ
@@ -3464,32 +3483,33 @@ const decor = {
 const SPOTS = { atom: [-90, 34], gas: [-104, 98], coal: [-54, 102], therm: [-2, 104], bio: [-2, 104], oil: [-2, 104], hydro: [100, 30], wind: [-92, -30], sun: [50, 102], batt: [104, 98] };
 const city = (x, y) => `<g class="city" transform="translate(${x} ${y})"><path d="M-30 26 V-4 H-14 V26Z M-14 26 V-24 H4 V26Z M4 26 V-10 H18 V26Z M18 26 V4 H32 V26Z" fill="${PAPER}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><g class="win"><path d="M-25 4 H-19 M-25 14 H-19 M-9 -15 H-1 M-9 -5 H-1 M-9 5 H-1 M-9 15 H-1 M9 -1 H13 M9 9 H13 M9 18 H13 M23 12 H27 M23 20 H27" stroke-width="5"/></g></g>`;
 const cityPos = c => [TILES[c].c[0] + 18, TILES[c].c[1] + 6];
-const LINES = [['sziklavar', 'ronasag'], ['ronasag', 'szelfok'], ['fenyves', 'napfold'], ['napfold', 'kagylopart'], ['sziklavar', 'fenyves'], ['ronasag', 'napfold'], ['szelfok', 'kagylopart']];
+const LINES = [['sziklavar', 'ronasag'], ['ronasag', 'szelfok'], ['fenyves', 'napfold'], ['napfold', 'kagylopart'], ['sziklavar', 'fenyves'], ['ronasag', 'napfold'], ['szelfok', 'kagylopart'], ['fenyves', 'jegorom'], ['napfold', 'kalaszfold'], ['kagylopart', 'kodrev'], ['jegorom', 'kalaszfold'], ['kalaszfold', 'kodrev']];
 function wire(p, q) { const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2 + 20; return `M${p[0]} ${p[1] + 14}Q${mx} ${my + 14} ${q[0]} ${q[1] + 14}`; }
 /* Színátmenet a határoknál: a szomszéd színe egyre halványabb sávokban (szűrő nélkül, hogy telefonon is gyors maradjon).
    A határvonalon fele-fele a keverék, onnan BLEND egységnyire fogy el. */
 const BLEND = 38, STEPS = 12; let mapN = 0;
-function blend(id, col) {
+function blend(id, col, ids) {
   const vs = TILES[id].v; let h = '';
-  for (const o in TILES) {
+  for (const o of ids) {
     const c = LANDC[window.Engine.country(o).land][0], w = TILES[o].v, m = [...vs].filter(v => w.includes(v)); if (o === id || c === col || m.length < 2) continue;
     const d = 'M' + edge(m[0], m[1]).map(p => p.map(n => n.toFixed(1)).join(' ')).join('L'), f = k => 0.5 * (1 - Math.sin(Math.PI / 2 * k / STEPS)); // összesített fedés a k. sávig
     for (let k = STEPS; k > 0; k--) h += `<path d="${d}" stroke="${c}" stroke-width="${(2 * BLEND * k / STEPS).toFixed(1)}" stroke-opacity="${(1 - (1 - f(k - 1)) / (1 - f(k))).toFixed(4)}"/>`;
   }
   return h;
 }
-function mapSvg() {
+function mapSvg(n) { // 6 vagy 9 ország
+  const nine = n === 9, H = nine ? 925 : 660, ids = window.Engine.onMap(n).map(c => c.id);
   const pre = 'm' + ++mapN + '-';
-  let h = `<svg class="map" viewBox="0 0 1100 660" role="img" aria-label="${window.I18n.L('A kontinens hat országa', 'The six countries of the continent')}"><g class="waves" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".28">${[[985, 90], [30, 24], [470, 24], [1000, 210], [1010, 520], [300, 648], [960, 640], [14, 520], [590, 646]].map(([x, y]) => `<path d="M${x} ${y} q9 -9 18 0 t18 0 t18 0"/>`).join('')}</g>`;
-  for (const id in TILES) { const d = shape(TILES[id].v), c = LANDC[window.Engine.country(id).land]; h += `<path d="${d}" transform="translate(0 15)" fill="${INK}" opacity=".9"/>`; }
-  for (const id in TILES) {
+  let h = `<svg class="map" viewBox="0 0 1100 ${H}" role="img" aria-label="${nine ? window.I18n.L('A kontinens kilenc országa', 'The nine countries of the continent') : window.I18n.L('A kontinens hat országa', 'The six countries of the continent')}"><g class="waves" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".28">${(nine ? [[985, 90], [30, 24], [470, 24], [1000, 210], [1010, 520], [1000, 700], [14, 520], [6, 740], [300, 914], [980, 880], [590, 914]] : [[985, 90], [30, 24], [470, 24], [1000, 210], [1010, 520], [300, 648], [960, 640], [14, 520], [590, 646]]).map(([x, y]) => `<path d="M${x} ${y} q9 -9 18 0 t18 0 t18 0"/>`).join('')}</g>`;
+  for (const id of ids) { const d = shape(TILES[id].v), c = LANDC[window.Engine.country(id).land]; h += `<path d="${d}" transform="translate(0 15)" fill="${INK}" opacity=".9"/>`; }
+  for (const id of ids) {
     const T = TILES[id], C = window.Engine.country(id), c = LANDC[C.land], [x, y] = T.c;
-    h += `<g class="tile" data-c="${id}" tabindex="0" role="button" aria-label="${C.name}"><clipPath id="${pre + id}"><path d="${shape(T.v)}"/></clipPath><g class="land"><path d="${shape(T.v)}" fill="${c[0]}"/><g clip-path="url(#${pre + id})" fill="none" stroke-linejoin="round" stroke-linecap="round">${blend(id, c[0])}</g></g><path class="rim" d="${shape(T.v)}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>${decor[C.land](x, y)}</g>`;
+    h += `<g class="tile" data-c="${id}" tabindex="0" role="button" aria-label="${C.name}"><clipPath id="${pre + id}"><path d="${shape(T.v)}"/></clipPath><g class="land"><path d="${shape(T.v)}" fill="${c[0]}"/><g clip-path="url(#${pre + id})" fill="none" stroke-linejoin="round" stroke-linecap="round">${blend(id, c[0], ids)}</g></g><path class="rim" d="${shape(T.v)}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>${decor[C.land](x, y)}</g>`;
   }
-  h += `<g class="wires" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round">${LINES.map(([a, b]) => `<path d="${wire(cityPos(a), cityPos(b))}"/>`).join('')}<path d="${wire(cityPos('szelfok'), FOREIGN)}"/><path d="${wire(cityPos('kagylopart'), FOREIGN)}"/></g>`;
+  h += `<g class="wires" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round">${LINES.filter(l => l.every(c => ids.includes(c))).map(([a, b]) => `<path d="${wire(cityPos(a), cityPos(b))}"/>`).join('')}<path d="${wire(cityPos('szelfok'), FOREIGN)}"/><path d="${wire(cityPos('kagylopart'), FOREIGN)}"/>${nine ? `<path d="${wire(cityPos('kodrev'), FOREIGN)}"/>` : ''}</g>`;
   h += `<g transform="translate(${FOREIGN[0]} ${FOREIGN[1]})"><path d="M-30 26 V6 L0 -18 L30 6 V26Z" fill="#E4412B" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M3 -6 L-8 10 H0 L-4 22 L10 4 H2Z" fill="#FFC629" stroke="${INK}" stroke-width="2"/><text class="lbl" y="52" text-anchor="middle">${window.I18n.L('Külföld', 'Abroad')}</text></g>`;
   h += '<g class="own" fill="none" stroke-linejoin="round" pointer-events="none"></g>'; // a saját ország kerete, minden szomszéd fölött
-  for (const id in TILES) { const [x, y] = T0(id); h += `<g class="live" data-live="${id}" pointer-events="none"><g class="sky"></g>${city(...cityPos(id))}<g class="plants"></g><g class="tag"></g><g class="pop"></g></g>`; }
+  for (const id of ids) { const [x, y] = T0(id); h += `<g class="live" data-live="${id}" pointer-events="none"><g class="sky"></g>${city(...cityPos(id))}<g class="plants"></g><g class="tag"></g><g class="pop"></g></g>`; }
   return h + '<g class="fxlayer" pointer-events="none"></g></svg>';
 }
 const T0 = id => TILES[id].c;
@@ -3677,9 +3697,10 @@ function lobby() {
   set($('#lob'), `
   <div class="cols">
     ${on ? `<section class="card invite"><h2>${L('Hívd meg a többieket', 'Invite the others')}</h2><div class="qr" aria-label="${L('QR-kód a szobához', 'QR code for the room')}">${qr}</div><div><p class="code" aria-label="${L('Szobakód', 'Room code')}">${S.code}</p><p>${L('Olvassák be a kódot, vagy küldd el nekik a linket.', 'Let them scan the code, or send them the link.')}</p><button class="btn" data-do="share">${L('Meghívó link küldése', 'Send invite link')}</button><p class="net ${S.links ? 'ok' : ''}">${S.links ? L('Kapcsolódva, a szoba nyitva áll.', 'Connected, the room is open.') : L('Kapcsolódás a hálózathoz…', 'Connecting to the network…')}</p></div></section>` : ''}
-    <section class="card"><h2>${L('A játék hossza', 'Length of the game')}</h2><div class="opts" role="radiogroup" aria-label="${L('Körök száma', 'Number of rounds')}">${[[6, L('Gyors', 'Quick'), 20], [10, L('Klasszikus', 'Classic'), 35], [15, L('Maraton', 'Marathon'), 50]].map(([r, a, b]) => `<button role="radio" aria-checked="${d.rounds === r}" class="opt" data-do="rounds" data-r="${r}" ${dis}><b>${r} ${L('kör', 'rounds')}</b><span>${a}</span><small>${L(`nagyjából ${b} perc`, `about ${b} minutes`)}</small></button>`).join('')}</div>
+    <section class="card setup"><h2>${L('A térkép mérete', 'Size of the map')}</h2><div class="opts two2" role="radiogroup" aria-label="${L('Országok száma', 'Number of countries')}">${[[6, L('Áttekinthetőbb, kisebb társaságnak', 'Easier to follow, for smaller groups')], [9, L('Több szomszéd, nagyobb piac', 'More neighbours, bigger market')]].map(([m, a]) => `<button role="radio" aria-checked="${(d.map || 6) === m}" class="opt" data-do="map" data-m="${m}" ${dis}><b>${m} ${L('ország', 'countries')}</b><small>${a}</small></button>`).join('')}</div>
+    <h2>${L('A játék hossza', 'Length of the game')}</h2><div class="opts" role="radiogroup" aria-label="${L('Körök száma', 'Number of rounds')}">${[[6, L('Gyors', 'Quick'), 20], [10, L('Klasszikus', 'Classic'), 35], [15, L('Maraton', 'Marathon'), 50]].map(([r, a, b]) => `<button role="radio" aria-checked="${d.rounds === r}" class="opt" data-do="rounds" data-r="${r}" ${dis}><b>${r} ${L('kör', 'rounds')}</b><span>${a}</span><small>${L(`nagyjából ${b} perc`, `about ${b} minutes`)}</small></button>`).join('')}</div>
     <label class="field row"><span>${L('Gondolkodási idő szakaszonként', 'Time to think in each phase')}</span><select id="timer" ${dis}>${[[0, L('nincs korlát', 'no limit')], [120, L('2 perc', '2 minutes')], [90, L('90 másodperc', '90 seconds')], [45, L('45 másodperc', '45 seconds')]].map(([v, t]) => `<option value="${v}" ${d.timer === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label></section>
-    <section class="card wide"><h2>${L('Válassz országot', 'Choose a country')}</h2>${on && hum.length ? `<p class="picks ${wait.length ? '' : 'ok'}">${wait.length ? L(`${hum.length - wait.length} / ${hum.length} játékos választott. Még válogat: ${wait.map(s => esc(s.name)).join(', ')}.`, `${hum.length - wait.length} of ${hum.length} players have chosen. Still choosing: ${wait.map(s => esc(s.name)).join(', ')}.`) : L('Minden játékos választott országot.', 'Every player has chosen a country.')}</p>` : ''}<ul class="seats">${E.COUNTRIES.map(seat).join('')}</ul>${host && n < 5 ? `<p class="hint">${L('Négy ország alatt ritkán alakul ki igazi árampiac. Öt-hat országgal a legjobb a játék, a hiányzó helyeket gépek is betölthetik.', 'With fewer than four countries there is rarely a real power market. The game is best with five or six, and computer players can fill the empty seats.')}</p>` : ''}</section>
+    <section class="card wide"><h2>${L('Válassz országot', 'Choose a country')}</h2>${on && hum.length ? `<p class="picks ${wait.length ? '' : 'ok'}">${wait.length ? L(`${hum.length - wait.length} / ${hum.length} játékos választott. Még válogat: ${wait.map(s => esc(s.name)).join(', ')}.`, `${hum.length - wait.length} of ${hum.length} players have chosen. Still choosing: ${wait.map(s => esc(s.name)).join(', ')}.`) : L('Minden játékos választott országot.', 'Every player has chosen a country.')}</p>` : ''}<ul class="seats">${E.onMap(d.map).map(seat).join('')}</ul>${host && n < (d.map === 9 ? 9 : 6) ? `<div class="fill">${n < 5 || (d.map === 9 && n < 7) ? `<p class="hint">${d.map === 9 ? L('A nagy térképen hét-kilenc országgal a legjobb a játék. Az üres országok kimaradnak belőle.', 'The big map is best with seven to nine countries. Empty countries are left out of the game.') : L('Négy ország alatt ritkán alakul ki igazi árampiac. Öt-hat országgal a legjobb a játék, a hiányzó helyeket gépek is betölthetik.', 'With fewer than four countries there is rarely a real power market. The game is best with five or six, and computer players can fill the empty seats.')}</p>` : ''}<button class="btn s" data-do="fill">${L('Gépi játékosok az üres helyekre', 'Fill empty seats with computers')}</button></div>` : ''}</section>
   </div>
   <div class="cta"><button class="btn" data-do="leave">${L('Kilépés', 'Leave')}</button>${host ? `<button class="btn main" data-do="start" ${n < 2 ? 'disabled' : ''}>${L(`Indul a játék ${n} országgal`, `Start with ${n} ${n === 1 ? 'country' : 'countries'}`)}</button>` : okd || !me ? `<p class="waitmsg">${L('A szoba gazdája indítja a játékot.', 'The host will start the game.')}</p>` : `<button class="btn main" data-do="pick">${L(`${E.country(me).name}: ezt választom`, `Choose ${E.country(me).name}`)}</button>`}</div>`);
 }
@@ -3688,7 +3709,7 @@ function lobby() {
 const me = () => S.me, G = () => S.game;
 function render() {
   if (!S) return; if (!S.doc) return waiting(); if (!S.doc.game) { if (last.phase) { last = {}; ui = { net: ui.net }; closeModal(); } return lobby(); }
-  if (screen !== 'game') { show('game'); $('#board').innerHTML = A.mapSvg(); }
+  if (screen !== 'game') { show('game'); $('#board').innerHTML = A.mapSvg(S.game.map); } $('#game').classList.toggle('nine', S.game.map === 9);
   const g = G(), p = me(); const key = g.phase + g.round;
   if (last.key !== key) { ui.levels = {}; ui.price = null; ui.q = null; ui.bid = null; ui.sel = null; ui.tq = null; ui.drag = false; for (const x of (p ? p.plants : [])) ui.levels[x.id] = x.lvl; if (last.key || g.phase === 'dispatch') { if (g.phase === 'dispatch' && p && !p.ready) news(); else if (/news|reveal|sale|deals/.test($('#modal').className)) closeModal(); if (last.key && p) { if (g.phase === 'trade' && g.reveal) revealBox(g, p); if (g.phase === 'build' && g.sale) saleBox(g, p); } } }
   bar(g, p); board(g, p); strip(g, p); panel(g, p); transitions(g, p, key);
@@ -3720,7 +3741,7 @@ function bar(g, p) {
 }
 function board(g, p) {
   if (p) { const d = A.shape(A.TILES[p.c].v); set($('#board .own'), `<path class="o1" d="${d}"/><path class="o2" d="${d}"/><path class="o3" d="${d}" pathLength="600" style="stroke:${p.color}"/>`); } else set($('#board .own'), '');
-  for (const c of E.COUNTRIES) {
+  for (const c of E.onMap(g.map)) {
     const q = g.pl.find(x => x.c === c.id), el = $(`#board [data-live="${c.id}"]`), tile = $(`#board .tile[data-c="${c.id}"]`), [x, y] = A.TILES[c.id].c;
     tile.classList.toggle('mine', !!(p && p.c === c.id)); tile.classList.toggle('void', !q); el.classList.toggle('void', !q); if (!q) { set(el.querySelector('.tag'), ''); continue; }
     const cnt = {}; q.plants.forEach(z => cnt[z.t] = (cnt[z.t] || 0) + 1);
@@ -3988,7 +4009,7 @@ function confetti() {
 function setLang(l) {
   if (l === I.lang) return; const typed = $('#nm') && $('#nm').value, code = $('#code') && $('#code').value, rulesOpen = $('#modal').classList.contains('rulesbox'); I.set(l); statics();
   if (params.has('lang')) { params.delete('lang'); history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '')); }
-  $('#home .stage')._d = 0; $('#board').innerHTML = A.mapSvg(); $('#bar')._h = null;
+  $('#home .stage')._d = 0; $('#board').innerHTML = A.mapSvg(S && S.game ? S.game.map : 6); $('#bar')._h = null;
   if (S) render(); else if (screen === 'avatar') avatar(); else { home(); if (typed) $('#nm').value = typed; if (code) $('#code').value = code; }
   if (rulesOpen) rules();
 }
@@ -4005,7 +4026,7 @@ const DO = {
   resume: () => { const sv = U.store.get('save'); if (!sv) return home(); begin({ mode: sv.doc.mode, code: sv.doc.code, host: true, doc: sv.doc, pid: sv.pid, name: sv.name }); },
   leave, quit: () => modal(`<h2>${L('Kilépsz a játékból?', 'Leave the game?')}</h2><p>${S.isHost ? L('Az állást ezen az eszközön elmentettük, a kezdőképernyőről folytathatod.', 'Your game is saved on this device, and you can continue it from the start screen.') : L('A helyedet gépi játékos veszi át. Ugyanezzel a kóddal és névvel visszatérhetsz.', 'A computer player takes your seat. You can come back with the same code and name.')}</p><div class="cr"><button class="btn" data-close>${L('Maradok', 'Stay')}</button><button class="btn main" data-do="leave">${L('Kilépek', 'Leave')}</button></div>`),
   share: async () => { const u = inviteUrl(); try { if (navigator.share && matchMedia('(pointer: coarse)').matches) return await navigator.share({ title: L('Feszültség', 'High Voltage'), text: L(`Gyere játszani! A szoba kódja: ${S.code}`, `Come and play! Room code: ${S.code}`), url: u }); await navigator.clipboard.writeText(u); toast(L('A meghívó linket a vágólapra másoltam.', 'Invite link copied to the clipboard.')); } catch (e) { if (e.name !== 'AbortError') modal(`<h2>${L('Meghívó link', 'Invite link')}</h2><p class="url">${esc(u)}</p><button class="btn main" data-close>${L('Bezárom', 'Close')}</button>`); } },
-  seat: b => S.do({ a: 'seat', c: b.dataset.c }), rounds: b => S.do({ a: 'cfg', rounds: +b.dataset.r }), pick: () => { snd.play('ready'); S.do({ a: 'pick' }); }, unpick: () => S.do({ a: 'pick', on: false }),
+  seat: b => S.do({ a: 'seat', c: b.dataset.c }), rounds: b => S.do({ a: 'cfg', rounds: +b.dataset.r }), map: b => S.do({ a: 'cfg', map: +b.dataset.m }), fill: () => S.do({ a: 'fill' }), pick: () => { snd.play('ready'); S.do({ a: 'pick' }); }, unpick: () => S.do({ a: 'pick', on: false }),
   start: b => {
     const w = S.mode === 'online' ? Object.values(S.doc.seats).filter(s => s.pid && s.pid !== S.pid && !s.ok).map(s => esc(s.name)) : [];
     if (w.length && !b.dataset.force) return modal(`<h2>${L('Még nem mindenki választott', 'Not everyone has chosen yet')}</h2><p>${L(`Még válogat: ${w.join(', ')}. Ha most indítod, azzal az országgal játszik, amelyiken éppen áll.`, `Still choosing: ${w.join(', ')}. If you start now, they play with the country they are on.`)}</p><div class="cr"><button class="btn main" data-close>${L('Megvárom', 'Wait')}</button><button class="btn" data-do="start" data-force="1">${L('Indítom így is', 'Start anyway')}</button></div>`);

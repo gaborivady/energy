@@ -68,8 +68,9 @@ const UI = {
 const icon = (n, cls) => `<svg class="ico ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true">${UI[n]}</svg>`;
 
 /* ---------- Térkép ---------- */
-const V = { A: [58, 84], B: [350, 52], C: [674, 62], D: [930, 96], E: [36, 338], F: [358, 330], G: [664, 344], H: [962, 336], I: [82, 604], J: [340, 618], K: [682, 606], L: [908, 586] };
-const TILES = { sziklavar: { v: 'ABFE', c: [205, 206] }, fenyves: { v: 'EFJI', c: [205, 478] }, ronasag: { v: 'BCGF', c: [511, 204] }, napfold: { v: 'FGKJ', c: [511, 482] }, szelfok: { v: 'CDHG', c: [816, 214] }, kagylopart: { v: 'GHLK', c: [812, 474] } };
+const V = { A: [58, 84], B: [350, 52], C: [674, 62], D: [930, 96], E: [36, 338], F: [358, 330], G: [664, 344], H: [962, 336], I: [82, 604], J: [340, 618], K: [682, 606], L: [908, 586], M: [56, 868], N: [352, 884], O: [668, 872], P: [934, 850] };
+const TILES = { sziklavar: { v: 'ABFE', c: [205, 206] }, fenyves: { v: 'EFJI', c: [205, 478] }, ronasag: { v: 'BCGF', c: [511, 204] }, napfold: { v: 'FGKJ', c: [511, 482] }, szelfok: { v: 'CDHG', c: [816, 214] }, kagylopart: { v: 'GHLK', c: [812, 474] },
+  jegorom: { v: 'IJNM', c: [205, 744] }, kalaszfold: { v: 'JKON', c: [511, 750] }, kodrev: { v: 'KLPO', c: [806, 740] } };
 const LANDC = { mountain: ['#8FB8A6', '#5E8C7C'], plain: ['#C9D96B', '#93A63C'], coast: ['#F1D98A', '#C2A24B'] };
 const FOREIGN = [1040, 344];
 function edge(a, b) { // közös, egyszer kisorsolt hullámos határ
@@ -87,32 +88,33 @@ const decor = {
 const SPOTS = { atom: [-90, 34], gas: [-104, 98], coal: [-54, 102], therm: [-2, 104], bio: [-2, 104], oil: [-2, 104], hydro: [100, 30], wind: [-92, -30], sun: [50, 102], batt: [104, 98] };
 const city = (x, y) => `<g class="city" transform="translate(${x} ${y})"><path d="M-30 26 V-4 H-14 V26Z M-14 26 V-24 H4 V26Z M4 26 V-10 H18 V26Z M18 26 V4 H32 V26Z" fill="${PAPER}" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><g class="win"><path d="M-25 4 H-19 M-25 14 H-19 M-9 -15 H-1 M-9 -5 H-1 M-9 5 H-1 M-9 15 H-1 M9 -1 H13 M9 9 H13 M9 18 H13 M23 12 H27 M23 20 H27" stroke-width="5"/></g></g>`;
 const cityPos = c => [TILES[c].c[0] + 18, TILES[c].c[1] + 6];
-const LINES = [['sziklavar', 'ronasag'], ['ronasag', 'szelfok'], ['fenyves', 'napfold'], ['napfold', 'kagylopart'], ['sziklavar', 'fenyves'], ['ronasag', 'napfold'], ['szelfok', 'kagylopart']];
+const LINES = [['sziklavar', 'ronasag'], ['ronasag', 'szelfok'], ['fenyves', 'napfold'], ['napfold', 'kagylopart'], ['sziklavar', 'fenyves'], ['ronasag', 'napfold'], ['szelfok', 'kagylopart'], ['fenyves', 'jegorom'], ['napfold', 'kalaszfold'], ['kagylopart', 'kodrev'], ['jegorom', 'kalaszfold'], ['kalaszfold', 'kodrev']];
 function wire(p, q) { const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2 + 20; return `M${p[0]} ${p[1] + 14}Q${mx} ${my + 14} ${q[0]} ${q[1] + 14}`; }
 /* Színátmenet a határoknál: a szomszéd színe egyre halványabb sávokban (szűrő nélkül, hogy telefonon is gyors maradjon).
    A határvonalon fele-fele a keverék, onnan BLEND egységnyire fogy el. */
 const BLEND = 38, STEPS = 12; let mapN = 0;
-function blend(id, col) {
+function blend(id, col, ids) {
   const vs = TILES[id].v; let h = '';
-  for (const o in TILES) {
+  for (const o of ids) {
     const c = LANDC[window.Engine.country(o).land][0], w = TILES[o].v, m = [...vs].filter(v => w.includes(v)); if (o === id || c === col || m.length < 2) continue;
     const d = 'M' + edge(m[0], m[1]).map(p => p.map(n => n.toFixed(1)).join(' ')).join('L'), f = k => 0.5 * (1 - Math.sin(Math.PI / 2 * k / STEPS)); // összesített fedés a k. sávig
     for (let k = STEPS; k > 0; k--) h += `<path d="${d}" stroke="${c}" stroke-width="${(2 * BLEND * k / STEPS).toFixed(1)}" stroke-opacity="${(1 - (1 - f(k - 1)) / (1 - f(k))).toFixed(4)}"/>`;
   }
   return h;
 }
-function mapSvg() {
+function mapSvg(n) { // 6 vagy 9 ország
+  const nine = n === 9, H = nine ? 925 : 660, ids = window.Engine.onMap(n).map(c => c.id);
   const pre = 'm' + ++mapN + '-';
-  let h = `<svg class="map" viewBox="0 0 1100 660" role="img" aria-label="${window.I18n.L('A kontinens hat országa', 'The six countries of the continent')}"><g class="waves" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".28">${[[985, 90], [30, 24], [470, 24], [1000, 210], [1010, 520], [300, 648], [960, 640], [14, 520], [590, 646]].map(([x, y]) => `<path d="M${x} ${y} q9 -9 18 0 t18 0 t18 0"/>`).join('')}</g>`;
-  for (const id in TILES) { const d = shape(TILES[id].v), c = LANDC[window.Engine.country(id).land]; h += `<path d="${d}" transform="translate(0 15)" fill="${INK}" opacity=".9"/>`; }
-  for (const id in TILES) {
+  let h = `<svg class="map" viewBox="0 0 1100 ${H}" role="img" aria-label="${nine ? window.I18n.L('A kontinens kilenc országa', 'The nine countries of the continent') : window.I18n.L('A kontinens hat országa', 'The six countries of the continent')}"><g class="waves" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".28">${(nine ? [[985, 90], [30, 24], [470, 24], [1000, 210], [1010, 520], [1000, 700], [14, 520], [6, 740], [300, 914], [980, 880], [590, 914]] : [[985, 90], [30, 24], [470, 24], [1000, 210], [1010, 520], [300, 648], [960, 640], [14, 520], [590, 646]]).map(([x, y]) => `<path d="M${x} ${y} q9 -9 18 0 t18 0 t18 0"/>`).join('')}</g>`;
+  for (const id of ids) { const d = shape(TILES[id].v), c = LANDC[window.Engine.country(id).land]; h += `<path d="${d}" transform="translate(0 15)" fill="${INK}" opacity=".9"/>`; }
+  for (const id of ids) {
     const T = TILES[id], C = window.Engine.country(id), c = LANDC[C.land], [x, y] = T.c;
-    h += `<g class="tile" data-c="${id}" tabindex="0" role="button" aria-label="${C.name}"><clipPath id="${pre + id}"><path d="${shape(T.v)}"/></clipPath><g class="land"><path d="${shape(T.v)}" fill="${c[0]}"/><g clip-path="url(#${pre + id})" fill="none" stroke-linejoin="round" stroke-linecap="round">${blend(id, c[0])}</g></g><path class="rim" d="${shape(T.v)}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>${decor[C.land](x, y)}</g>`;
+    h += `<g class="tile" data-c="${id}" tabindex="0" role="button" aria-label="${C.name}"><clipPath id="${pre + id}"><path d="${shape(T.v)}"/></clipPath><g class="land"><path d="${shape(T.v)}" fill="${c[0]}"/><g clip-path="url(#${pre + id})" fill="none" stroke-linejoin="round" stroke-linecap="round">${blend(id, c[0], ids)}</g></g><path class="rim" d="${shape(T.v)}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>${decor[C.land](x, y)}</g>`;
   }
-  h += `<g class="wires" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round">${LINES.map(([a, b]) => `<path d="${wire(cityPos(a), cityPos(b))}"/>`).join('')}<path d="${wire(cityPos('szelfok'), FOREIGN)}"/><path d="${wire(cityPos('kagylopart'), FOREIGN)}"/></g>`;
+  h += `<g class="wires" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round">${LINES.filter(l => l.every(c => ids.includes(c))).map(([a, b]) => `<path d="${wire(cityPos(a), cityPos(b))}"/>`).join('')}<path d="${wire(cityPos('szelfok'), FOREIGN)}"/><path d="${wire(cityPos('kagylopart'), FOREIGN)}"/>${nine ? `<path d="${wire(cityPos('kodrev'), FOREIGN)}"/>` : ''}</g>`;
   h += `<g transform="translate(${FOREIGN[0]} ${FOREIGN[1]})"><path d="M-30 26 V6 L0 -18 L30 6 V26Z" fill="#E4412B" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M3 -6 L-8 10 H0 L-4 22 L10 4 H2Z" fill="#FFC629" stroke="${INK}" stroke-width="2"/><text class="lbl" y="52" text-anchor="middle">${window.I18n.L('Külföld', 'Abroad')}</text></g>`;
   h += '<g class="own" fill="none" stroke-linejoin="round" pointer-events="none"></g>'; // a saját ország kerete, minden szomszéd fölött
-  for (const id in TILES) { const [x, y] = T0(id); h += `<g class="live" data-live="${id}" pointer-events="none"><g class="sky"></g>${city(...cityPos(id))}<g class="plants"></g><g class="tag"></g><g class="pop"></g></g>`; }
+  for (const id of ids) { const [x, y] = T0(id); h += `<g class="live" data-live="${id}" pointer-events="none"><g class="sky"></g>${city(...cityPos(id))}<g class="plants"></g><g class="tag"></g><g class="pop"></g></g>`; }
   return h + '<g class="fxlayer" pointer-events="none"></g></svg>';
 }
 const T0 = id => TILES[id].c;

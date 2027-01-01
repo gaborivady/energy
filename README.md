@@ -1,8 +1,8 @@
 # Feszültség
 
-Körökre osztott, online energiapiaci társasjáték 1–6 főre, 13 éves kortól. Böngészőben fut, telefonon is. Egyetlen fájl az egész (`index.html`), szerver nem kell hozzá. Magyarul és angolul is játszható.
+Körökre osztott, online energiapiaci társasjáték 1–9 főre, 13 éves kortól. Böngészőben fut, telefonon is. Egyetlen fájl az egész (`index.html`), szerver nem kell hozzá. Magyarul és angolul is játszható.
 
-> **High Voltage** is a turn-based online board game about running a country's power supply, for 1–6 players aged 13 and up. It runs in any modern browser, on phones too, in Hungarian and English. Pick your language on the start screen.
+> **High Voltage** is a turn-based online board game about running a country's power supply, for 1–9 players aged 13 and up. It runs in any modern browser, on phones too, in Hungarian and English. Pick your language on the start screen.
 
 ![Játék közben](kepek/jatek.jpg)
 
@@ -29,6 +29,10 @@ A termelés lezárása után 15 másodperc felkészülés következik (döntési
 
 A kereskedés lezárása után egy összefoglaló mutatja folyamábrán és táblázatban, ki kinek, mennyi áramot, mennyiért adott el. 30 másodperc után magától bezárul, a Tovább gombbal hamarabb is. Ha a körben nem volt üzlet, kimarad.
 
+## Térkép: 6 vagy 9 ország
+
+A váróteremben a szoba gazdája választ. A kilencországos térképen három új ország is van: Jégorom (hegyvidék, a vízerőmű 5%-kal olcsóbb), Kalászföld (síkság, a biomassza-erőmű 15%-kal olcsóbb) és Ködrév (tengerpart, az olajerőmű 15%-kal olcsóbb). Az üres országok kimaradnak a játékból, vagy egy gombbal gépi játékosok ülnek a helyükre. Egyensúlypróba: `node tools/szimulacio.js 1000 9`.
+
 ## Avatár
 
 A kezdőképernyő Avatár gombjával mindenki saját arcot állíthat össze: nem, bőrszín, hajszín, hajhossz, sapka, napszemüveg, ruhaszín. Az eszközön tárolódik, a többieknek csak a beállítások mennek át, kép nem. A gépi játékosok véletlen arcot kapnak. Rajzok: `src/avatar.js`.
@@ -36,6 +40,7 @@ A kezdőképernyő Avatár gombjával mindenki saját arcot állíthat össze: n
 - **Ársáv:** a méltányos árat és az ajánlatokat mutatja a külföldi, a tőzsdei és az áramszüneti árhoz képest.
 - **Ajánlatok:** külön oszlopban az eladók és a vevők, legjobb árral elöl. Elfogadás előtt látszik, mennyivel jár jobban a játékos, mint üzlet nélkül.
 - **Arányos elosztás:** ha egy ajánlatot több ember is elvihet, a közös visszaszámlálás végéig bárki jelentkezhet rá; ha az már lejárt, az első jelentkezéstől 15 másodpercig (`CLAIM` a `src/session.js` elején). Utána az igények arányában kapnak belőle. Ha már senki sem jelentkezhet, azonnal eldől.
+- **Gépi vevő és eladó:** először az emberek ajánlatait nézi, azon belül a legjobb árat. Azonos árnál minden emberi ajánlatból arányosan vesz (vagy ad el nekik).
 
 ## Nyelv
 

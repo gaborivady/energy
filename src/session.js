@@ -12,10 +12,10 @@ const store = {
 };
 const rid = () => Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
 const newCode = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const r = new Uint32Array(6); crypto.getRandomValues(r); return [...r].map(x => A[x % A.length]).join(''); };
-const COLORS = { sziklavar: '#7A4FBF', fenyves: '#1E9E6A', ronasag: '#F08A24', napfold: '#F2B705', szelfok: '#2C7BE5', kagylopart: '#E4412B' };
-const BOT_NAMES = { sziklavar: 'Gránit Gerda', fenyves: 'Toboz Tódor', ronasag: 'Puszta Pál', napfold: 'Napsugár Nóra', szelfok: 'Huzat Huba', kagylopart: 'Kagyló Kata' };
-const BOT_SEX = { sziklavar: 1, fenyves: 0, ronasag: 0, napfold: 1, szelfok: 0, kagylopart: 1 }; // az avatár a névhez illik
-const BOT_STYLE = { sziklavar: 'atom', fenyves: 'zold', ronasag: 'keresk', napfold: 'zold', szelfok: 'vegyes', kagylopart: 'vegyes' };
+const COLORS = { sziklavar: '#7A4FBF', fenyves: '#1E9E6A', ronasag: '#F08A24', napfold: '#F2B705', szelfok: '#2C7BE5', kagylopart: '#E4412B', jegorom: '#35C4D7', kalaszfold: '#8B5A2B', kodrev: '#E864A8' };
+const BOT_NAMES = { sziklavar: 'Gránit Gerda', fenyves: 'Toboz Tódor', ronasag: 'Puszta Pál', napfold: 'Napsugár Nóra', szelfok: 'Huzat Huba', kagylopart: 'Kagyló Kata', jegorom: 'Jégvirág Janka', kalaszfold: 'Kalász Kálmán', kodrev: 'Révész Réka' };
+const BOT_SEX = { sziklavar: 1, fenyves: 0, ronasag: 0, napfold: 1, szelfok: 0, kagylopart: 1, jegorom: 1, kalaszfold: 0, kodrev: 1 }; // az avatár a névhez illik
+const BOT_STYLE = { sziklavar: 'atom', fenyves: 'zold', ronasag: 'keresk', napfold: 'zold', szelfok: 'vegyes', kagylopart: 'vegyes', jegorom: 'keresk', kalaszfold: 'vegyes', kodrev: 'keresk' };
 
 class Session {
   constructor(o) { // {mode:'solo'|'online', code, name, host, doc}
@@ -23,9 +23,9 @@ class Session {
     this.pid = o.pid || rid(); this.isHost = !!o.host; this.seen = {}; this.pending = []; this.seq = Date.now(); this.lastHost = Date.now(); this.jobs = {}; this.claims = {}; this.links = 0; this.stopped = false;
     this.doc = o.doc || null; this.leftAt = Date.now(); this.wantName = o.name; this.av = window.Avatar.clean(o.av); this.prev = o.prev || null;
     if (this.isHost && !this.doc) {
-      this.doc = { epoch: 1, v: 1, host: this.pid, mode: this.mode, code: this.code, rounds: 10, timer: 0, seats: {}, game: null, acks: {}, left: 0 };
+      this.doc = { epoch: 1, v: 1, host: this.pid, mode: this.mode, code: this.code, map: 6, rounds: 10, timer: 0, seats: {}, game: null, acks: {}, left: 0 };
       const first = E.COUNTRIES[Math.floor(Math.random() * 6)].id; this.doc.seats[first] = { pid: this.pid, name: this.name, av: this.av };
-      if (this.mode === 'solo') { for (const c of E.COUNTRIES) if (Object.keys(this.doc.seats).length < 5 && !this.doc.seats[c.id]) this.doc.seats[c.id] = { bot: Object.keys(this.doc.seats).length % 2 ? 'konnyu' : 'eros', name: BOT_NAMES[c.id] }; }
+      if (this.mode === 'solo') { for (const c of E.onMap(6)) if (Object.keys(this.doc.seats).length < 5 && !this.doc.seats[c.id]) this.doc.seats[c.id] = { bot: Object.keys(this.doc.seats).length % 2 ? 'konnyu' : 'eros', name: BOT_NAMES[c.id] }; }
     }
     if (this.isHost && o.doc) { this.doc.epoch++; this.doc.host = this.pid; this.enterPhase(); }
     if (this.mode === 'online') {
@@ -95,7 +95,7 @@ class Session {
       return this.changed();
     }
     if (Object.values(d.seats).some(s => s.pid === m.pid)) return this.push();
-    const c = E.COUNTRIES.find(c => !d.seats[c.id]) || E.COUNTRIES.find(c => d.seats[c.id].bot);
+    const all = E.onMap(d.map), c = all.find(c => !d.seats[c.id]) || all.find(c => d.seats[c.id].bot);
     if (c) d.seats[c.id] = { pid: m.pid, name: this.unique(name), av: window.Avatar.clean(m.av) }; this.changed();
   }
   unique(n) { const used = Object.values(this.doc.seats).map(s => s.name); let k = 2, x = n; while (used.includes(x)) x = n + ' ' + k++; return x; }
@@ -110,14 +110,16 @@ class Session {
     const d = this.doc, host = pid === this.pid;
     if (!d.game) {
       if (a.a === 'pick') { const s = Object.values(d.seats).find(s => s.pid === pid); if (s) s.ok = a.on !== false; return null; }
-      if (a.a === 'seat') { const cur = Object.keys(d.seats).find(c => d.seats[c].pid === pid), t = d.seats[a.c]; if (!cur || !E.country(a.c) || a.c === cur || d.seats[cur].ok) return null; if (t && t.pid) return 'Ez az ország már foglalt.'; const mine = d.seats[cur]; delete d.seats[cur]; if (t) d.seats[cur] = { bot: t.bot, name: BOT_NAMES[cur] }; d.seats[a.c] = mine; return null; }
+      if (a.a === 'seat') { const cur = Object.keys(d.seats).find(c => d.seats[c].pid === pid), t = d.seats[a.c]; if (!cur || !E.onMap(d.map).some(c => c.id === a.c) || a.c === cur || d.seats[cur].ok) return null; if (t && t.pid) return 'Ez az ország már foglalt.'; const mine = d.seats[cur]; delete d.seats[cur]; if (t) d.seats[cur] = { bot: t.bot, name: BOT_NAMES[cur] }; d.seats[a.c] = mine; return null; }
       if (!host) return null;
+      if (a.a === 'cfg' && a.map) return this.setMap(a.map);
+      if (a.a === 'fill') { E.onMap(d.map).forEach((c, k) => { if (!d.seats[c.id]) d.seats[c.id] = { bot: k % 2 ? 'konnyu' : 'eros', name: BOT_NAMES[c.id] }; }); return null; }
       if (a.a === 'cfg') { if (a.rounds) d.rounds = a.rounds; if (a.timer !== undefined) d.timer = a.timer; return null; }
       if (a.a === 'bot') { const t = d.seats[a.c]; if (t && t.pid) return null; if (a.level) d.seats[a.c] = { bot: a.level, name: BOT_NAMES[a.c], av: t && t.av }; else delete d.seats[a.c]; return null; }
       if (a.a === 'start') {
         this.faces();
-        const list = E.COUNTRIES.filter(c => d.seats[c.id]); if (list.length < 2) return 'Legalább két ország kell a játékhoz.';
-        d.game = E.create({ rounds: d.rounds, players: list.map(c => { const s = d.seats[c.id]; return { pid: s.pid || null, name: s.name, av: s.av, c: c.id, color: COLORS[c.id], bot: s.bot ? { level: s.bot, style: BOT_STYLE[c.id] } : null }; }) });
+        const list = E.onMap(d.map).filter(c => d.seats[c.id]); if (list.length < 2) return 'Legalább két ország kell a játékhoz.';
+        d.game = E.create({ rounds: d.rounds, map: d.map, players: list.map(c => { const s = d.seats[c.id]; return { pid: s.pid || null, name: s.name, av: s.av, c: c.id, color: COLORS[c.id], bot: s.bot ? { level: s.bot, style: BOT_STYLE[c.id] } : null }; }) });
         this.enterPhase(); return null;
       }
       return null;
@@ -127,6 +129,13 @@ class Session {
     const g = d.game, o = a.a === 'take' && g.phase === 'trade' && g.offers.find(x => x.id === a.id);
     if (o && (o.claims || g.pl.some(q => q.i !== p.i && q.i !== o.i && !this.auto(q) && !q.ready && q.pos * p.pos > 0))) { const e = E.act(g, p.i, { a: 'claim', id: o.id, q: a.q }); if (!e && !this.claims[o.id]) this.claims[o.id] = this.claimEnd(); return e; }
     return E.act(g, p.i, a);
+  }
+  setMap(n) { // kisebb térképre váltva az eltűnő országok játékosai átülnek
+    const d = this.doc, next = E.onMap(n), ids = next.map(c => c.id), out = Object.keys(d.seats).filter(c => !ids.includes(c)); if (n !== 6 && n !== 9) return null;
+    if (Object.values(d.seats).filter(s => s.pid).length > n) return 'Hatnál több játékos van a szobában, ezért csak a kilencországos térkép választható.';
+    for (const c of out) { const s = d.seats[c]; delete d.seats[c]; if (!s.pid) continue; const t = ids.find(x => !d.seats[x]) || ids.find(x => d.seats[x].bot); delete s.ok; d.seats[t] = s; }
+    if (n === 9 && d.map !== 9 && this.mode === 'solo') next.slice(6).forEach((c, k) => { d.seats[c.id] = { bot: k % 2 ? 'konnyu' : 'eros', name: BOT_NAMES[c.id] }; });
+    d.map = n; return null;
   }
   faces() { for (const c in this.doc.seats) { const s = this.doc.seats[c]; if (s.bot && !s.av) s.av = window.Avatar.random(BOT_SEX[c]); } } // a gépek véletlen arcot kapnak
   changed() { // csak a gazdánál fut
@@ -173,7 +182,7 @@ class Session {
       const humans = g.pl.some(p => !this.auto(p) && !p.ready);
       if (!humans) { this.holdUntil = 0; for (let k = 0; k < 12 && g.pl.some(p => !p.ready); k++) E.marketTick(g, p => this.auto(p)); ch = true; for (const p of g.pl) p.ready = true; }
       else if (this.holdUntil) { if (now >= this.holdUntil) { this.holdUntil = 0; this.nextTick = now + 1200; ch = true; } }
-      else if (now > this.nextTick) { this.nextTick = now + PACE; const before = JSON.stringify([g.offers, g.trades.length, g.pl.map(p => p.ready)]); E.marketTick(g, p => this.auto(p), true); if (JSON.stringify([g.offers, g.trades.length, g.pl.map(p => p.ready)]) !== before) ch = true; }
+      else if (now > this.nextTick) { this.nextTick = now + PACE * Math.min(1, 6 / g.pl.length); const before = JSON.stringify([g.offers, g.trades.length, g.pl.map(p => p.ready)]); E.marketTick(g, p => this.auto(p), true); if (JSON.stringify([g.offers, g.trades.length, g.pl.map(p => p.ready)]) !== before) ch = true; }
     } else for (const p of g.pl) if (this.auto(p) && !p.ready && now > this.jobs[p.i]) {
       if (g.phase === 'dispatch') E.botDispatch(g, p.i); else if (g.phase === 'auction') E.botBid(g, p.i); else E.botBuild(g, p.i); p.ready = true; ch = true;
     }

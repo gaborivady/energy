@@ -27,6 +27,10 @@ const COUNTRIES = [
   { id: 'napfold',   name: 'Napraforgónia', land: 'plain',    bonus: 'sun',   disc: { sun: 0.85 },  perk: 'A naperőmű itt 15%-kal olcsóbb.' },
   { id: 'szelfok',   name: 'Szélfok',       land: 'coast',    bonus: 'wind',  disc: { wind: 0.9 },  perk: 'A szélerőmű itt 10%-kal olcsóbb.' },
   { id: 'kagylopart',name: 'Kagylópart',    land: 'coast',    bonus: 'wind',  disc: { coal: 0.9 },  perk: 'A szénerőmű itt 10%-kal olcsóbb.' },
+  // a kilencországos térkép harmadik sora
+  { id: 'jegorom',   name: 'Jégorom',       land: 'mountain', bonus: 'hydro', disc: { hydro: 0.95 }, perk: 'A vízerőmű itt 5%-kal olcsóbb.' },
+  { id: 'kalaszfold',name: 'Kalászföld',    land: 'plain',    bonus: 'sun',   disc: { bio: 0.85 },  perk: 'A biomassza-erőmű itt 15%-kal olcsóbb.' },
+  { id: 'kodrev',    name: 'Ködrév',        land: 'coast',    bonus: 'wind',  disc: { oil: 0.85 },  perk: 'Az olajerőmű itt 15%-kal olcsóbb.' },
 ];
 const RULES = {
   startCash: 250, startDemand: 80, bonusMW: 10,
@@ -104,6 +108,7 @@ function rnd(s) { // mulberry32, az állapot a játékállásban van
 }
 function shuffle(s, a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd(s) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function draw(s, holder, key, src) { if (!holder[key] || !holder[key].length) holder[key] = shuffle(s, src); return holder[key].pop(); }
+const onMap = n => COUNTRIES.slice(0, n === 9 ? 9 : 6); // a választott térkép országai
 const country = id => COUNTRIES.find(c => c.id === id);
 const canBuild = (p, t) => !TYPES[t].land || TYPES[t].land === country(p.c).land;
 const count = (p, t) => p.plants.reduce((n, x) => n + (x.t === t ? 1 : 0), 0);
@@ -111,9 +116,9 @@ const active = p => p.plants.filter(x => !x.isNew);
 const eventOf = s => EVENTS.find(e => e.id === s.event) || null;
 
 /* ---------- Új játék ---------- */
-function create({ players, rounds, seed, timer }) {
+function create({ players, rounds, seed, timer, map }) {
   const s = {
-    v: 4, rng: (seed || Math.floor(Math.random() * 2 ** 31)) | 0, rounds, timer: timer || 0,
+    v: 4, map: map === 9 ? 9 : 6, rng: (seed || Math.floor(Math.random() * 2 ** 31)) | 0, rounds, timer: timer || 0,
     phase: 'setup', round: 0, event: null, seen: [], eventDeck: [], eventTarget: null,
     base: { atom: 0.2, gas: 0.3, coal: 0.35, bio: 0.2, oil: 0.4 }, fuel: { atom: 0.2, gas: 0.3, coal: 0.35, bio: 0.2, oil: 0.4 },
     imp: RULES.importPrice, exp: RULES.exportPrice,
@@ -305,7 +310,7 @@ function act(s, i, a) {
     case 'choose': if (s.phase !== 'dispatch' || p.ready || !(eventOf(s) || {}).opt) return 'Most nem választhatsz.'; p.choice = a.k === 0 ? 0 : 1; return null;
     case 'bid': {
       if (s.phase !== 'auction' || p.ready) return 'Most nincs árverés.';
-      const b = Math.round(+a.b || 0); if (b > p.cash) return 'Nincs rá elég pénzed.'; if (b && b < RULES.minBid) return 'Ez a legkisebb licitnél is kevesebb.';
+      const b = Math.round(+a.b || 0); if (b > 0 && b > p.cash) return 'Nincs rá elég pénzed.'; if (b && b < RULES.minBid) return 'Ez a legkisebb licitnél is kevesebb.';
       p.bid = Math.max(0, b); p.ready = true; return null;
     }
     case 'buy': {
@@ -488,7 +493,10 @@ function botTick(s, i) { // egy lélegzetvételnyi alkudozás
   const sell = p.pos > 0, human = o => s.pl[o.i].bot ? 0 : 1; // az elfogadható árú ajánlatok közül az emberé az első
   const o = s.offers.filter(q => q.i !== i && !q.claims && (sell ? q.side === 'buy' && q.price >= pr - 1e-9 : q.side === 'sell' && q.price <= pr + 1e-9))
     .sort((a, b) => human(b) - human(a) || (sell ? b.price - a.price : a.price - b.price))[0];
-  if (o) { act(s, i, { a: 'take', id: o.id, q: !sell && o.price > s.imp - 0.04 ? Math.min(o.q, botQty(s, p)) : o.q }); if (!p.pos || sell !== p.pos > 0) return; }
+  if (o) { // azonos árú emberi ajánlatokból arányosan, nem a kitétel sorrendjében
+    const want = !sell && o.price > s.imp - 0.04 ? Math.min(Math.abs(p.pos), botQty(s, p)) : Math.abs(p.pos);
+    const ties = human(o) ? s.offers.filter(q => q.i !== i && !q.claims && q.side === o.side && human(q) && Math.abs(q.price - o.price) < 1e-9) : [o];
+    const ids = ties.map(q => q.id), part = split(ties.map(q => q.q), want); ids.forEach((id, k) => { if (part[k] > 0) act(s, i, { a: 'take', id, q: part[k] }); }); if (!p.pos || sell !== p.pos > 0) return; }
   if (s.tick >= (i % 3)) { const z = botPrice(s, p); if (z !== null) act(s, i, { a: 'offer', q: botQty(s, p), price: z }); }
   if (s.tick >= 8) p.ready = true;
 }
@@ -497,6 +505,6 @@ function marketTick(s, isBot, oneDeal) { // oneDeal: lépésenként legfeljebb e
   for (const i of shuffle(s, s.pl.map(p => p.i))) if (isBot(s.pl[i])) { botTick(s, i); if (oneDeal && s.trades.length > n) break; }
 }
 
-const API = { award, fairPrice, dealGain, exNeed, exRest, split, bonusOn, canBuild, PROJECTS, project, perk, impCap, expPrice, fuelPrice, urgent, botChoose, botBid, TYPES, ORDER, THERMAL, RENEW, COUNTRIES, RULES, EVENTS, STYLES, create, act, advance, startRound, forecast, breakdown, supply, fuelCost, battCap, range, plantValue, portfolio, total, price, count, active, country, eventOf, ranking, suggest, botBuild, botDispatch, botOpen, marketTick, clamp, r2 };
+const API = { onMap, award, fairPrice, dealGain, exNeed, exRest, split, bonusOn, canBuild, PROJECTS, project, perk, impCap, expPrice, fuelPrice, urgent, botChoose, botBid, TYPES, ORDER, THERMAL, RENEW, COUNTRIES, RULES, EVENTS, STYLES, create, act, advance, startRound, forecast, breakdown, supply, fuelCost, battCap, range, plantValue, portfolio, total, price, count, active, country, eventOf, ranking, suggest, botBuild, botDispatch, botOpen, marketTick, clamp, r2 };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.Engine = API;
 })(typeof window !== 'undefined' ? window : globalThis);

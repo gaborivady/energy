@@ -12,8 +12,9 @@ const EN = {
     sziklavar: ['Stonekeep', 'Nuclear plants cost 6% less here.'], fenyves: ['Pinewood', 'Batteries cost 30% less here.'],
     ronasag: ['Meadowland', 'Gas plants cost 10% less here.'], napfold: ['Sunfloria', 'Solar farms cost 15% less here.'],
     szelfok: ['Cape Gale', 'Wind farms cost 10% less here.'], kagylopart: ['Shellshore', 'Coal plants cost 10% less here.'],
+    jegorom: ['Frostpeak', 'Hydro plants cost 5% less here.'], kalaszfold: ['Barleyfield', 'Biomass plants cost 15% less here.'], kodrev: ['Mistport', 'Oil plants cost 15% less here.'],
   },
-  bots: { sziklavar: 'Granite Greta', fenyves: 'Pinecone Pete', ronasag: 'Prairie Paul', napfold: 'Sunny Nora', szelfok: 'Gusty Gus', kagylopart: 'Shelly Kate' },
+  bots: { sziklavar: 'Granite Greta', fenyves: 'Pinecone Pete', ronasag: 'Prairie Paul', napfold: 'Sunny Nora', szelfok: 'Gusty Gus', kagylopart: 'Shelly Kate', jegorom: 'Frosty Fiona', kalaszfold: 'Barley Barney', kodrev: 'Misty May' },
   styles: { zold: 'green energy fan', atom: 'nuclear believer', keresk: 'trader', vegyes: 'cautious portfolio builder' },
   events: {
     kanikula: ['Heatwave', 'Air conditioning is on everywhere. Demand rises by 8 MW, but the sun shines brighter too.'],
@@ -56,6 +57,7 @@ const EN = {
     'Nincs ilyen játékos.': 'No such player.', 'Most nem állíthatod a termelést.': "You can't adjust production now.", 'Nincs ilyen erőmű.': 'No such plant.', 'Ez az erőmű a te országodban nem építhető.': "This plant can't be built in your country.", 'Most nem választhatsz.': "You can't choose now.", 'Most nincs árverés.': 'There is no auction now.', 'Ez a legkisebb licitnél is kevesebb.': 'This is below the minimum bid.', 'Most nem építhetsz.': "You can't build now.",
     'Nincs több alkalmas hely ehhez az erőműhöz.': 'There are no more suitable sites for this plant.', 'Nincs rá elég pénzed.': "You can't afford this.", 'Nincs mit visszavonni.': 'There is nothing to undo.',
     'Most nem kezelhetsz hitelt.': "You can't manage loans now.", 'Több hitelt nem adnak.': 'The bank will not lend you any more.', 'Nincs elég pénzed a törlesztéshez.': "You don't have enough money to repay the loan.",
+    'Hatnál több játékos van a szobában, ezért csak a kilencországos térkép választható.': 'There are more than six players in the room, so only the nine-country map is available.',
     'Most zárva a piac.': 'The market is closed.', 'Erre az ajánlatodra már jelentkeztek, a visszaszámlálás végén eldől.': 'Players have already applied for this offer. It will be settled when the countdown ends.', 'A piac még nem nyitott ki.': 'The market is not open yet.', 'Nincs többleted vagy hiányod.': 'You have no surplus or shortage.', 'Ezt az ajánlatot már elvitték.': 'Someone has already taken this offer.',
     'Csak akkor vehetsz, ha hiányod van.': 'You can only buy when you have a shortage.', 'Csak akkor adhatsz el, ha többleted van.': 'You can only sell when you have a surplus.', 'Ismeretlen lépés.': 'Unknown move.',
     'Ez az ország már foglalt.': 'This country is already taken.', 'Legalább két ország kell a játékhoz.': 'You need at least two countries to play.', 'Ebben a játékban nincs országod.': 'You have no country in this game.',
