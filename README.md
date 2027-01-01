@@ -17,6 +17,7 @@ Körökre osztott, online energiapiaci társasjáték 1–6 főre, 13 éves kort
 
 Aki szobát nyit, az a gazda. A többiek QR-kóddal, linkkel vagy a hatjegyű kóddal lépnek be, regisztráció nincs. Az üres helyeket gépi játékosok tölthetik be.
 
+- A váróteremben mindenki az „Ezt választom” gombbal jelzi, hogy megvan az országa. A gazda látja, ki válogat még, de szükség esetén nélkülük is indíthat.
 - A játékosok böngészői két nyilvános, ingyenes MQTT-közvetítőn (HiveMQ, EMQX) keresztül üzennek egymásnak a 8884-es és a 8084-es porton. Elég, ha az egyik működik. Ezekre a szolgáltatásokra nincs rendelkezésre állási garancia.
 - Az üzenetek titkosítva mennek, a kulcs a szobakódból készül. Baráti játékhoz ez elég, bizalmas adatot viszont ne írj a névmezőbe.
 - Ha valaki 20 másodpercre eltűnik, gépi játékos helyettesíti, és ugyanazzal a kóddal visszatérhet. Ha a gazda tűnik el, körülbelül 15 másodperc múlva egy másik játékos gépe viszi tovább a játékot.
