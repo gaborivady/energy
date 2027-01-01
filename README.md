@@ -35,7 +35,7 @@ A kezdőképernyő Avatár gombjával mindenki saját arcot állíthat össze: n
 
 - **Ársáv:** a méltányos árat és az ajánlatokat mutatja a külföldi, a tőzsdei és az áramszüneti árhoz képest.
 - **Ajánlatok:** külön oszlopban az eladók és a vevők, legjobb árral elöl. Elfogadás előtt látszik, mennyivel jár jobban a játékos, mint üzlet nélkül.
-- **Arányos elosztás:** ha egy ajánlatot több ember is elvihet, az első jelentkezés után 3 másodpercig mások is beszállhatnak (`CLAIM` a `src/session.js` elején), aztán az igények arányában kapnak belőle.
+- **Arányos elosztás:** ha egy ajánlatot több ember is elvihet, a közös visszaszámlálás végéig bárki jelentkezhet rá; ha az már lejárt, az első jelentkezéstől 15 másodpercig (`CLAIM` a `src/session.js` elején). Utána az igények arányában kapnak belőle. Ha már senki sem jelentkezhet, azonnal eldől.
 
 ## Nyelv
 

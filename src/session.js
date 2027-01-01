@@ -4,7 +4,7 @@
 'use strict';
 const E = window.Engine;
 const HB = 4000, AWAY = 20000, HOST_LOST = 14000;
-const THINK = 30000, PACE = 3000, PREP = 15000, CLAIM = 3000; // CLAIM: ha többen is vihetik ugyanazt az ajánlatot, ennyi ideig jelentkezhetnek rá // piac: ennyi ideig csak az emberek köthetnek üzletet, utána ilyen ütemben alkudoznak a gépek
+const THINK = 30000, PACE = 3000, PREP = 15000, CLAIM = 15000; // CLAIM: ha többen is vihetik ugyanazt az ajánlatot, a közös visszaszámlálás végéig jelentkezhetnek; ha az már lejárt, az első jelentkezéstől ennyi ideig // piac: ennyi ideig csak az emberek köthetnek üzletet, utána ilyen ütemben alkudoznak a gépek
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem('feszultseg.' + k)); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem('feszultseg.' + k, JSON.stringify(v)); } catch (e) {} },
@@ -41,7 +41,10 @@ class Session {
   get game() { return this.doc && this.doc.game; }
   get me() { return this.game ? this.game.pl.find(p => p.pid === this.pid) || null : null; }
   mySeat() { const s = this.doc && this.doc.seats; return s ? Object.keys(s).find(c => s[c].pid === this.pid) || null : null; }
-  stamp() { const n = Date.now(); this.doc.left = this.deadline ? Math.max(1, this.deadline - n) : 0; this.doc.prep = this.prepUntil ? Math.max(1, this.prepUntil - n) : 0; this.doc.hold = this.holdUntil ? Math.max(0, this.holdUntil - n) : 0; }
+  /* Meddig lehet jelentkezni? A közös visszaszámlálás végéig; ha az már nem fut, az első jelentkezéstől CLAIM ideig. */
+  claimEnd() { return this.holdUntil ? Math.max(this.holdUntil, Date.now() + 3000) : Date.now() + CLAIM; }
+  claimMs(o) { return o.left ? Math.max(0, o.left - (Date.now() - this.leftAt)) : 0; }
+  stamp() { const n = Date.now(); this.doc.left = this.deadline ? Math.max(1, this.deadline - n) : 0; this.doc.prep = this.prepUntil ? Math.max(1, this.prepUntil - n) : 0; this.doc.hold = this.holdUntil ? Math.max(0, this.holdUntil - n) : 0; if (this.game) for (const o of this.game.offers || []) if (o.claims) o.left = Math.max(1, (this.claims[o.id] || n) - n); else delete o.left; }
   prepMs() { return this.doc && this.doc.prep ? Math.max(0, this.doc.prep - (Date.now() - this.leftAt)) : 0; }
   holdMs() { return this.doc && this.doc.hold ? Math.max(0, this.doc.hold - (Date.now() - this.leftAt)) : 0; }
   leftMs() { return this.doc && this.doc.left ? Math.max(0, this.doc.left - (Date.now() - this.leftAt)) : null; }
@@ -122,7 +125,7 @@ class Session {
     if (a.a === 'again') { if (!host || d.game.phase !== 'end') return null; d.game = null; this.deadline = 0; for (const c in d.seats) delete d.seats[c].ok; return null; }
     const p = d.game.pl.find(p => p.pid === pid); if (!p) return 'Ebben a játékban nincs országod.';
     const g = d.game, o = a.a === 'take' && g.phase === 'trade' && g.offers.find(x => x.id === a.id);
-    if (o && (o.claims || g.pl.some(q => q.i !== p.i && q.i !== o.i && !this.auto(q) && !q.ready && q.pos * p.pos > 0))) { const e = E.act(g, p.i, { a: 'claim', id: o.id, q: a.q }); if (!e && !this.claims[o.id]) this.claims[o.id] = Date.now() + CLAIM; return e; }
+    if (o && (o.claims || g.pl.some(q => q.i !== p.i && q.i !== o.i && !this.auto(q) && !q.ready && q.pos * p.pos > 0))) { const e = E.act(g, p.i, { a: 'claim', id: o.id, q: a.q }); if (!e && !this.claims[o.id]) this.claims[o.id] = this.claimEnd(); return e; }
     return E.act(g, p.i, a);
   }
   faces() { for (const c in this.doc.seats) { const s = this.doc.seats[c]; if (s.bot && !s.av) s.av = window.Avatar.random(BOT_SEX[c]); } } // a gépek véletlen arcot kapnak
@@ -164,7 +167,9 @@ class Session {
     if (this.deadline && now > this.deadline + 1500) { for (const p of g.pl) if (!p.ready) { p.ready = true; ch = true; } }
     if (this.prepUntil) { const go = g.pl.every(p => this.auto(p) || p.go); if (now < this.prepUntil && !go) { if (ch) this.changed(); return; } if (this.deadline) this.deadline -= Math.max(0, this.prepUntil - now); this.prepUntil = 0; g.prep = false; this.openMarket(); return this.changed(); }
     if (g.phase === 'trade') {
-      for (const o of g.offers.filter(o => o.claims)) if (now >= (this.claims[o.id] || 0) || g.pl.every(p => this.auto(p) || p.ready)) { E.award(g, o.id); delete this.claims[o.id]; ch = true; }
+      for (const id in this.claims) if (!g.offers.some(o => o.id === +id && o.claims)) delete this.claims[id];
+      const more = o => g.pl.some(p => !this.auto(p) && !p.ready && p.i !== o.i && (o.side === 'sell' ? p.pos < 0 : p.pos > 0) && !o.claims.some(c => c.i === p.i)); // jöhet még valaki?
+      for (const o of g.offers.filter(o => o.claims)) if (now >= (this.claims[o.id] || 0) || !more(o)) { E.award(g, o.id); delete this.claims[o.id]; ch = true; }
       const humans = g.pl.some(p => !this.auto(p) && !p.ready);
       if (!humans) { this.holdUntil = 0; for (let k = 0; k < 12 && g.pl.some(p => !p.ready); k++) E.marketTick(g, p => this.auto(p)); ch = true; for (const p of g.pl) p.ready = true; }
       else if (this.holdUntil) { if (now >= this.holdUntil) { this.holdUntil = 0; this.nextTick = now + 1200; ch = true; } }

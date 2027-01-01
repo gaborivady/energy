@@ -329,16 +329,17 @@ function act(s, i, a) {
       if (s.phase !== 'trade') return 'Most zárva a piac.'; if (s.prep) return 'A piac még nem nyitott ki.';
       const side = p.pos > 0 ? 'sell' : p.pos < 0 ? 'buy' : null; if (!side) return 'Nincs többleted vagy hiányod.';
       const q = clamp(Math.round(+a.q || 0), 1, Math.abs(p.pos)), pr = r2(clamp(Math.round((+a.price || 0) * 20) / 20, RULES.minTrade, RULES.maxTrade));
-      if (s.offers.some(o => o.i === i && o.claims)) return 'Erre az ajánlatodra már jelentkeztek, pár másodperc, és eldől.';
+      if (s.offers.some(o => o.i === i && o.claims)) return 'Erre az ajánlatodra már jelentkeztek, a visszaszámlálás végén eldől.';
       s.offers = s.offers.filter(o => o.i !== i); s.offers.push({ id: s.oid++, i, side, q, price: pr }); return null;
     }
-    case 'cancel': if (s.offers.some(o => o.i === i && o.claims)) return 'Erre az ajánlatodra már jelentkeztek, pár másodperc, és eldől.'; s.offers = s.offers.filter(o => o.i !== i); return null;
+    case 'cancel': if (s.offers.some(o => o.i === i && o.claims)) return 'Erre az ajánlatodra már jelentkeztek, a visszaszámlálás végén eldől.'; s.offers = s.offers.filter(o => o.i !== i); return null;
     case 'claim': { // ha többen is versenyezhetnek érte: jelentkezés, pár másodperc múlva arányos elosztás
       if (s.phase !== 'trade') return 'Most zárva a piac.'; if (s.prep) return 'A piac még nem nyitott ki.';
       const o = s.offers.find(q => q.id === a.id); if (!o || o.i === i) return 'Ezt az ajánlatot már elvitték.';
       if (o.side === 'sell' ? p.pos >= 0 : p.pos <= 0) return o.side === 'sell' ? 'Csak akkor vehetsz, ha hiányod van.' : 'Csak akkor adhatsz el, ha többleted van.';
       const q = clamp(Math.round(+a.q || o.q), 1, Math.min(o.q, Math.abs(p.pos))); o.claims = (o.claims || []).filter(c => c.i !== i); o.claims.push({ i, q }); return null;
     }
+    case 'unclaim': { const o = s.offers.find(q => q.id === a.id); if (o && o.claims) { o.claims = o.claims.filter(c => c.i !== i); if (!o.claims.length) delete o.claims; } return null; }
     case 'take': {
       if (s.phase !== 'trade') return 'Most zárva a piac.'; if (s.prep) return 'A piac még nem nyitott ki.';
       const o = s.offers.find(q => q.id === a.id); if (!o || o.i === i) return 'Ezt az ajánlatot már elvitték.';

@@ -89,12 +89,25 @@ const city = (x, y) => `<g class="city" transform="translate(${x} ${y})"><path d
 const cityPos = c => [TILES[c].c[0] + 18, TILES[c].c[1] + 6];
 const LINES = [['sziklavar', 'ronasag'], ['ronasag', 'szelfok'], ['fenyves', 'napfold'], ['napfold', 'kagylopart'], ['sziklavar', 'fenyves'], ['ronasag', 'napfold'], ['szelfok', 'kagylopart']];
 function wire(p, q) { const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2 + 20; return `M${p[0]} ${p[1] + 14}Q${mx} ${my + 14} ${q[0]} ${q[1] + 14}`; }
+/* Színátmenet a határoknál: a szomszéd színe egyre halványabb sávokban (szűrő nélkül, hogy telefonon is gyors maradjon).
+   A határvonalon fele-fele a keverék, onnan BLEND egységnyire fogy el. */
+const BLEND = 38, STEPS = 12; let mapN = 0;
+function blend(id, col) {
+  const vs = TILES[id].v; let h = '';
+  for (const o in TILES) {
+    const c = LANDC[window.Engine.country(o).land][0], w = TILES[o].v, m = [...vs].filter(v => w.includes(v)); if (o === id || c === col || m.length < 2) continue;
+    const d = 'M' + edge(m[0], m[1]).map(p => p.map(n => n.toFixed(1)).join(' ')).join('L'), f = k => 0.5 * (1 - Math.sin(Math.PI / 2 * k / STEPS)); // összesített fedés a k. sávig
+    for (let k = STEPS; k > 0; k--) h += `<path d="${d}" stroke="${c}" stroke-width="${(2 * BLEND * k / STEPS).toFixed(1)}" stroke-opacity="${(1 - (1 - f(k - 1)) / (1 - f(k))).toFixed(4)}"/>`;
+  }
+  return h;
+}
 function mapSvg() {
+  const pre = 'm' + ++mapN + '-';
   let h = `<svg class="map" viewBox="0 0 1100 660" role="img" aria-label="${window.I18n.L('A kontinens hat országa', 'The six countries of the continent')}"><g class="waves" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".28">${[[985, 90], [30, 24], [470, 24], [1000, 210], [1010, 520], [300, 648], [960, 640], [14, 520], [590, 646]].map(([x, y]) => `<path d="M${x} ${y} q9 -9 18 0 t18 0 t18 0"/>`).join('')}</g>`;
   for (const id in TILES) { const d = shape(TILES[id].v), c = LANDC[window.Engine.country(id).land]; h += `<path d="${d}" transform="translate(0 15)" fill="${INK}" opacity=".9"/>`; }
   for (const id in TILES) {
     const T = TILES[id], C = window.Engine.country(id), c = LANDC[C.land], [x, y] = T.c;
-    h += `<g class="tile" data-c="${id}" tabindex="0" role="button" aria-label="${C.name}"><path class="land" d="${shape(T.v)}" fill="${c[0]}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>${decor[C.land](x, y)}</g>`;
+    h += `<g class="tile" data-c="${id}" tabindex="0" role="button" aria-label="${C.name}"><clipPath id="${pre + id}"><path d="${shape(T.v)}"/></clipPath><g class="land"><path d="${shape(T.v)}" fill="${c[0]}"/><g clip-path="url(#${pre + id})" fill="none" stroke-linejoin="round" stroke-linecap="round">${blend(id, c[0])}</g></g><path class="rim" d="${shape(T.v)}" fill="none" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>${decor[C.land](x, y)}</g>`;
   }
   h += `<g class="wires" fill="none" stroke="${INK}" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round">${LINES.map(([a, b]) => `<path d="${wire(cityPos(a), cityPos(b))}"/>`).join('')}<path d="${wire(cityPos('szelfok'), FOREIGN)}"/><path d="${wire(cityPos('kagylopart'), FOREIGN)}"/></g>`;
   h += `<g transform="translate(${FOREIGN[0]} ${FOREIGN[1]})"><path d="M-30 26 V6 L0 -18 L30 6 V26Z" fill="#E4412B" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M3 -6 L-8 10 H0 L-4 22 L10 4 H2Z" fill="#FFC629" stroke="${INK}" stroke-width="2"/><text class="lbl" y="52" text-anchor="middle">${window.I18n.L('Külföld', 'Abroad')}</text></g>`;
