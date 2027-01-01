@@ -4,7 +4,7 @@
 'use strict';
 const E = window.Engine;
 const HB = 4000, AWAY = 20000, HOST_LOST = 14000;
-const THINK = 30000, PACE = 3000, PREP = 15000; // piac: ennyi ideig csak az emberek köthetnek üzletet, utána ilyen ütemben alkudoznak a gépek
+const THINK = 30000, PACE = 3000, PREP = 15000, CLAIM = 3000; // CLAIM: ha többen is vihetik ugyanazt az ajánlatot, ennyi ideig jelentkezhetnek rá // piac: ennyi ideig csak az emberek köthetnek üzletet, utána ilyen ütemben alkudoznak a gépek
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem('feszultseg.' + k)); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem('feszultseg.' + k, JSON.stringify(v)); } catch (e) {} },
@@ -20,7 +20,7 @@ const BOT_STYLE = { sziklavar: 'atom', fenyves: 'zold', ronasag: 'keresk', napfo
 class Session {
   constructor(o) { // {mode:'solo'|'online', code, name, host, doc}
     this.mode = o.mode; this.code = o.code || null; this.name = o.name; this.cb = o.cb;
-    this.pid = o.pid || rid(); this.isHost = !!o.host; this.seen = {}; this.pending = []; this.seq = Date.now(); this.lastHost = Date.now(); this.jobs = {}; this.links = 0; this.stopped = false;
+    this.pid = o.pid || rid(); this.isHost = !!o.host; this.seen = {}; this.pending = []; this.seq = Date.now(); this.lastHost = Date.now(); this.jobs = {}; this.claims = {}; this.links = 0; this.stopped = false;
     this.doc = o.doc || null; this.leftAt = Date.now(); this.wantName = o.name; this.av = window.Avatar.clean(o.av); this.prev = o.prev || null;
     if (this.isHost && !this.doc) {
       this.doc = { epoch: 1, v: 1, host: this.pid, mode: this.mode, code: this.code, rounds: 10, timer: 0, seats: {}, game: null, acks: {}, left: 0 };
@@ -121,7 +121,9 @@ class Session {
     }
     if (a.a === 'again') { if (!host || d.game.phase !== 'end') return null; d.game = null; this.deadline = 0; for (const c in d.seats) delete d.seats[c].ok; return null; }
     const p = d.game.pl.find(p => p.pid === pid); if (!p) return 'Ebben a játékban nincs országod.';
-    return E.act(d.game, p.i, a);
+    const g = d.game, o = a.a === 'take' && g.phase === 'trade' && g.offers.find(x => x.id === a.id);
+    if (o && (o.claims || g.pl.some(q => q.i !== p.i && q.i !== o.i && !this.auto(q) && !q.ready && q.pos * p.pos > 0))) { const e = E.act(g, p.i, { a: 'claim', id: o.id, q: a.q }); if (!e && !this.claims[o.id]) this.claims[o.id] = Date.now() + CLAIM; return e; }
+    return E.act(g, p.i, a);
   }
   faces() { for (const c in this.doc.seats) { const s = this.doc.seats[c]; if (s.bot && !s.av) s.av = window.Avatar.random(BOT_SEX[c]); } } // a gépek véletlen arcot kapnak
   changed() { // csak a gazdánál fut
@@ -134,7 +136,7 @@ class Session {
   /* ---- óramű ---- */
   auto(p) { return !!p.bot || p.away; }
   enterPhase() {
-    const g = this.game; this.jobs = {}; this.allReadyAt = 0; if (!g) return; const now = Date.now();
+    const g = this.game; this.jobs = {}; this.claims = {}; this.allReadyAt = 0; if (!g) return; const now = Date.now();
     const mult = g.phase === 'setup' ? 2 : 1; this.deadline = this.doc.timer && g.phase !== 'end' ? now + this.doc.timer * 1000 * mult + (g.phase === 'dispatch' ? 6000 : 0) : 0;
     for (const p of g.pl) this.jobs[p.i] = now + 900 + Math.random() * 2600; this.nextTick = now + 1800; this.holdUntil = 0; this.prepUntil = 0;
     if (this.deadline && g.trades.length && (g.phase === 'auction' || (g.phase === 'build' && !g.sale))) this.deadline += 30000; // a piaci összefoglaló ideje
@@ -162,6 +164,7 @@ class Session {
     if (this.deadline && now > this.deadline + 1500) { for (const p of g.pl) if (!p.ready) { p.ready = true; ch = true; } }
     if (this.prepUntil) { const go = g.pl.every(p => this.auto(p) || p.go); if (now < this.prepUntil && !go) { if (ch) this.changed(); return; } if (this.deadline) this.deadline -= Math.max(0, this.prepUntil - now); this.prepUntil = 0; g.prep = false; this.openMarket(); return this.changed(); }
     if (g.phase === 'trade') {
+      for (const o of g.offers.filter(o => o.claims)) if (now >= (this.claims[o.id] || 0) || g.pl.every(p => this.auto(p) || p.ready)) { E.award(g, o.id); delete this.claims[o.id]; ch = true; }
       const humans = g.pl.some(p => !this.auto(p) && !p.ready);
       if (!humans) { this.holdUntil = 0; for (let k = 0; k < 12 && g.pl.some(p => !p.ready); k++) E.marketTick(g, p => this.auto(p)); ch = true; for (const p of g.pl) p.ready = true; }
       else if (this.holdUntil) { if (now >= this.holdUntil) { this.holdUntil = 0; this.nextTick = now + 1200; ch = true; } }

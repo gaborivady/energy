@@ -54,7 +54,7 @@ class Channel {
       if (!window.crypto || !crypto.subtle) throw new Error('insecure');
       const h = await crypto.subtle.digest('SHA-256', te.encode('feszultseg/kulcs/' + code));
       this.key = await crypto.subtle.importKey('raw', h, 'AES-GCM', false, ['encrypt', 'decrypt']);
-      const topic = 'feszultseg/3/' + hex(await crypto.subtle.digest('SHA-256', te.encode('feszultseg/szoba/' + code))).slice(0, 32);
+      const topic = 'feszultseg/6/' + hex(await crypto.subtle.digest('SHA-256', te.encode('feszultseg/szoba/' + code))).slice(0, 32);
       const own = new URLSearchParams(location.search).get('broker');
       if (this.closed) return;
       this.links = (own ? [own] : BROKERS).map(u => new Link(u, topic, b => this.receive(b), () => this.onState(this.up())));

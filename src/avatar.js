@@ -3,9 +3,9 @@
 'use strict';
 const INK = '#0B2B33', S = `stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
 const SKIN = ['#FBE0C8', '#F1C39B', '#D99E6C', '#A86B42', '#6B4028'], HAIR = ['#2A2524', '#6B4226', '#E3B655', '#C2562B', '#B9BEC3'];
-const CLOTH = ['#E4412B', '#F08A24', '#FFC629', '#1E9E6A', '#2C7BE5', '#7A4FBF', '#F4F8F3'];
+const CLOTH = ['#E4412B', '#F08A24', '#FFC629', '#1E9E6A', '#2C7BE5', '#7A4FBF', '#F4F8F3', '#1B1D21'];
 /* g: nem (0 férfi, 1 nő), s: bőr, h: hajszín, l: hajhossz, c: sapka (0 nincs), v: napszemüveg, r: ruha */
-const SIZE = { g: 2, s: 5, h: 5, l: 3, c: 4, v: 2, r: 7 };
+const SIZE = { g: 2, s: 5, h: 5, l: 3, c: 4, v: 2, r: 8 };
 const clean = o => { const a = {}; for (const k in SIZE) { const n = o && Math.floor(+o[k]); a[k] = n >= 0 && n < SIZE[k] ? n : 0; } return a; };
 const random = g => { const a = {}; for (const k in SIZE) a[k] = Math.floor(Math.random() * SIZE[k]); if (Math.random() < 0.35) a.c = 0; a.v = Math.random() < 0.3 ? 1 : 0; if (g !== undefined) a.g = g; return a; };
 const HAT = ['', // 1 baseballsapka, 2 kötött sapka, 3 védősisak
@@ -26,7 +26,7 @@ function svg(o, bg, cls) {
   const mouth = f ? `<path d="M52 80 Q60 77.500 68 80 Q60 88 52 80Z" fill="#C8324A" ${S} style="stroke-width:1.600"/>` : `<path d="M51 80 Q60 87 69 80" fill="none" ${S}/>`;
   const shades = a.v ? `<path d="M36 61 L42 63 M84 61 L78 63 M56 64 Q60 61 64 64" fill="none" ${S}/><path d="M39 60 H57 Q58 74 48 75 Q39 74 39 60Z M63 60 H81 Q81 74 72 75 Q62 74 63 60Z" fill="#14252B" ${S}/><path d="M44 63 L41.500 69 M68 63 L65.500 69" stroke="#fff" stroke-opacity=".75" stroke-width="2.400" stroke-linecap="round"/>` : '';
   return `<svg class="av ${cls || ''}" viewBox="0 0 120 140" aria-hidden="true"><rect width="120" height="140" fill="${bg || '#CFE6E4'}"/>
-    <path d="${body}" fill="${cl}" ${S}/>${f ? '' : `<path d="M60 112 V140" ${S} stroke-opacity=".35"/>`}${back ? `<path d="${back}" fill="${ha}" ${S}/>` : ''}
+    <path d="${body}" fill="${cl}" ${S}/>${f ? '' : `<path d="M60 112 V140" ${a.r === 7 ? 'stroke="#fff" stroke-width="2.6" stroke-linecap="round"' : S} stroke-opacity=".35"/>`}${back ? `<path d="${back}" fill="${ha}" ${S}/>` : ''}
     <path d="${neck}" fill="${sk}" ${S}/><path d="M50 91 Q60 101 70 91 V96 Q60 105 50 96Z" fill="${INK}" opacity=".18"/>
     <ellipse cx="36" cy="67" rx="5" ry="7" fill="${sk}" ${S}/><ellipse cx="84" cy="67" rx="5" ry="7" fill="${sk}" ${S}/><path d="${head}" fill="${sk}" ${S}/>
     <circle cx="43" cy="76" r="4.500" fill="#E4412B" opacity=".2"/><circle cx="77" cy="76" r="4.500" fill="#E4412B" opacity=".2"/>${a.v ? '' : brow + eyes}<path d="M60 67 Q56.500 74 61 75" fill="none" ${S} style="stroke-width:2.200"/>${mouth}

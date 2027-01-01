@@ -33,6 +33,10 @@ A kereskedés lezárása után egy összefoglaló mutatja folyamábrán és táb
 
 A kezdőképernyő Avatár gombjával mindenki saját arcot állíthat össze: nem, bőrszín, hajszín, hajhossz, sapka, napszemüveg, ruhaszín. Az eszközön tárolódik, a többieknek csak a beállítások mennek át, kép nem. A gépi játékosok véletlen arcot kapnak. Rajzok: `src/avatar.js`.
 
+- **Ársáv:** a méltányos árat és az ajánlatokat mutatja a külföldi, a tőzsdei és az áramszüneti árhoz képest.
+- **Ajánlatok:** külön oszlopban az eladók és a vevők, legjobb árral elöl. Elfogadás előtt látszik, mennyivel jár jobban a játékos, mint üzlet nélkül.
+- **Arányos elosztás:** ha egy ajánlatot több ember is elvihet, az első jelentkezés után 3 másodpercig mások is beszállhatnak (`CLAIM` a `src/session.js` elején), aztán az igények arányában kapnak belőle.
+
 ## Nyelv
 
 - A nyelv a kezdőképernyőn választható, játék közben pedig a felső sávban (számítógépen) vagy a **?** gomb alatt a szabályoknál (telefonon is) váltható.
@@ -55,13 +59,15 @@ Egy kör: **hírek** (igény, időjárás, üzemanyagárak, esemény vagy dönt�
 | Nap | 0–10, átlag 6 | 20 | – | – | 8 | 3% |
 | Akkumulátor | 20 tárolás | 40 | – | – | 4 | 4% |
 | **Geotermikus** (csak hegyvidék) | mindig 15 | 70 | – | – | 3 | 3% |
-| **Biomassza** (csak síkság) | 10–30 | 75 | 0,15–0,25 | ±10 | 3 | 3% |
-| **Olaj** (csak tengerpart) | 0–40 | 50 | 0,30–0,50 | ±40 | 3 | 3% |
+| **Biomassza** (csak síkság) | 10–30 | 80 | 0,15–0,25 | ±10 | 3 | 3% |
+| **Olaj** (csak tengerpart) | 0–40 | 45 | 0,30–0,50 | ±40 | 3 | 3% |
 
 - Az azonos típusú erőművek egyre drágábbak (atom +5%, gáz és szén +8%, nap és akkumulátor +15%, szél +20%, víz +35%, geotermikus +35%, biomassza +30%, olaj +5% darabonként).
+- Az ország adottsága (+10 MW víz-, nap- vagy szélenergia körönként) csak akkor jár, ha működik legalább egy hozzá illő erőmű.
 - Új erőmű értéke az alapár 70%-a, utána körönként csökken, de 30% alá nem megy.
 - Külföld 1,00 tallérért ad és 0,20 tallérért vesz áramot, de egy országnak körönként legfeljebb 10 MW-ot ad.
-- **Áramszünet:** ami az import után is hiányzik, MW-onként 1,50 tallérba kerül, és az ország elsötétül a térképen.
+- **Áramtőzsde:** a kereskedés lezárása után automatikusan lép be. Napi készlete országonként 0, 1, 2 vagy 3 MW (véletlenszerűen), 1,30 tallérért ad és 0,35-ért vesz, és arányosan oszt el. Az értékek a `src/engine.js` `RULES.ex` sorában állíthatók.
+- **Áramszünet:** ami az import és a tőzsde után is hiányzik, MW-onként 1,50 tallérba kerül, és az ország elsötétül a térképen.
 - **Döntési kártyák** (3., 6., 9., 12., 15. kör): hét különböző kártya, mindenki titokban választ, a termelés lezárása után derül ki az eredmény.
 - **Árverés** (a 2., 5., 8., 11., 14. kör végén): zárt borítékos licit hat egyedi nagyberuházásra. Csak a győztes fizet, a legkisebb licit 20 tallér.
 

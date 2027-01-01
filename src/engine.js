@@ -9,8 +9,8 @@ const TYPES = {
   coal:  { name: 'Szénerőmű',    min: 10, max: 60,  start: 48, ramp: 15, cost: 100, fuel: [0.25, 0.45], esc: 0.08, limit: 3, dep: 0.05, thermal: true },
   // tájegységhez kötött erőművek: csak az ilyen földrajzú országok építhetik
   therm: { name: 'Geotermikus erőmű', land: 'mountain', min: 15, max: 15, avg: 1, cost: 70, esc: 0.35, limit: 3, dep: 0.03 },
-  bio:   { name: 'Biomassza-erőmű', land: 'plain', min: 10, max: 30, start: 25, ramp: 10, cost: 75, fuel: [0.15, 0.25], esc: 0.30, limit: 3, dep: 0.03, thermal: true, green: true },
-  oil:   { name: 'Olajerőmű', land: 'coast', min: 0, max: 40, start: 20, ramp: 40, cost: 50, fuel: [0.30, 0.50], esc: 0.05, limit: 3, dep: 0.03, thermal: true },
+  bio:   { name: 'Biomassza-erőmű', land: 'plain', min: 10, max: 30, start: 25, ramp: 10, cost: 80, fuel: [0.15, 0.25], esc: 0.30, limit: 3, dep: 0.03, thermal: true, green: true },
+  oil:   { name: 'Olajerőmű', land: 'coast', min: 0, max: 40, start: 20, ramp: 40, cost: 45, fuel: [0.30, 0.50], esc: 0.05, limit: 3, dep: 0.03, thermal: true },
   sun:   { name: 'Naperőmű',     min: 2,  max: 10,  avg: 0.55, cost: 20,  esc: 0.15, limit: 8, dep: 0.030 },
   wind:  { name: 'Szélerőmű',    min: 2,  max: 20,  avg: 0.60, cost: 50,  esc: 0.20, limit: 5,  dep: 0.030 },
   hydro: { name: 'Vízerőmű',     min: 5,  max: 30,  avg: 0.70, cost: 80,  esc: 0.35, limit: 3,  dep: 0.010 },
@@ -33,6 +33,7 @@ const RULES = {
   tariff: 1, importPrice: 1, exportPrice: 0.2, minTrade: 0.5, maxTrade: 1.5,
   importCap: 10, blackout: 1.5, // külföldről legfeljebb ennyi MW jöhet; ami azon felül hiányzik, MW-onként ennyibe kerül
   minBid: 20,
+  ex: { ask: 1.3, bid: 0.35, deck: [0, 1, 2, 3] }, // áramtőzsde: eladási és vételi ára, napi készlete országonként MW-ban
   loan: 100, maxLoans: 3, interest: 7,
   rounds: { gyors: 6, klasszikus: 10, maraton: 15 },
   award: { 6: 20, 10: 30, 15: 40 },
@@ -112,7 +113,7 @@ const eventOf = s => EVENTS.find(e => e.id === s.event) || null;
 /* ---------- Új játék ---------- */
 function create({ players, rounds, seed, timer }) {
   const s = {
-    v: 3, rng: (seed || Math.floor(Math.random() * 2 ** 31)) | 0, rounds, timer: timer || 0,
+    v: 4, rng: (seed || Math.floor(Math.random() * 2 ** 31)) | 0, rounds, timer: timer || 0,
     phase: 'setup', round: 0, event: null, seen: [], eventDeck: [], eventTarget: null,
     base: { atom: 0.2, gas: 0.3, coal: 0.35, bio: 0.2, oil: 0.4 }, fuel: { atom: 0.2, gas: 0.3, coal: 0.35, bio: 0.2, oil: 0.4 },
     imp: RULES.importPrice, exp: RULES.exportPrice,
@@ -165,10 +166,12 @@ const mult = (p, k) => p.proj.reduce((a, id) => a * (project(id)[k] || 1), 1);
 const impCap = (s, p) => ((eventOf(s) || {}).cap || RULES.importCap) + perk(p, 'cap');
 const expPrice = (s, p) => r2(s.exp + perk(p, 'exp'));
 const fuelPrice = (s, p, t) => s.fuel[t] * mult(p, 'fuel');
+/* Az országos adottság (+10 MW) csak akkor él, ha már működik legalább egy hozzá illő erőmű */
+const bonusOn = (p, withNew) => (withNew ? p.plants : active(p)).some(x => x.t === country(p.c).bonus);
 function breakdown(s, p) {
   const o = { atom: 0, gas: 0, coal: 0, bio: 0, oil: 0, therm: active(p).filter(x => x.t === 'therm').length * TYPES.therm.max, sun: renewOutput(s, p, 'sun'), wind: renewOutput(s, p, 'wind'), hydro: renewOutput(s, p, 'hydro') };
   for (const x of active(p)) if (TYPES[x.t].thermal) o[x.t] += x.lvl;
-  o.bonus = RULES.bonusMW; o.lost = p.lost; o.geo = perk(p, 'mw', x => x.green); o.fuzio = perk(p, 'mw', x => !x.green);
+  o.bonus = bonusOn(p) ? RULES.bonusMW : 0; o.lost = p.lost; o.geo = perk(p, 'mw', x => x.green); o.fuzio = perk(p, 'mw', x => !x.green);
   return o;
 }
 function supply(s, p) { const o = breakdown(s, p); return Math.max(0, o.atom + o.gas + o.coal + o.bio + o.oil + o.therm + o.sun + o.wind + o.hydro + o.bonus + o.geo + o.fuzio - o.lost); }
@@ -233,22 +236,32 @@ function resolve(s) { // a döntési kártya eredménye
 }
 function toTrade(s) {
   resolve(s);
+  { const k = draw(s, s, 'exDeck', RULES.ex.deck) * s.pl.length; s.ex = { sell: k, buy: k }; }
   s.phase = 'trade'; s.prep = false; s.tick = 0; s.offers = []; s.trades = [];
   for (const p of s.pl) { p.ownSupply = supply(s, p); p.pos = p.ownSupply - p.demand; p.go = false; p.ready = p.pos === 0; }
   const up = s.pl.some(p => p.pos > 0), dn = s.pl.some(p => p.pos < 0);
   s.noMarket = !(up && dn);
 }
+/* Áramtőzsde: a piac zárásakor lép be. A hiányt az import után, a többletet az akkumulátor után kezeli, és ha nem jut mindenkinek, igény szerint arányosan osztja el a készletét. */
+const exNeed = (s, p) => Math.max(0, -p.pos - p.charge - impCap(s, p));
+const exRest = p => Math.max(0, p.pos - (battCap(p) - p.charge));
+function split(want, stock) { // egész MW-ok arányosan, a maradék a legnagyobb törtrészeknek
+  const sum = want.reduce((a, b) => a + b, 0); if (sum <= stock) return want.slice();
+  const raw = want.map(w => w * stock / sum), out = raw.map(Math.floor); let left = stock - out.reduce((a, b) => a + b, 0);
+  raw.map((r, i) => [r - out[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).forEach(([, i]) => { if (left > 0 && out[i] < want[i]) { out[i]++; left--; } }); return out;
+}
 function settle(s) {
+  const exIn = split(s.pl.map(p => exNeed(s, p)), s.ex.sell), exOut = split(s.pl.map(exRest), s.ex.buy);
   const ev = eventOf(s) || {};
   for (const p of s.pl) {
-    const o = breakdown(s, p), R = { revenue: r2(p.demand * RULES.tariff), fuel: fuelCost(s, p), sold: 0, soldMW: 0, bought: 0, boughtMW: 0, charge: 0, discharge: 0, dark: 0, darkMW: 0, imp: 0, impMW: 0, exp: 0, expMW: 0, gift: p.gift || 0 };
+    const o = breakdown(s, p), R = { revenue: r2(p.demand * RULES.tariff), fuel: fuelCost(s, p), sold: 0, soldMW: 0, bought: 0, boughtMW: 0, charge: 0, discharge: 0, dark: 0, darkMW: 0, exIn: 0, exInMW: 0, exOut: 0, exOutMW: 0, imp: 0, impMW: 0, exp: 0, expMW: 0, gift: p.gift || 0 };
     for (const t of p.trades) { if (t.side === 'sell') { R.sold += t.q * t.price; R.soldMW += t.q; } else { R.bought += t.q * t.price; R.boughtMW += t.q; } }
     let pos = p.pos;
-    if (pos > 0) { const q = Math.min(pos, battCap(p) - p.charge); R.charge = q; p.charge += q; pos -= q; R.expMW = pos; R.exp = pos * expPrice(s, p); }
-    if (pos < 0) { const q = Math.min(-pos, p.charge); R.discharge = q; p.charge -= q; pos += q; R.impMW = Math.min(-pos, impCap(s, p)); R.imp = R.impMW * s.imp; R.darkMW = -pos - R.impMW; R.dark = R.darkMW * RULES.blackout; }
+    if (pos > 0) { const q = Math.min(pos, battCap(p) - p.charge); R.charge = q; p.charge += q; pos -= q; R.exOutMW = Math.min(pos, exOut[p.i]); R.exOut = R.exOutMW * Math.max(RULES.ex.bid, expPrice(s, p)); pos -= R.exOutMW; R.expMW = pos; R.exp = pos * expPrice(s, p); }
+    if (pos < 0) { const q = Math.min(-pos, p.charge); R.discharge = q; p.charge -= q; pos += q; R.impMW = Math.min(-pos, impCap(s, p)); R.imp = R.impMW * s.imp; R.exInMW = Math.min(-pos - R.impMW, exIn[p.i]); R.exIn = R.exInMW * RULES.ex.ask; R.darkMW = -pos - R.impMW - R.exInMW; R.dark = R.darkMW * RULES.blackout; }
     R.interest = ev.nointerest ? 0 : p.loans * RULES.interest;
-    for (const k of ['sold', 'bought', 'imp', 'exp', 'dark']) R[k] = r2(R[k]);
-    R.profit = r2(R.revenue - R.fuel + R.sold - R.bought - R.imp - R.dark + R.exp - R.interest + R.gift);
+    for (const k of ['sold', 'bought', 'imp', 'exp', 'dark', 'exIn', 'exOut']) R[k] = r2(R[k]);
+    R.profit = r2(R.revenue - R.fuel + R.sold - R.bought - R.imp - R.dark - R.exIn + R.exOut + R.exp - R.interest + R.gift);
     R.gen = p.ownSupply; R.demand = p.demand;
     p.cash = r2(p.cash + R.profit); p.report = R; p.dark = R.darkMW;
     const ren = o.sun + o.wind + o.hydro + o.therm + o.bio + o.bonus + o.geo;
@@ -316,9 +329,16 @@ function act(s, i, a) {
       if (s.phase !== 'trade') return 'Most zárva a piac.'; if (s.prep) return 'A piac még nem nyitott ki.';
       const side = p.pos > 0 ? 'sell' : p.pos < 0 ? 'buy' : null; if (!side) return 'Nincs többleted vagy hiányod.';
       const q = clamp(Math.round(+a.q || 0), 1, Math.abs(p.pos)), pr = r2(clamp(Math.round((+a.price || 0) * 20) / 20, RULES.minTrade, RULES.maxTrade));
+      if (s.offers.some(o => o.i === i && o.claims)) return 'Erre az ajánlatodra már jelentkeztek, pár másodperc, és eldől.';
       s.offers = s.offers.filter(o => o.i !== i); s.offers.push({ id: s.oid++, i, side, q, price: pr }); return null;
     }
-    case 'cancel': s.offers = s.offers.filter(o => o.i !== i); return null;
+    case 'cancel': if (s.offers.some(o => o.i === i && o.claims)) return 'Erre az ajánlatodra már jelentkeztek, pár másodperc, és eldől.'; s.offers = s.offers.filter(o => o.i !== i); return null;
+    case 'claim': { // ha többen is versenyezhetnek érte: jelentkezés, pár másodperc múlva arányos elosztás
+      if (s.phase !== 'trade') return 'Most zárva a piac.'; if (s.prep) return 'A piac még nem nyitott ki.';
+      const o = s.offers.find(q => q.id === a.id); if (!o || o.i === i) return 'Ezt az ajánlatot már elvitték.';
+      if (o.side === 'sell' ? p.pos >= 0 : p.pos <= 0) return o.side === 'sell' ? 'Csak akkor vehetsz, ha hiányod van.' : 'Csak akkor adhatsz el, ha többleted van.';
+      const q = clamp(Math.round(+a.q || o.q), 1, Math.min(o.q, Math.abs(p.pos))); o.claims = (o.claims || []).filter(c => c.i !== i); o.claims.push({ i, q }); return null;
+    }
     case 'take': {
       if (s.phase !== 'trade') return 'Most zárva a piac.'; if (s.prep) return 'A piac még nem nyitott ki.';
       const o = s.offers.find(q => q.id === a.id); if (!o || o.i === i) return 'Ezt az ajánlatot már elvitték.';
@@ -351,7 +371,7 @@ function estimate(cnt, demand, fuel, exv) { // egy kör várható eredménye ado
   for (const t of THERMAL) for (let k = 0; k < cnt[t]; k++) th.push(t);
   th.sort((a, b) => fuel[a] - fuel[b]);
   for (const w of SCEN) {
-    let need = demand - RULES.bonusMW - cnt.therm * TYPES.therm.max, cost = 0;
+    let need = demand - (cnt[cnt.key] ? RULES.bonusMW : 0) - cnt.therm * TYPES.therm.max, cost = 0;
     for (const t of RENEW) need -= cnt[t] * TYPES[t].max * w[t];
     let room = need; for (const t of th) room -= TYPES[t].min;
     for (const t of th) { const T = TYPES[t]; let l = T.min; const up = Math.max(0, fuel[t] < exv ? T.max - T.min : Math.min(T.max - T.min, room)); l += up; room -= up; if (t === 'atom') l = Math.max(l, 70); need -= l; cost += l * fuel[t]; }
@@ -372,7 +392,7 @@ function botBuild(s, i, noise) {
   if (easy && s.round && rnd(s) < 0.6) return; // a könnyű ellenfél néha elszalasztja az építést
   let guard = 0; const only = p.bot && p.bot.only;
   while (guard++ < 24) {
-    const cnt = {}; for (const t of ORDER) cnt[t] = count(p, t);
+    const cnt = { key: country(p.c).bonus }; for (const t of ORDER) cnt[t] = count(p, t);
     const dem = p.baseDemand + DEMAND_AVG * Math.min(left, 8) / 2 - perk(p, 'mw');
     // ha a legutóbbi körben túlkínálat volt a kontinensen, a felesleg keveset ér
     let up = 0, dn = 0; if (s.round) for (const q of s.pl) { up += Math.max(0, q.ownSupply - q.demand); dn += Math.max(0, q.demand - q.ownSupply); }
@@ -429,6 +449,22 @@ function botDispatch(s, i) {
   const extra = easy ? Math.round(rnd(s) * 60 - 25) : gap > 10 ? Math.min(Math.round(gap / 2), 30) : 0;
   act(s, i, { a: 'levels', m: suggest(s, i, extra) });
 }
+function award(s, id) { // a jelentkezők között arányosan
+  const o = s.offers.find(x => x.id === id); if (!o || !o.claims) return; const C = o.claims.filter(c => s.pl[c.i].pos); delete o.claims;
+  const got = split(C.map(c => Math.min(c.q, Math.abs(s.pl[c.i].pos))), Math.min(o.q, Math.abs(s.pl[o.i].pos)));
+  C.forEach((c, k) => { if (got[k] > 0) act(s, c.i, { a: 'take', id, q: got[k] }); });
+}
+/* Méltányos ár: a kínálat, a hiány és az áramszünet-veszély arányából */
+function fairPrice(s) {
+  let up = 0, dn = 0, ur = 0; for (const q of s.pl) { if (q.pos > 0) up += q.pos; else dn -= q.pos; ur += urgent(s, q); } if (!up || !dn) return null;
+  return r2(clamp(Math.round((0.52 + 0.42 * dn / (up + dn) + 0.35 * ur / dn) * 20) / 20, RULES.minTrade, RULES.maxTrade));
+}
+/* Mennyivel jár jobban a játékos q MW üzlettel, mint ha nem kötné meg? (külföld, tőzsde, áramszünet) */
+function dealGain(s, i, q, price) {
+  const p = s.pl[i], n = Math.abs(p.pos);
+  if (p.pos < 0) { const sh = split(s.pl.map(x => exNeed(s, x)), s.ex.sell)[i], cap = impCap(s, p), cost = m => { m = Math.max(0, m - p.charge); const a = Math.min(m, cap), b = Math.min(m - a, sh); return a * s.imp + b * RULES.ex.ask + (m - a - b) * RULES.blackout; }; return r2(cost(n) - cost(n - q) - q * price); }
+  const sh = split(s.pl.map(exRest), s.ex.buy)[i], e = expPrice(s, p), room = battCap(p) - p.charge, inc = m => { m = Math.max(0, m - room); const a = Math.min(m, sh); return a * Math.max(e, RULES.ex.bid) + (m - a) * e; }; return r2(q * price - (inc(n) - inc(n - q)));
+}
 function botPrice(s, p) { // amennyit a gép most kér, illetve kínál
   let up = 0, dn = 0; for (const q of s.pl) { if (q.pos > 0) up += q.pos; else dn -= q.pos; }
   if ((p.pos > 0 && !dn) || (p.pos < 0 && !up)) return null;
@@ -436,8 +472,10 @@ function botPrice(s, p) { // amennyit a gép most kér, illetve kínál
   const danger = p.pos < 0 ? (urgent(s, p) ? 0.4 : 0) : 0.35 * ur / dn;
   const target = 0.52 + 0.42 * dn / (up + dn) + danger, k = Math.min(1, s.tick / 6), w = p.bot && p.bot.level === 'konnyu' ? 0.08 : 0.16;
   const round = x => clamp(Math.round(x * 20) / 20, RULES.minTrade, RULES.maxTrade);
-  return p.pos > 0 ? Math.max(round(target + w - 2 * w * k), round(expPrice(s, p) + 0.05)) : Math.min(round(target - w + 2 * w * k), urgent(s, p) ? 1.4 : round(s.imp - 0.05));
+  return p.pos > 0 ? Math.max(round(target + w - 2 * w * k), round(sellAlt(s, p, up) + 0.05)) : Math.min(round(target - w + 2 * w * k), urgent(s, p) ? round(buyAlt(s, ur) - 0.05) : round(s.imp - 0.05));
 }
+const buyAlt = (s, ur) => { const k = ur ? Math.min(1, s.ex.sell / ur) : 1; return k * RULES.ex.ask + (1 - k) * RULES.blackout; };
+const sellAlt = (s, p, up) => { const k = up ? Math.min(1, s.ex.buy / up) : 1, e = expPrice(s, p); return k * Math.max(e, RULES.ex.bid) + (1 - k) * e; };
 const urgent = (s, p) => Math.max(0, -p.pos - p.charge - impCap(s, p)); // ennyi MW sötétülne el
 const botQty = (s, p) => p.pos < 0 && urgent(s, p) ? urgent(s, p) : Math.abs(p.pos);
 function botOpen(s, isBot) { // nyitó ajánlatok: látszanak, de a gép még nem köt üzletet
@@ -445,9 +483,9 @@ function botOpen(s, isBot) { // nyitó ajánlatok: látszanak, de a gép még ne
 }
 function botTick(s, i) { // egy lélegzetvételnyi alkudozás
   const p = s.pl[i]; if (!p.pos) { p.ready = true; return; }
-  const pr = botPrice(s, p); if (pr === null) { s.offers = s.offers.filter(o => o.i !== i); p.ready = true; return; }
+  const pr = botPrice(s, p); if (pr === null) { if (s.offers.some(o => o.i === i && o.claims)) return; s.offers = s.offers.filter(o => o.i !== i); p.ready = true; return; }
   const sell = p.pos > 0, human = o => s.pl[o.i].bot ? 0 : 1; // az elfogadható árú ajánlatok közül az emberé az első
-  const o = s.offers.filter(q => q.i !== i && (sell ? q.side === 'buy' && q.price >= pr - 1e-9 : q.side === 'sell' && q.price <= pr + 1e-9))
+  const o = s.offers.filter(q => q.i !== i && !q.claims && (sell ? q.side === 'buy' && q.price >= pr - 1e-9 : q.side === 'sell' && q.price <= pr + 1e-9))
     .sort((a, b) => human(b) - human(a) || (sell ? b.price - a.price : a.price - b.price))[0];
   if (o) { act(s, i, { a: 'take', id: o.id, q: !sell && o.price > s.imp - 0.04 ? Math.min(o.q, botQty(s, p)) : o.q }); if (!p.pos || sell !== p.pos > 0) return; }
   if (s.tick >= (i % 3)) { const z = botPrice(s, p); if (z !== null) act(s, i, { a: 'offer', q: botQty(s, p), price: z }); }
@@ -458,6 +496,6 @@ function marketTick(s, isBot, oneDeal) { // oneDeal: lépésenként legfeljebb e
   for (const i of shuffle(s, s.pl.map(p => p.i))) if (isBot(s.pl[i])) { botTick(s, i); if (oneDeal && s.trades.length > n) break; }
 }
 
-const API = { canBuild, PROJECTS, project, perk, impCap, expPrice, fuelPrice, urgent, botChoose, botBid, TYPES, ORDER, THERMAL, RENEW, COUNTRIES, RULES, EVENTS, STYLES, create, act, advance, startRound, forecast, breakdown, supply, fuelCost, battCap, range, plantValue, portfolio, total, price, count, active, country, eventOf, ranking, suggest, botBuild, botDispatch, botOpen, marketTick, clamp, r2 };
+const API = { award, fairPrice, dealGain, exNeed, exRest, split, bonusOn, canBuild, PROJECTS, project, perk, impCap, expPrice, fuelPrice, urgent, botChoose, botBid, TYPES, ORDER, THERMAL, RENEW, COUNTRIES, RULES, EVENTS, STYLES, create, act, advance, startRound, forecast, breakdown, supply, fuelCost, battCap, range, plantValue, portfolio, total, price, count, active, country, eventOf, ranking, suggest, botBuild, botDispatch, botOpen, marketTick, clamp, r2 };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.Engine = API;
 })(typeof window !== 'undefined' ? window : globalThis);

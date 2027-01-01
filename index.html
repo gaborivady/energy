@@ -108,6 +108,12 @@ input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; hei
 #avatar { position: relative; max-width: 900px; margin: auto; padding: 62px 16px 30px; } #avatar > .icons { position: absolute; top: 12px; right: 14px; } .aved { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px; align-items: start; } .idc { display: grid; gap: 12px; text-align: center; } .idc p { font: 800 1.5rem/1.1 var(--disp); overflow-wrap: anywhere; } .idp { overflow: hidden; background: #fff; border: var(--line); border-radius: 12px; box-shadow: 0 5px 0 var(--ink); } .ido { display: grid; gap: 13px; }
 .avr > b { display: block; margin-bottom: 5px; } .avr > div { display: flex; flex-wrap: wrap; gap: 8px; } .avr button { min-height: 42px; padding: 4px 14px; border: var(--line); border-radius: 10px; background: #fff; font-weight: 600; } .avr [aria-checked=true] { background: var(--ink); color: #fff; } .avr .sw { width: 46px; height: 46px; padding: 0; border-radius: 50%; background: var(--sw) !important; } .avr .sw[aria-checked=true] { box-shadow: 0 0 0 3px var(--paper), 0 0 0 7px var(--ink); } .avr .sw { margin: 3px; }
 .idh { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 18px; align-items: center; } .idh .idp { border-color: var(--ink); } .idh h2 { overflow-wrap: anywhere; } .idn { display: flex; align-items: center; margin: 5px 0 6px; font-weight: 700; } .wav { width: 130px; margin: 0 auto 10px; overflow: hidden; border: var(--line); border-radius: 12px; box-shadow: 0 5px 0 var(--ink); }
+.gift.off { background: #E3E9E6; border-style: dashed; } .auto .locked .dot { background: #fff; border-style: dashed; }
+.exch { margin: 14px 0; padding: 12px 14px; background: #E9E2F8; border: var(--line); border-radius: 10px; } .exch h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .exch.nil { background: #E3E9E6; border-style: dashed; } .exch p { font-size: .9rem; margin-top: 6px; } .exb { display: flex; gap: 22px; margin-top: 6px; } .exb b { font: 800 1.25rem/1 var(--disp); }
+.band { margin: 12px 0; padding: 10px 14px 12px; background: #fff; border: 2px solid #8fb0ae; border-radius: 10px; } .band h3 { display: flex; justify-content: space-between; align-items: baseline; } .band h3 b { padding: 1px 10px; background: var(--sun); border: 2px solid var(--ink); border-radius: 8px; font-size: 1.25rem; } .bwrap { position: relative; padding: 34px 0 32px; } .bm { position: absolute; top: 0; transform: translateX(-50%); font-size: .74rem; line-height: 1.15; text-align: center; width: 5.4em; } .bm b { display: block; } .bm.dn { top: auto; bottom: 0; }
+.bline { position: relative; height: 14px; background: linear-gradient(90deg, #BFE6C6, #FFF1C2 55%, #F5B3A6); border: 2px solid var(--ink); border-radius: 99px; } .bline u { position: absolute; top: -6px; bottom: -6px; width: 2px; margin-left: -1px; background: var(--ink); } .bline i { position: absolute; top: 50%; width: 13px; height: 13px; margin: -6.5px; background: var(--pc); border: 2px solid var(--ink); border-radius: 50%; } .bline i.buy { border-radius: 2px; transform: rotate(45deg); } .bline em { position: absolute; top: -9px; width: 22px; height: 28px; margin-left: -11px; border: 3.5px solid var(--sun); outline: 2px solid var(--ink); border-radius: 8px; transition: left .4s; }
+.deal { margin: 12px 0; padding: 13px 14px; background: #FFF1C2; border: var(--line); border-radius: 10px; } .deal label { display: block; margin-top: 6px; } .deal label b { float: right; } .deal p { margin-bottom: 10px; } .deal .wait { margin: 8px 0 0; font-weight: 600; }
+.book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin: 12px 0; } .book h3 { margin-bottom: 6px; } .book ul { display: grid; gap: 7px; } .book .none { padding: 9px 10px; border: 2px dashed #8fb0ae; border-radius: 10px; font-size: .88rem; } .ob { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; width: 100%; padding: 7px 9px; background: #fff; border: 2px solid #8fb0ae; border-radius: 10px; text-align: left; font: inherit; } .ob.can { border-color: var(--ink); } .ob.sel { background: #FFF1C2; box-shadow: 0 0 0 2px var(--ink); } .ob.mine { background: var(--tint); } .ob span { overflow: hidden; text-overflow: ellipsis; font-weight: 600; } .ob > b { font: 800 1.15rem/1.2 var(--disp); } .ob small { grid-column: 1 / -1; } .ob .flag { width: 11px; height: 15px; margin-right: 5px; vertical-align: -2px; } .ob em { display: inline-block; margin-left: 5px; padding: 0 7px; background: var(--ink); color: #fff; border-radius: 99px; font: 600 .7rem/1.5 var(--body); } .ob .cl { color: var(--green); font-weight: 600; }
 #hold { margin: 10px 0; } #hold.on { padding: 10px 14px; background: #FFF1C2; border-radius: 10px; } #hold b { white-space: nowrap; } #hold i { display: block; height: 10px; margin-top: 8px; border: 2px solid var(--ink); border-radius: 99px; background: #fff; overflow: hidden; } #hold u { display: block; height: 100%; background: var(--red); transition: width .25s linear; }
 .posline { font-size: 1.15rem; margin-top: 6px; } .posline b { font: 800 2.2rem/1 var(--disp); } .mk { margin: 8px 0 12px; }
 .compose { padding: 14px; background: var(--tint); border-radius: 10px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 6px; } .two b { float: right; } .compose p { font-size: .9rem; margin: 2px 0 10px; } .cr { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .live { font-weight: 600; }
@@ -2483,8 +2489,8 @@ const TYPES = {
   coal:  { name: 'Szénerőmű',    min: 10, max: 60,  start: 48, ramp: 15, cost: 100, fuel: [0.25, 0.45], esc: 0.08, limit: 3, dep: 0.05, thermal: true },
   // tájegységhez kötött erőművek: csak az ilyen földrajzú országok építhetik
   therm: { name: 'Geotermikus erőmű', land: 'mountain', min: 15, max: 15, avg: 1, cost: 70, esc: 0.35, limit: 3, dep: 0.03 },
-  bio:   { name: 'Biomassza-erőmű', land: 'plain', min: 10, max: 30, start: 25, ramp: 10, cost: 75, fuel: [0.15, 0.25], esc: 0.30, limit: 3, dep: 0.03, thermal: true, green: true },
-  oil:   { name: 'Olajerőmű', land: 'coast', min: 0, max: 40, start: 20, ramp: 40, cost: 50, fuel: [0.30, 0.50], esc: 0.05, limit: 3, dep: 0.03, thermal: true },
+  bio:   { name: 'Biomassza-erőmű', land: 'plain', min: 10, max: 30, start: 25, ramp: 10, cost: 80, fuel: [0.15, 0.25], esc: 0.30, limit: 3, dep: 0.03, thermal: true, green: true },
+  oil:   { name: 'Olajerőmű', land: 'coast', min: 0, max: 40, start: 20, ramp: 40, cost: 45, fuel: [0.30, 0.50], esc: 0.05, limit: 3, dep: 0.03, thermal: true },
   sun:   { name: 'Naperőmű',     min: 2,  max: 10,  avg: 0.55, cost: 20,  esc: 0.15, limit: 8, dep: 0.030 },
   wind:  { name: 'Szélerőmű',    min: 2,  max: 20,  avg: 0.60, cost: 50,  esc: 0.20, limit: 5,  dep: 0.030 },
   hydro: { name: 'Vízerőmű',     min: 5,  max: 30,  avg: 0.70, cost: 80,  esc: 0.35, limit: 3,  dep: 0.010 },
@@ -2507,6 +2513,7 @@ const RULES = {
   tariff: 1, importPrice: 1, exportPrice: 0.2, minTrade: 0.5, maxTrade: 1.5,
   importCap: 10, blackout: 1.5, // külföldről legfeljebb ennyi MW jöhet; ami azon felül hiányzik, MW-onként ennyibe kerül
   minBid: 20,
+  ex: { ask: 1.3, bid: 0.35, deck: [0, 1, 2, 3] }, // áramtőzsde: eladási és vételi ára, napi készlete országonként MW-ban
   loan: 100, maxLoans: 3, interest: 7,
   rounds: { gyors: 6, klasszikus: 10, maraton: 15 },
   award: { 6: 20, 10: 30, 15: 40 },
@@ -2586,7 +2593,7 @@ const eventOf = s => EVENTS.find(e => e.id === s.event) || null;
 /* ---------- Új játék ---------- */
 function create({ players, rounds, seed, timer }) {
   const s = {
-    v: 3, rng: (seed || Math.floor(Math.random() * 2 ** 31)) | 0, rounds, timer: timer || 0,
+    v: 4, rng: (seed || Math.floor(Math.random() * 2 ** 31)) | 0, rounds, timer: timer || 0,
     phase: 'setup', round: 0, event: null, seen: [], eventDeck: [], eventTarget: null,
     base: { atom: 0.2, gas: 0.3, coal: 0.35, bio: 0.2, oil: 0.4 }, fuel: { atom: 0.2, gas: 0.3, coal: 0.35, bio: 0.2, oil: 0.4 },
     imp: RULES.importPrice, exp: RULES.exportPrice,
@@ -2639,10 +2646,12 @@ const mult = (p, k) => p.proj.reduce((a, id) => a * (project(id)[k] || 1), 1);
 const impCap = (s, p) => ((eventOf(s) || {}).cap || RULES.importCap) + perk(p, 'cap');
 const expPrice = (s, p) => r2(s.exp + perk(p, 'exp'));
 const fuelPrice = (s, p, t) => s.fuel[t] * mult(p, 'fuel');
+/* Az országos adottság (+10 MW) csak akkor él, ha már működik legalább egy hozzá illő erőmű */
+const bonusOn = (p, withNew) => (withNew ? p.plants : active(p)).some(x => x.t === country(p.c).bonus);
 function breakdown(s, p) {
   const o = { atom: 0, gas: 0, coal: 0, bio: 0, oil: 0, therm: active(p).filter(x => x.t === 'therm').length * TYPES.therm.max, sun: renewOutput(s, p, 'sun'), wind: renewOutput(s, p, 'wind'), hydro: renewOutput(s, p, 'hydro') };
   for (const x of active(p)) if (TYPES[x.t].thermal) o[x.t] += x.lvl;
-  o.bonus = RULES.bonusMW; o.lost = p.lost; o.geo = perk(p, 'mw', x => x.green); o.fuzio = perk(p, 'mw', x => !x.green);
+  o.bonus = bonusOn(p) ? RULES.bonusMW : 0; o.lost = p.lost; o.geo = perk(p, 'mw', x => x.green); o.fuzio = perk(p, 'mw', x => !x.green);
   return o;
 }
 function supply(s, p) { const o = breakdown(s, p); return Math.max(0, o.atom + o.gas + o.coal + o.bio + o.oil + o.therm + o.sun + o.wind + o.hydro + o.bonus + o.geo + o.fuzio - o.lost); }
@@ -2707,22 +2716,32 @@ function resolve(s) { // a döntési kártya eredménye
 }
 function toTrade(s) {
   resolve(s);
+  { const k = draw(s, s, 'exDeck', RULES.ex.deck) * s.pl.length; s.ex = { sell: k, buy: k }; }
   s.phase = 'trade'; s.prep = false; s.tick = 0; s.offers = []; s.trades = [];
   for (const p of s.pl) { p.ownSupply = supply(s, p); p.pos = p.ownSupply - p.demand; p.go = false; p.ready = p.pos === 0; }
   const up = s.pl.some(p => p.pos > 0), dn = s.pl.some(p => p.pos < 0);
   s.noMarket = !(up && dn);
 }
+/* Áramtőzsde: a piac zárásakor lép be. A hiányt az import után, a többletet az akkumulátor után kezeli, és ha nem jut mindenkinek, igény szerint arányosan osztja el a készletét. */
+const exNeed = (s, p) => Math.max(0, -p.pos - p.charge - impCap(s, p));
+const exRest = p => Math.max(0, p.pos - (battCap(p) - p.charge));
+function split(want, stock) { // egész MW-ok arányosan, a maradék a legnagyobb törtrészeknek
+  const sum = want.reduce((a, b) => a + b, 0); if (sum <= stock) return want.slice();
+  const raw = want.map(w => w * stock / sum), out = raw.map(Math.floor); let left = stock - out.reduce((a, b) => a + b, 0);
+  raw.map((r, i) => [r - out[i], i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).forEach(([, i]) => { if (left > 0 && out[i] < want[i]) { out[i]++; left--; } }); return out;
+}
 function settle(s) {
+  const exIn = split(s.pl.map(p => exNeed(s, p)), s.ex.sell), exOut = split(s.pl.map(exRest), s.ex.buy);
   const ev = eventOf(s) || {};
   for (const p of s.pl) {
-    const o = breakdown(s, p), R = { revenue: r2(p.demand * RULES.tariff), fuel: fuelCost(s, p), sold: 0, soldMW: 0, bought: 0, boughtMW: 0, charge: 0, discharge: 0, dark: 0, darkMW: 0, imp: 0, impMW: 0, exp: 0, expMW: 0, gift: p.gift || 0 };
+    const o = breakdown(s, p), R = { revenue: r2(p.demand * RULES.tariff), fuel: fuelCost(s, p), sold: 0, soldMW: 0, bought: 0, boughtMW: 0, charge: 0, discharge: 0, dark: 0, darkMW: 0, exIn: 0, exInMW: 0, exOut: 0, exOutMW: 0, imp: 0, impMW: 0, exp: 0, expMW: 0, gift: p.gift || 0 };
     for (const t of p.trades) { if (t.side === 'sell') { R.sold += t.q * t.price; R.soldMW += t.q; } else { R.bought += t.q * t.price; R.boughtMW += t.q; } }
     let pos = p.pos;
-    if (pos > 0) { const q = Math.min(pos, battCap(p) - p.charge); R.charge = q; p.charge += q; pos -= q; R.expMW = pos; R.exp = pos * expPrice(s, p); }
-    if (pos < 0) { const q = Math.min(-pos, p.charge); R.discharge = q; p.charge -= q; pos += q; R.impMW = Math.min(-pos, impCap(s, p)); R.imp = R.impMW * s.imp; R.darkMW = -pos - R.impMW; R.dark = R.darkMW * RULES.blackout; }
+    if (pos > 0) { const q = Math.min(pos, battCap(p) - p.charge); R.charge = q; p.charge += q; pos -= q; R.exOutMW = Math.min(pos, exOut[p.i]); R.exOut = R.exOutMW * Math.max(RULES.ex.bid, expPrice(s, p)); pos -= R.exOutMW; R.expMW = pos; R.exp = pos * expPrice(s, p); }
+    if (pos < 0) { const q = Math.min(-pos, p.charge); R.discharge = q; p.charge -= q; pos += q; R.impMW = Math.min(-pos, impCap(s, p)); R.imp = R.impMW * s.imp; R.exInMW = Math.min(-pos - R.impMW, exIn[p.i]); R.exIn = R.exInMW * RULES.ex.ask; R.darkMW = -pos - R.impMW - R.exInMW; R.dark = R.darkMW * RULES.blackout; }
     R.interest = ev.nointerest ? 0 : p.loans * RULES.interest;
-    for (const k of ['sold', 'bought', 'imp', 'exp', 'dark']) R[k] = r2(R[k]);
-    R.profit = r2(R.revenue - R.fuel + R.sold - R.bought - R.imp - R.dark + R.exp - R.interest + R.gift);
+    for (const k of ['sold', 'bought', 'imp', 'exp', 'dark', 'exIn', 'exOut']) R[k] = r2(R[k]);
+    R.profit = r2(R.revenue - R.fuel + R.sold - R.bought - R.imp - R.dark - R.exIn + R.exOut + R.exp - R.interest + R.gift);
     R.gen = p.ownSupply; R.demand = p.demand;
     p.cash = r2(p.cash + R.profit); p.report = R; p.dark = R.darkMW;
     const ren = o.sun + o.wind + o.hydro + o.therm + o.bio + o.bonus + o.geo;
@@ -2790,9 +2809,16 @@ function act(s, i, a) {
       if (s.phase !== 'trade') return 'Most zárva a piac.'; if (s.prep) return 'A piac még nem nyitott ki.';
       const side = p.pos > 0 ? 'sell' : p.pos < 0 ? 'buy' : null; if (!side) return 'Nincs többleted vagy hiányod.';
       const q = clamp(Math.round(+a.q || 0), 1, Math.abs(p.pos)), pr = r2(clamp(Math.round((+a.price || 0) * 20) / 20, RULES.minTrade, RULES.maxTrade));
+      if (s.offers.some(o => o.i === i && o.claims)) return 'Erre az ajánlatodra már jelentkeztek, pár másodperc, és eldől.';
       s.offers = s.offers.filter(o => o.i !== i); s.offers.push({ id: s.oid++, i, side, q, price: pr }); return null;
     }
-    case 'cancel': s.offers = s.offers.filter(o => o.i !== i); return null;
+    case 'cancel': if (s.offers.some(o => o.i === i && o.claims)) return 'Erre az ajánlatodra már jelentkeztek, pár másodperc, és eldől.'; s.offers = s.offers.filter(o => o.i !== i); return null;
+    case 'claim': { // ha többen is versenyezhetnek érte: jelentkezés, pár másodperc múlva arányos elosztás
+      if (s.phase !== 'trade') return 'Most zárva a piac.'; if (s.prep) return 'A piac még nem nyitott ki.';
+      const o = s.offers.find(q => q.id === a.id); if (!o || o.i === i) return 'Ezt az ajánlatot már elvitték.';
+      if (o.side === 'sell' ? p.pos >= 0 : p.pos <= 0) return o.side === 'sell' ? 'Csak akkor vehetsz, ha hiányod van.' : 'Csak akkor adhatsz el, ha többleted van.';
+      const q = clamp(Math.round(+a.q || o.q), 1, Math.min(o.q, Math.abs(p.pos))); o.claims = (o.claims || []).filter(c => c.i !== i); o.claims.push({ i, q }); return null;
+    }
     case 'take': {
       if (s.phase !== 'trade') return 'Most zárva a piac.'; if (s.prep) return 'A piac még nem nyitott ki.';
       const o = s.offers.find(q => q.id === a.id); if (!o || o.i === i) return 'Ezt az ajánlatot már elvitték.';
@@ -2825,7 +2851,7 @@ function estimate(cnt, demand, fuel, exv) { // egy kör várható eredménye ado
   for (const t of THERMAL) for (let k = 0; k < cnt[t]; k++) th.push(t);
   th.sort((a, b) => fuel[a] - fuel[b]);
   for (const w of SCEN) {
-    let need = demand - RULES.bonusMW - cnt.therm * TYPES.therm.max, cost = 0;
+    let need = demand - (cnt[cnt.key] ? RULES.bonusMW : 0) - cnt.therm * TYPES.therm.max, cost = 0;
     for (const t of RENEW) need -= cnt[t] * TYPES[t].max * w[t];
     let room = need; for (const t of th) room -= TYPES[t].min;
     for (const t of th) { const T = TYPES[t]; let l = T.min; const up = Math.max(0, fuel[t] < exv ? T.max - T.min : Math.min(T.max - T.min, room)); l += up; room -= up; if (t === 'atom') l = Math.max(l, 70); need -= l; cost += l * fuel[t]; }
@@ -2846,7 +2872,7 @@ function botBuild(s, i, noise) {
   if (easy && s.round && rnd(s) < 0.6) return; // a könnyű ellenfél néha elszalasztja az építést
   let guard = 0; const only = p.bot && p.bot.only;
   while (guard++ < 24) {
-    const cnt = {}; for (const t of ORDER) cnt[t] = count(p, t);
+    const cnt = { key: country(p.c).bonus }; for (const t of ORDER) cnt[t] = count(p, t);
     const dem = p.baseDemand + DEMAND_AVG * Math.min(left, 8) / 2 - perk(p, 'mw');
     // ha a legutóbbi körben túlkínálat volt a kontinensen, a felesleg keveset ér
     let up = 0, dn = 0; if (s.round) for (const q of s.pl) { up += Math.max(0, q.ownSupply - q.demand); dn += Math.max(0, q.demand - q.ownSupply); }
@@ -2903,6 +2929,22 @@ function botDispatch(s, i) {
   const extra = easy ? Math.round(rnd(s) * 60 - 25) : gap > 10 ? Math.min(Math.round(gap / 2), 30) : 0;
   act(s, i, { a: 'levels', m: suggest(s, i, extra) });
 }
+function award(s, id) { // a jelentkezők között arányosan
+  const o = s.offers.find(x => x.id === id); if (!o || !o.claims) return; const C = o.claims.filter(c => s.pl[c.i].pos); delete o.claims;
+  const got = split(C.map(c => Math.min(c.q, Math.abs(s.pl[c.i].pos))), Math.min(o.q, Math.abs(s.pl[o.i].pos)));
+  C.forEach((c, k) => { if (got[k] > 0) act(s, c.i, { a: 'take', id, q: got[k] }); });
+}
+/* Méltányos ár: a kínálat, a hiány és az áramszünet-veszély arányából */
+function fairPrice(s) {
+  let up = 0, dn = 0, ur = 0; for (const q of s.pl) { if (q.pos > 0) up += q.pos; else dn -= q.pos; ur += urgent(s, q); } if (!up || !dn) return null;
+  return r2(clamp(Math.round((0.52 + 0.42 * dn / (up + dn) + 0.35 * ur / dn) * 20) / 20, RULES.minTrade, RULES.maxTrade));
+}
+/* Mennyivel jár jobban a játékos q MW üzlettel, mint ha nem kötné meg? (külföld, tőzsde, áramszünet) */
+function dealGain(s, i, q, price) {
+  const p = s.pl[i], n = Math.abs(p.pos);
+  if (p.pos < 0) { const sh = split(s.pl.map(x => exNeed(s, x)), s.ex.sell)[i], cap = impCap(s, p), cost = m => { m = Math.max(0, m - p.charge); const a = Math.min(m, cap), b = Math.min(m - a, sh); return a * s.imp + b * RULES.ex.ask + (m - a - b) * RULES.blackout; }; return r2(cost(n) - cost(n - q) - q * price); }
+  const sh = split(s.pl.map(exRest), s.ex.buy)[i], e = expPrice(s, p), room = battCap(p) - p.charge, inc = m => { m = Math.max(0, m - room); const a = Math.min(m, sh); return a * Math.max(e, RULES.ex.bid) + (m - a) * e; }; return r2(q * price - (inc(n) - inc(n - q)));
+}
 function botPrice(s, p) { // amennyit a gép most kér, illetve kínál
   let up = 0, dn = 0; for (const q of s.pl) { if (q.pos > 0) up += q.pos; else dn -= q.pos; }
   if ((p.pos > 0 && !dn) || (p.pos < 0 && !up)) return null;
@@ -2910,8 +2952,10 @@ function botPrice(s, p) { // amennyit a gép most kér, illetve kínál
   const danger = p.pos < 0 ? (urgent(s, p) ? 0.4 : 0) : 0.35 * ur / dn;
   const target = 0.52 + 0.42 * dn / (up + dn) + danger, k = Math.min(1, s.tick / 6), w = p.bot && p.bot.level === 'konnyu' ? 0.08 : 0.16;
   const round = x => clamp(Math.round(x * 20) / 20, RULES.minTrade, RULES.maxTrade);
-  return p.pos > 0 ? Math.max(round(target + w - 2 * w * k), round(expPrice(s, p) + 0.05)) : Math.min(round(target - w + 2 * w * k), urgent(s, p) ? 1.4 : round(s.imp - 0.05));
+  return p.pos > 0 ? Math.max(round(target + w - 2 * w * k), round(sellAlt(s, p, up) + 0.05)) : Math.min(round(target - w + 2 * w * k), urgent(s, p) ? round(buyAlt(s, ur) - 0.05) : round(s.imp - 0.05));
 }
+const buyAlt = (s, ur) => { const k = ur ? Math.min(1, s.ex.sell / ur) : 1; return k * RULES.ex.ask + (1 - k) * RULES.blackout; };
+const sellAlt = (s, p, up) => { const k = up ? Math.min(1, s.ex.buy / up) : 1, e = expPrice(s, p); return k * Math.max(e, RULES.ex.bid) + (1 - k) * e; };
 const urgent = (s, p) => Math.max(0, -p.pos - p.charge - impCap(s, p)); // ennyi MW sötétülne el
 const botQty = (s, p) => p.pos < 0 && urgent(s, p) ? urgent(s, p) : Math.abs(p.pos);
 function botOpen(s, isBot) { // nyitó ajánlatok: látszanak, de a gép még nem köt üzletet
@@ -2919,9 +2963,9 @@ function botOpen(s, isBot) { // nyitó ajánlatok: látszanak, de a gép még ne
 }
 function botTick(s, i) { // egy lélegzetvételnyi alkudozás
   const p = s.pl[i]; if (!p.pos) { p.ready = true; return; }
-  const pr = botPrice(s, p); if (pr === null) { s.offers = s.offers.filter(o => o.i !== i); p.ready = true; return; }
+  const pr = botPrice(s, p); if (pr === null) { if (s.offers.some(o => o.i === i && o.claims)) return; s.offers = s.offers.filter(o => o.i !== i); p.ready = true; return; }
   const sell = p.pos > 0, human = o => s.pl[o.i].bot ? 0 : 1; // az elfogadható árú ajánlatok közül az emberé az első
-  const o = s.offers.filter(q => q.i !== i && (sell ? q.side === 'buy' && q.price >= pr - 1e-9 : q.side === 'sell' && q.price <= pr + 1e-9))
+  const o = s.offers.filter(q => q.i !== i && !q.claims && (sell ? q.side === 'buy' && q.price >= pr - 1e-9 : q.side === 'sell' && q.price <= pr + 1e-9))
     .sort((a, b) => human(b) - human(a) || (sell ? b.price - a.price : a.price - b.price))[0];
   if (o) { act(s, i, { a: 'take', id: o.id, q: !sell && o.price > s.imp - 0.04 ? Math.min(o.q, botQty(s, p)) : o.q }); if (!p.pos || sell !== p.pos > 0) return; }
   if (s.tick >= (i % 3)) { const z = botPrice(s, p); if (z !== null) act(s, i, { a: 'offer', q: botQty(s, p), price: z }); }
@@ -2932,7 +2976,7 @@ function marketTick(s, isBot, oneDeal) { // oneDeal: lépésenként legfeljebb e
   for (const i of shuffle(s, s.pl.map(p => p.i))) if (isBot(s.pl[i])) { botTick(s, i); if (oneDeal && s.trades.length > n) break; }
 }
 
-const API = { canBuild, PROJECTS, project, perk, impCap, expPrice, fuelPrice, urgent, botChoose, botBid, TYPES, ORDER, THERMAL, RENEW, COUNTRIES, RULES, EVENTS, STYLES, create, act, advance, startRound, forecast, breakdown, supply, fuelCost, battCap, range, plantValue, portfolio, total, price, count, active, country, eventOf, ranking, suggest, botBuild, botDispatch, botOpen, marketTick, clamp, r2 };
+const API = { award, fairPrice, dealGain, exNeed, exRest, split, bonusOn, canBuild, PROJECTS, project, perk, impCap, expPrice, fuelPrice, urgent, botChoose, botBid, TYPES, ORDER, THERMAL, RENEW, COUNTRIES, RULES, EVENTS, STYLES, create, act, advance, startRound, forecast, breakdown, supply, fuelCost, battCap, range, plantValue, portfolio, total, price, count, active, country, eventOf, ranking, suggest, botBuild, botDispatch, botOpen, marketTick, clamp, r2 };
 if (typeof module !== 'undefined' && module.exports) module.exports = API; else root.Engine = API;
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -2993,7 +3037,7 @@ class Channel {
       if (!window.crypto || !crypto.subtle) throw new Error('insecure');
       const h = await crypto.subtle.digest('SHA-256', te.encode('feszultseg/kulcs/' + code));
       this.key = await crypto.subtle.importKey('raw', h, 'AES-GCM', false, ['encrypt', 'decrypt']);
-      const topic = 'feszultseg/3/' + hex(await crypto.subtle.digest('SHA-256', te.encode('feszultseg/szoba/' + code))).slice(0, 32);
+      const topic = 'feszultseg/6/' + hex(await crypto.subtle.digest('SHA-256', te.encode('feszultseg/szoba/' + code))).slice(0, 32);
       const own = new URLSearchParams(location.search).get('broker');
       if (this.closed) return;
       this.links = (own ? [own] : BROKERS).map(u => new Link(u, topic, b => this.receive(b), () => this.onState(this.up())));
@@ -3024,9 +3068,9 @@ window.Channel = Channel;
 'use strict';
 const INK = '#0B2B33', S = `stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
 const SKIN = ['#FBE0C8', '#F1C39B', '#D99E6C', '#A86B42', '#6B4028'], HAIR = ['#2A2524', '#6B4226', '#E3B655', '#C2562B', '#B9BEC3'];
-const CLOTH = ['#E4412B', '#F08A24', '#FFC629', '#1E9E6A', '#2C7BE5', '#7A4FBF', '#F4F8F3'];
+const CLOTH = ['#E4412B', '#F08A24', '#FFC629', '#1E9E6A', '#2C7BE5', '#7A4FBF', '#F4F8F3', '#1B1D21'];
 /* g: nem (0 férfi, 1 nő), s: bőr, h: hajszín, l: hajhossz, c: sapka (0 nincs), v: napszemüveg, r: ruha */
-const SIZE = { g: 2, s: 5, h: 5, l: 3, c: 4, v: 2, r: 7 };
+const SIZE = { g: 2, s: 5, h: 5, l: 3, c: 4, v: 2, r: 8 };
 const clean = o => { const a = {}; for (const k in SIZE) { const n = o && Math.floor(+o[k]); a[k] = n >= 0 && n < SIZE[k] ? n : 0; } return a; };
 const random = g => { const a = {}; for (const k in SIZE) a[k] = Math.floor(Math.random() * SIZE[k]); if (Math.random() < 0.35) a.c = 0; a.v = Math.random() < 0.3 ? 1 : 0; if (g !== undefined) a.g = g; return a; };
 const HAT = ['', // 1 baseballsapka, 2 kötött sapka, 3 védősisak
@@ -3047,7 +3091,7 @@ function svg(o, bg, cls) {
   const mouth = f ? `<path d="M52 80 Q60 77.500 68 80 Q60 88 52 80Z" fill="#C8324A" ${S} style="stroke-width:1.600"/>` : `<path d="M51 80 Q60 87 69 80" fill="none" ${S}/>`;
   const shades = a.v ? `<path d="M36 61 L42 63 M84 61 L78 63 M56 64 Q60 61 64 64" fill="none" ${S}/><path d="M39 60 H57 Q58 74 48 75 Q39 74 39 60Z M63 60 H81 Q81 74 72 75 Q62 74 63 60Z" fill="#14252B" ${S}/><path d="M44 63 L41.500 69 M68 63 L65.500 69" stroke="#fff" stroke-opacity=".75" stroke-width="2.400" stroke-linecap="round"/>` : '';
   return `<svg class="av ${cls || ''}" viewBox="0 0 120 140" aria-hidden="true"><rect width="120" height="140" fill="${bg || '#CFE6E4'}"/>
-    <path d="${body}" fill="${cl}" ${S}/>${f ? '' : `<path d="M60 112 V140" ${S} stroke-opacity=".35"/>`}${back ? `<path d="${back}" fill="${ha}" ${S}/>` : ''}
+    <path d="${body}" fill="${cl}" ${S}/>${f ? '' : `<path d="M60 112 V140" ${a.r === 7 ? 'stroke="#fff" stroke-width="2.6" stroke-linecap="round"' : S} stroke-opacity=".35"/>`}${back ? `<path d="${back}" fill="${ha}" ${S}/>` : ''}
     <path d="${neck}" fill="${sk}" ${S}/><path d="M50 91 Q60 101 70 91 V96 Q60 105 50 96Z" fill="${INK}" opacity=".18"/>
     <ellipse cx="36" cy="67" rx="5" ry="7" fill="${sk}" ${S}/><ellipse cx="84" cy="67" rx="5" ry="7" fill="${sk}" ${S}/><path d="${head}" fill="${sk}" ${S}/>
     <circle cx="43" cy="76" r="4.500" fill="#E4412B" opacity=".2"/><circle cx="77" cy="76" r="4.500" fill="#E4412B" opacity=".2"/>${a.v ? '' : brow + eyes}<path d="M60 67 Q56.500 74 61 75" fill="none" ${S} style="stroke-width:2.200"/>${mouth}
@@ -3063,7 +3107,7 @@ window.Avatar = { svg, clean, random, SIZE, SKIN, HAIR, CLOTH };
 'use strict';
 const E = window.Engine;
 const HB = 4000, AWAY = 20000, HOST_LOST = 14000;
-const THINK = 30000, PACE = 3000, PREP = 15000; // piac: ennyi ideig csak az emberek köthetnek üzletet, utána ilyen ütemben alkudoznak a gépek
+const THINK = 30000, PACE = 3000, PREP = 15000, CLAIM = 3000; // CLAIM: ha többen is vihetik ugyanazt az ajánlatot, ennyi ideig jelentkezhetnek rá // piac: ennyi ideig csak az emberek köthetnek üzletet, utána ilyen ütemben alkudoznak a gépek
 const store = {
   get(k) { try { return JSON.parse(localStorage.getItem('feszultseg.' + k)); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem('feszultseg.' + k, JSON.stringify(v)); } catch (e) {} },
@@ -3079,7 +3123,7 @@ const BOT_STYLE = { sziklavar: 'atom', fenyves: 'zold', ronasag: 'keresk', napfo
 class Session {
   constructor(o) { // {mode:'solo'|'online', code, name, host, doc}
     this.mode = o.mode; this.code = o.code || null; this.name = o.name; this.cb = o.cb;
-    this.pid = o.pid || rid(); this.isHost = !!o.host; this.seen = {}; this.pending = []; this.seq = Date.now(); this.lastHost = Date.now(); this.jobs = {}; this.links = 0; this.stopped = false;
+    this.pid = o.pid || rid(); this.isHost = !!o.host; this.seen = {}; this.pending = []; this.seq = Date.now(); this.lastHost = Date.now(); this.jobs = {}; this.claims = {}; this.links = 0; this.stopped = false;
     this.doc = o.doc || null; this.leftAt = Date.now(); this.wantName = o.name; this.av = window.Avatar.clean(o.av); this.prev = o.prev || null;
     if (this.isHost && !this.doc) {
       this.doc = { epoch: 1, v: 1, host: this.pid, mode: this.mode, code: this.code, rounds: 10, timer: 0, seats: {}, game: null, acks: {}, left: 0 };
@@ -3180,7 +3224,9 @@ class Session {
     }
     if (a.a === 'again') { if (!host || d.game.phase !== 'end') return null; d.game = null; this.deadline = 0; for (const c in d.seats) delete d.seats[c].ok; return null; }
     const p = d.game.pl.find(p => p.pid === pid); if (!p) return 'Ebben a játékban nincs országod.';
-    return E.act(d.game, p.i, a);
+    const g = d.game, o = a.a === 'take' && g.phase === 'trade' && g.offers.find(x => x.id === a.id);
+    if (o && (o.claims || g.pl.some(q => q.i !== p.i && q.i !== o.i && !this.auto(q) && !q.ready && q.pos * p.pos > 0))) { const e = E.act(g, p.i, { a: 'claim', id: o.id, q: a.q }); if (!e && !this.claims[o.id]) this.claims[o.id] = Date.now() + CLAIM; return e; }
+    return E.act(g, p.i, a);
   }
   faces() { for (const c in this.doc.seats) { const s = this.doc.seats[c]; if (s.bot && !s.av) s.av = window.Avatar.random(BOT_SEX[c]); } } // a gépek véletlen arcot kapnak
   changed() { // csak a gazdánál fut
@@ -3193,7 +3239,7 @@ class Session {
   /* ---- óramű ---- */
   auto(p) { return !!p.bot || p.away; }
   enterPhase() {
-    const g = this.game; this.jobs = {}; this.allReadyAt = 0; if (!g) return; const now = Date.now();
+    const g = this.game; this.jobs = {}; this.claims = {}; this.allReadyAt = 0; if (!g) return; const now = Date.now();
     const mult = g.phase === 'setup' ? 2 : 1; this.deadline = this.doc.timer && g.phase !== 'end' ? now + this.doc.timer * 1000 * mult + (g.phase === 'dispatch' ? 6000 : 0) : 0;
     for (const p of g.pl) this.jobs[p.i] = now + 900 + Math.random() * 2600; this.nextTick = now + 1800; this.holdUntil = 0; this.prepUntil = 0;
     if (this.deadline && g.trades.length && (g.phase === 'auction' || (g.phase === 'build' && !g.sale))) this.deadline += 30000; // a piaci összefoglaló ideje
@@ -3221,6 +3267,7 @@ class Session {
     if (this.deadline && now > this.deadline + 1500) { for (const p of g.pl) if (!p.ready) { p.ready = true; ch = true; } }
     if (this.prepUntil) { const go = g.pl.every(p => this.auto(p) || p.go); if (now < this.prepUntil && !go) { if (ch) this.changed(); return; } if (this.deadline) this.deadline -= Math.max(0, this.prepUntil - now); this.prepUntil = 0; g.prep = false; this.openMarket(); return this.changed(); }
     if (g.phase === 'trade') {
+      for (const o of g.offers.filter(o => o.claims)) if (now >= (this.claims[o.id] || 0) || g.pl.every(p => this.auto(p) || p.ready)) { E.award(g, o.id); delete this.claims[o.id]; ch = true; }
       const humans = g.pl.some(p => !this.auto(p) && !p.ready);
       if (!humans) { this.holdUntil = 0; for (let k = 0; k < 12 && g.pl.some(p => !p.ready); k++) E.marketTick(g, p => this.auto(p)); ch = true; for (const p of g.pl) p.ready = true; }
       else if (this.holdUntil) { if (now >= this.holdUntil) { this.holdUntil = 0; this.nextTick = now + 1200; ch = true; } }
@@ -3297,7 +3344,7 @@ const EN = {
     'Nincs ilyen játékos.': 'No such player.', 'Most nem állíthatod a termelést.': "You can't adjust production now.", 'Nincs ilyen erőmű.': 'No such plant.', 'Ez az erőmű a te országodban nem építhető.': "This plant can't be built in your country.", 'Most nem választhatsz.': "You can't choose now.", 'Most nincs árverés.': 'There is no auction now.', 'Ez a legkisebb licitnél is kevesebb.': 'This is below the minimum bid.', 'Most nem építhetsz.': "You can't build now.",
     'Nincs több alkalmas hely ehhez az erőműhöz.': 'There are no more suitable sites for this plant.', 'Nincs rá elég pénzed.': "You can't afford this.", 'Nincs mit visszavonni.': 'There is nothing to undo.',
     'Most nem kezelhetsz hitelt.': "You can't manage loans now.", 'Több hitelt nem adnak.': 'The bank will not lend you any more.', 'Nincs elég pénzed a törlesztéshez.': "You don't have enough money to repay the loan.",
-    'Most zárva a piac.': 'The market is closed.', 'A piac még nem nyitott ki.': 'The market is not open yet.', 'Nincs többleted vagy hiányod.': 'You have no surplus or shortage.', 'Ezt az ajánlatot már elvitték.': 'Someone has already taken this offer.',
+    'Most zárva a piac.': 'The market is closed.', 'Erre az ajánlatodra már jelentkeztek, pár másodperc, és eldől.': 'Players have already applied for this offer. It will be settled in a few seconds.', 'A piac még nem nyitott ki.': 'The market is not open yet.', 'Nincs többleted vagy hiányod.': 'You have no surplus or shortage.', 'Ezt az ajánlatot már elvitték.': 'Someone has already taken this offer.',
     'Csak akkor vehetsz, ha hiányod van.': 'You can only buy when you have a shortage.', 'Csak akkor adhatsz el, ha többleted van.': 'You can only sell when you have a surplus.', 'Ismeretlen lépés.': 'Unknown move.',
     'Ez az ország már foglalt.': 'This country is already taken.', 'Legalább két ország kell a játékhoz.': 'You need at least two countries to play.', 'Ebben a játékban nincs országod.': 'You have no country in this game.',
     'A szoba gazdája eltűnt, a játékot mostantól a te géped vezeti.': 'The host has disappeared, so your device now runs the game.',
@@ -3530,6 +3577,7 @@ function closeModal() { const m = $('#modal'); if (!m.classList.contains('open')
 const show = id => { if (screen === id) return; screen = id; for (const s of ['home', 'avatar', 'lobby', 'game']) $('#' + s).hidden = s !== id; document.body.dataset.screen = id; window.scrollTo(0, 0); };
 const topIcons = () => `<button class="ib lang" data-do="lang" data-l="${L('en', 'hu')}" aria-label="${L('Switch to English', 'Váltás magyarra')}" title="${L('English', 'Magyar')}" lang="${L('en', 'hu')}">${L('EN', 'HU')}</button><button class="ib" data-do="help" aria-label="${L('Szabályok', 'Rules')}" title="${L('Szabályok', 'Rules')}">${A.icon('help')}</button><button class="ib" data-do="sound" aria-label="${L('Hangok ki- és bekapcsolása', 'Turn sounds on or off')}" title="${L('Hangok', 'Sounds')}">${A.icon(snd.sound ? 'sound' : 'mute')}</button><button class="ib" data-do="music" aria-label="${L('Zene ki- és bekapcsolása', 'Turn music on or off')}" title="${L('Zene', 'Music')}">${A.icon(snd.music ? 'music' : 'nomusic')}</button>`;
 
+const tlow = t => E.TYPES[t].name.toLowerCase();
 const uniqT = c => E.ORDER.find(t => E.TYPES[t].land === c.land), uniq = c => L(`Egyedi erőmű: ${E.TYPES[uniqT(c)].name.toLowerCase()}.`, `Unique plant: ${E.TYPES[uniqT(c)].name.toLowerCase()}.`);
 const title = () => L('Feszültség', 'High Voltage'), letters = () => [...title()].map(c => c === ' ' ? ' ' : `<span class="lt" aria-hidden="true">${c}</span>`).join('');
 /* Percenként végigfut egy fény a címen: mindig egyetlen betű fehér */
@@ -3550,7 +3598,7 @@ const AVO = () => [
   ['l', L('Hajhossz', 'Hair length'), L(['Rövid', 'Félhosszú', 'Hosszú'], ['Short', 'Medium', 'Long'])],
   ['c', L('Sapka', 'Hat'), L(['Nincs', 'Baseballsapka', 'Kötött sapka', 'Védősisak'], ['None', 'Baseball cap', 'Woolly hat', 'Hard hat'])],
   ['v', L('Napszemüveg', 'Sunglasses'), L(['Nem', 'Igen'], ['No', 'Yes'])],
-  ['r', L('Ruha színe', 'Clothes colour'), L(['Piros', 'Narancs', 'Sárga', 'Zöld', 'Kék', 'Lila', 'Fehér'], ['Red', 'Orange', 'Yellow', 'Green', 'Blue', 'Purple', 'White']), V.CLOTH],
+  ['r', L('Ruha színe', 'Clothes colour'), L(['Piros', 'Narancs', 'Sárga', 'Zöld', 'Kék', 'Lila', 'Fehér', 'Fekete'], ['Red', 'Orange', 'Yellow', 'Green', 'Blue', 'Purple', 'White', 'Black']), V.CLOTH],
 ];
 function avatar() {
   show('avatar'); set($('#avatar .icons'), topIcons()); const a = myAvatar(), nm = U.store.get('name');
@@ -3572,7 +3620,7 @@ function home() {
     <button class="btn ${code ? '' : 'main'}" data-do="solo">${L('Egyedül játszom, gépi ellenfelekkel', 'Play alone against the computer')}</button>
     <button class="btn" data-do="host">${L('Online szobát nyitok', 'Open an online room')}</button>
     <div class="join"><label class="field"><span>${L('Meghívtak? Írd be a szoba kódját', 'Got an invite? Enter the room code')}</span><input id="code" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" value="${esc(code)}" placeholder="ABC234"></label><button class="btn" data-do="join">${L('Belépek', 'Join')}</button></div>
-    ${sv && sv.doc && sv.doc.game && sv.doc.game.v === 3 && sv.doc.game.phase !== 'end' && Date.now() - sv.at < 6048e5 ? `<button class="btn link" data-do="resume">${L(`Folytatom a félbehagyott játékot (${sv.doc.game.round || 1}. kör, összesen ${sv.doc.game.rounds})`, `Continue my unfinished game (round ${sv.doc.game.round || 1} of ${sv.doc.game.rounds})`)}</button>` : ''}`;
+    ${sv && sv.doc && sv.doc.game && sv.doc.game.v === 4 && sv.doc.game.phase !== 'end' && Date.now() - sv.at < 6048e5 ? `<button class="btn link" data-do="resume">${L(`Folytatom a félbehagyott játékot (${sv.doc.game.round || 1}. kör, összesen ${sv.doc.game.rounds})`, `Continue my unfinished game (round ${sv.doc.game.round || 1} of ${sv.doc.game.rounds})`)}</button>` : ''}`;
   demoMap();
 }
 let demoT = null;
@@ -3602,7 +3650,7 @@ function lobby() {
     const s = d.seats[c.id], mine = c.id === me; let act = '';
     if (mine && on) act = okd ? `<button class="btn s" data-do="unpick">${L('Mégis váltok', 'Change my mind')}</button>` : `<button class="btn s main" data-do="pick">${L('Ezt választom', 'Choose this one')}</button>`; else if (!s) act = me && !okd ? `<button class="btn s" data-do="seat" data-c="${c.id}">${L('Ide ülök', 'Sit here')}</button>` : ''; else if (s.bot && !host) act = me && !okd ? `<button class="btn s" data-do="seat" data-c="${c.id}">${L('Ide ülök', 'Sit here')}</button>` : '';
     const sel = host && !(s && s.pid) ? `<select data-bot="${c.id}" aria-label="${L(`${c.name} irányítója`, `Who controls ${c.name}`)}"><option value="" ${!s ? 'selected' : ''}>${L('Üres', 'Empty')}</option><option value="eros" ${s && s.bot === 'eros' ? 'selected' : ''}>${L('Gép: erős', 'Computer: strong')}</option><option value="konnyu" ${s && s.bot === 'konnyu' ? 'selected' : ''}>${L('Gép: könnyű', 'Computer: easy')}</option></select>` : '';
-    return `<li class="seat ${mine ? 'mine' : ''} ${s ? '' : 'empty'}" style="--pc:${U.COLORS[c.id]}">${s ? V.svg(s.av, tint(U.COLORS[c.id])) : '<i class="flag"></i>'}<div><b>${c.name}</b><span class="who">${s ? esc(who({ ...s, c: c.id })) + (mine ? L(' (te)', ' (you)') : s.bot ? (s.bot === 'eros' ? L(' (gép, erős)', ' (computer, strong)') : L(' (gép, könnyű)', ' (computer, easy)')) : '') : L('Szabad ország', 'Free country')}</span>${on && s && s.pid ? `<span class="pick ${s.ok ? 'ok' : ''}">${A.icon(s.ok ? 'check' : 'dots')}${s.ok ? L('Választott', 'Chosen') : L('Még válogat', 'Still choosing')}</span>` : ''}<small>${L(`${LAND[c.land]()}, +10 MW ${SRC[c.bonus]()} minden körben.`, `${LAND[c.land]()}, +10 MW of ${SRC[c.bonus]()} every round.`)} ${c.perk} ${uniq(c)}</small></div><span class="acts">${act}${sel}</span></li>`;
+    return `<li class="seat ${mine ? 'mine' : ''} ${s ? '' : 'empty'}" style="--pc:${U.COLORS[c.id]}">${s ? V.svg(s.av, tint(U.COLORS[c.id])) : '<i class="flag"></i>'}<div><b>${c.name}</b><span class="who">${s ? esc(who({ ...s, c: c.id })) + (mine ? L(' (te)', ' (you)') : s.bot ? (s.bot === 'eros' ? L(' (gép, erős)', ' (computer, strong)') : L(' (gép, könnyű)', ' (computer, easy)')) : '') : L('Szabad ország', 'Free country')}</span>${on && s && s.pid ? `<span class="pick ${s.ok ? 'ok' : ''}">${A.icon(s.ok ? 'check' : 'dots')}${s.ok ? L('Választott', 'Chosen') : L('Még válogat', 'Still choosing')}</span>` : ''}<small>${L(`${LAND[c.land]()}, +10 MW ${SRC[c.bonus]()} körönként, ha legalább egy ${tlow(c.bonus)} működik.`, `${LAND[c.land]()}, +10 MW of ${SRC[c.bonus]()} every round once at least one ${tlow(c.bonus)} is running.`)} ${c.perk} ${uniq(c)}</small></div><span class="acts">${act}${sel}</span></li>`;
   };
   set($('#lob'), `
   <div class="cols">
@@ -3620,7 +3668,7 @@ function render() {
   if (!S) return; if (!S.doc) return waiting(); if (!S.doc.game) { if (last.phase) { last = {}; ui = { net: ui.net }; closeModal(); } return lobby(); }
   if (screen !== 'game') { show('game'); $('#board').innerHTML = A.mapSvg(); }
   const g = G(), p = me(); const key = g.phase + g.round;
-  if (last.key !== key) { ui.levels = {}; ui.price = null; ui.q = null; ui.bid = null; ui.drag = false; for (const x of (p ? p.plants : [])) ui.levels[x.id] = x.lvl; if (last.key || g.phase === 'dispatch') { if (g.phase === 'dispatch' && p && !p.ready) news(); else if (/news|reveal|sale|deals/.test($('#modal').className)) closeModal(); if (last.key && p) { if (g.phase === 'trade' && g.reveal) revealBox(g, p); if (g.phase === 'build' && g.sale) saleBox(g, p); } } }
+  if (last.key !== key) { ui.levels = {}; ui.price = null; ui.q = null; ui.bid = null; ui.sel = null; ui.tq = null; ui.drag = false; for (const x of (p ? p.plants : [])) ui.levels[x.id] = x.lvl; if (last.key || g.phase === 'dispatch') { if (g.phase === 'dispatch' && p && !p.ready) news(); else if (/news|reveal|sale|deals/.test($('#modal').className)) closeModal(); if (last.key && p) { if (g.phase === 'trade' && g.reveal) revealBox(g, p); if (g.phase === 'build' && g.sale) saleBox(g, p); } } }
   bar(g, p); board(g, p); strip(g, p); panel(g, p); transitions(g, p, key);
 }
 function transitions(g, p, key) {
@@ -3683,7 +3731,7 @@ function shop(g, p) {
   return `<ul class="shop">${E.ORDER.filter(t => E.canBuild(p, t)).map(t => {
     const T = E.TYPES[t], n = E.count(p, t), fresh = p.plants.filter(x => x.t === t && x.isNew).length, pr = E.price(g, p, t), full = n >= T.limit, poor = pr > p.cash, base = Math.round(T.cost * (1 + T.esc * n));
     const info = t === 'batt' ? L('Eltesz 20 MW többletet a következő hiányos körre.', 'Stores 20 MW of surplus for your next shortage.') : t === 'therm' ? L('Mindig 15 MW, bármilyen időben. Üzemanyag nem kell hozzá.', 'Always 15 MW, in any weather. It needs no fuel.') : T.thermal ? `${T.min}–${T.max} MW, ${L(`körönként ±${T.ramp}. Üzemanyag`, `±${T.ramp} per round. Fuel`)} ${nf2(g.phase === 'setup' ? g.base[t] : E.fuelPrice(g, p, t))}/MW` : L(`Időjárástól függően 0–${T.max} MW, átlagosan ${Math.round(T.max * T.avg)}`, `0–${T.max} MW depending on the weather, ${Math.round(T.max * T.avg)} on average`);
-    return `<li class="pc t-${t} ${full ? 'full' : ''}" style="--tc:${A.TC[t]}">${A.sprite(t)}<div><h3>${T.name}${T.land ? ` <em>${L('csak nálatok', 'only here')}</em>` : ''}</h3><p>${info}</p><p class="own">${L(`${n} / ${T.limit} hely foglalt${fresh ? `, ebből ${fresh} most épül` : ''}`, `${n} of ${T.limit} sites used${fresh ? `, ${fresh} being built` : ''}`)}</p>${t === 'batt' && E.battCap(p) ? `<p class="stored">${L(`Most ${p.charge} / ${E.battCap(p)} MW van eltéve`, `${p.charge} / ${E.battCap(p)} MW stored now`)}</p>` : ''}</div><span class="buy"><button class="btn s ${poor || full ? '' : 'main'}" data-do="buy" data-t="${t}" ${p.ready || full || poor ? 'disabled' : ''} aria-label="${L(`${T.name} építése, ára ${pr} tallér`, `Build ${T.name} for ${pr} thalers`)}">${full ? L('Betelt', 'Full') : (pr < base ? `<s>${base}</s> ` : '') + pr + C}</button>${fresh ? `<button class="btn s undo" data-do="undo" data-t="${t}" ${p.ready ? 'disabled' : ''}>${L('Mégse', 'Undo')}</button>` : ''}</span></li>`;
+    return `<li class="pc t-${t} ${full ? 'full' : ''}" style="--tc:${A.TC[t]}">${A.sprite(t)}<div><h3>${T.name}${T.land ? ` <em>${L('csak nálatok', 'only here')}</em>` : ''}</h3><p>${info}</p><p class="own">${L(`${n} / ${T.limit} hely foglalt${fresh ? `, ebből ${fresh} most épül` : ''}`, `${n} of ${T.limit} sites used${fresh ? `, ${fresh} being built` : ''}`)}</p>${t === E.country(p.c).bonus && !E.bonusOn(p, true) ? `<p class="stored">${L(`Az elsővel +10 MW ${SRC[t]()} is jár körönként!`, `The first one also brings +10 MW of ${SRC[t]()} every round!`)}</p>` : ''}${t === 'batt' && E.battCap(p) ? `<p class="stored">${L(`Most ${p.charge} / ${E.battCap(p)} MW van eltéve`, `${p.charge} / ${E.battCap(p)} MW stored now`)}</p>` : ''}</div><span class="buy"><button class="btn s ${poor || full ? '' : 'main'}" data-do="buy" data-t="${t}" ${p.ready || full || poor ? 'disabled' : ''} aria-label="${L(`${T.name} építése, ára ${pr} tallér`, `Build ${T.name} for ${pr} thalers`)}">${full ? L('Betelt', 'Full') : (pr < base ? `<s>${base}</s> ` : '') + pr + C}</button>${fresh ? `<button class="btn s undo" data-do="undo" data-t="${t}" ${p.ready ? 'disabled' : ''}>${L('Mégse', 'Undo')}</button>` : ''}</span></li>`;
   }).join('')}</ul>
   <div class="loan"><div><h3>${L('Hitel', 'Loans')}</h3><p>${L(`Egyszerre 100 tallér, körönként ${E.RULES.interest} tallér kamattal. Legfeljebb ${E.RULES.maxLoans} lehet.`, `100 thalers each, with ${E.RULES.interest} thalers of interest per round. You can have up to ${E.RULES.maxLoans}.`)}</p></div><span class="buy"><button class="btn s" data-do="loan" data-n="1" ${p.ready || p.loans >= E.RULES.maxLoans ? 'disabled' : ''}>${L('Kérek 100-at', 'Borrow 100')}</button>${p.loans ? `<button class="btn s" data-do="loan" data-n="-1" ${p.ready || p.cash < 100 ? 'disabled' : ''}>${L('Törlesztek 100-at', 'Repay 100')}</button>` : ''}</span></div>`;
 }
@@ -3697,10 +3745,10 @@ function pSetup(g, p, el) {
   waitCta(g, p, `<button class="btn main big" data-do="ready">${L('Indulhat az első kör', 'Start the first round')}</button>`, true);
 }
 function capacity(p) {
-  let avg = E.RULES.bonusMW + E.perk(p, 'mw'); for (const x of p.plants) { const T = E.TYPES[x.t]; if (x.t === 'batt') continue; avg += T.thermal ? T.start : T.max * T.avg; }
+  let avg = (E.bonusOn(p, true) ? E.RULES.bonusMW : 0) + E.perk(p, 'mw'); for (const x of p.plants) { const T = E.TYPES[x.t]; if (x.t === 'batt') continue; avg += T.thermal ? T.start : T.max * T.avg; }
   return `<p class="cap">${L(`<b>${Math.round(avg)} MW</b> várható termelés egy átlagos körben, az igényed most <b>${p.demand} MW</b>.`, `<b>${Math.round(avg)} MW</b> expected in an average round, your demand is now <b>${p.demand} MW</b>.`)}</p>`;
 }
-const REP = () => [['revenue', L('Az országod áramszámlája', 'Your citizens\' power bill'), r => `${r.demand} MW × 1`], ['sold', L('Eladás a piacon', 'Sold on the market'), r => `${r.soldMW} MW`], ['exp', L('Eladás külföldre', 'Sold abroad'), r => `${r.expMW} MW`], ['gift', L('Esemény', 'Event'), () => ''], ['dark', L('Áramszünet', 'Blackout'), r => `${r.darkMW} MW × ${nf2(E.RULES.blackout)}`, 1], ['fuel', L('Üzemanyag', 'Fuel'), () => '', 1], ['bought', L('Vásárlás a piacon', 'Bought on the market'), r => `${r.boughtMW} MW`, 1], ['imp', L('Vásárlás külföldről', 'Bought abroad'), r => `${r.impMW} MW`, 1], ['interest', L('Kamat', 'Interest'), () => '', 1]];
+const REP = () => [['revenue', L('Az országod áramszámlája', 'Your citizens\' power bill'), r => `${r.demand} MW × 1`], ['sold', L('Eladás a piacon', 'Sold on the market'), r => `${r.soldMW} MW`], ['exOut', L('Eladás a tőzsdén', 'Sold to the exchange'), r => `${r.exOutMW} MW`], ['exp', L('Eladás külföldre', 'Sold abroad'), r => `${r.expMW} MW`], ['gift', L('Esemény', 'Event'), () => ''], ['dark', L('Áramszünet', 'Blackout'), r => `${r.darkMW} MW × ${nf2(E.RULES.blackout)}`, 1], ['fuel', L('Üzemanyag', 'Fuel'), () => '', 1], ['bought', L('Vásárlás a piacon', 'Bought on the market'), r => `${r.boughtMW} MW`, 1], ['imp', L('Vásárlás külföldről', 'Bought abroad'), r => `${r.impMW} MW`, 1], ['exIn', L('Vásárlás a tőzsdén', 'Bought from the exchange'), r => `${r.exInMW} MW × ${nf2(E.RULES.ex.ask)}`, 1], ['interest', L('Kamat', 'Interest'), () => '', 1]];
 function ledger(g, p) {
   const r = p.report; if (!r) return '';
   return `<section class="ledger"><h2>${L(`${[1, 5].includes(g.round) ? 'Az' : 'A'} ${g.round}. kör eredménye`, `Result of round ${g.round}`)} <b class="${r.profit < 0 ? 'neg' : 'plus'}">${sg(r.profit)}${C}</b></h2><dl>${REP().filter(([k]) => k === 'revenue' || r[k]).map(([k, n, q, m]) => `<div><dt>${n} <small>${q(r)}</small></dt><dd class="${m || r[k] < 0 ? 'neg' : ''}">${m || r[k] < 0 ? '−' : '+'}${nf(Math.abs(r[k]))}</dd></div>`).join('')}</dl>${r.charge ? `<p>${L(`Az akkumulátor ${r.charge} MW-ot eltett.`, `Your batteries stored ${r.charge} MW.`)}</p>` : ''}${r.discharge ? `<p>${L(`Az akkumulátor ${r.discharge} MW-ot kisegített.`, `Your batteries supplied ${r.discharge} MW.`)}</p>` : ''}</section>`;
@@ -3728,7 +3776,7 @@ function pDispatch(g, p, el) {
     return `<li class="ctl" style="--tc:${A.TC[x.t]}">${A.sprite(x.t)}<div><h3>${nm} <b data-v="${x.id}">${v} MW</b></h3><div class="sl"><button class="stp" data-do="step" data-id="${x.id}" data-n="-5" aria-label="${nm}: ${L('kevesebb', 'less')}" ${p.ready ? 'disabled' : ''}>−</button><input type="range" data-lvl="${x.id}" min="${lo}" max="${hi}" step="1" value="${v}" aria-label="${L(`${nm} teljesítménye`, `Output of ${nm}`)}" ${p.ready ? 'disabled' : ''}><button class="stp" data-do="step" data-id="${x.id}" data-n="5" aria-label="${nm}: ${L('több', 'more')}" ${p.ready ? 'disabled' : ''}>+</button></div><p>${L(`Most ${lo} és ${hi} MW között állítható. Üzemanyag: ${nf2(E.fuelPrice(g, p, x.t))}/MW, összesen`, `Can be set between ${lo} and ${hi} MW now. Fuel: ${nf2(E.fuelPrice(g, p, x.t))}/MW, total`)} <span data-f="${x.id}">${nf(v * E.fuelPrice(g, p, x.t))}</span></p></div></li>`; }).join('');
   const ren = ['therm', 'hydro', 'wind', 'sun'].filter(t => E.active(p).some(x => x.t === t)).map(t => `<li style="--tc:${A.TC[t]}">${A.sprite(t)}<span><b>${o[t]} MW</b> ${E.active(p).filter(x => x.t === t).length} × ${E.TYPES[t].name.toLowerCase()}${t === 'therm' ? '' : `, ${L(pct(p.w[t]) + '-on', 'at ' + pct(p.w[t]))}`}</span></li>`).join('');
   const c = E.country(p.c), bc = E.battCap(p);
-  if (!ui.gaugeOnly) set(el, `<h2>${L('Mennyit termelj?', 'How much will you produce?')}</h2>${choice(g, p)}${lotNote(g)}<div id="gz"></div>${th.length ? `<ul class="ctls">${rows}</ul>` : `<p class="lead">${L('Nincs szabályozható erőműved, ezért most csak az időjárás dönt. A hiányt a piacon pótolhatod.', 'You have no adjustable plants, so it is all up to the weather. You can cover a shortage on the market.')}</p>`}<h3 class="sub">${L('Magától termel', 'Runs by itself')}</h3><ul class="auto">${ren}<li><i class="dot"></i><span><b>10 MW</b> ${L(`${SRC[c.bonus]()} az ország adottságából`, `of ${SRC[c.bonus]()} from your country\'s natural advantage`)}</span></li>${p.proj.map(E.project).filter(x => x.mw).map(x => `<li>${badgeOf(x)}<span><b>${x.mw} MW</b> ${x.name}</span></li>`).join('')}${bc ? `<li>${A.sprite('batt')}<span><b>${p.charge} / ${bc} MW</b> ${L('van az akkumulátorban', 'stored in your batteries')}</span></li>` : ''}</ul>`);
+  if (!ui.gaugeOnly) set(el, `<h2>${L('Mennyit termelj?', 'How much will you produce?')}</h2>${choice(g, p)}${lotNote(g)}<div id="gz"></div>${th.length ? `<ul class="ctls">${rows}</ul>` : `<p class="lead">${L('Nincs szabályozható erőműved, ezért most csak az időjárás dönt. A hiányt a piacon pótolhatod.', 'You have no adjustable plants, so it is all up to the weather. You can cover a shortage on the market.')}</p>`}<h3 class="sub">${L('Magától termel', 'Runs by itself')}</h3><ul class="auto">${ren}${o.bonus ? `<li><i class="dot"></i><span><b>10 MW</b> ${L(`${SRC[c.bonus]()} az ország adottságából`, `of ${SRC[c.bonus]()} from your country\'s natural advantage`)}</span></li>` : `<li class="locked"><i class="dot"></i><span><b>0 MW</b> ${L(`az ország adottságából. Építs egy ${tlow(c.bonus).replace(/mű$/, 'művet')}, és körönként +10 MW ${SRC[c.bonus]()} jár.`, `from your country\'s natural advantage. Build a ${tlow(c.bonus)} to get +10 MW of ${SRC[c.bonus]()} every round.`)}</span></li>`}${p.proj.map(E.project).filter(x => x.mw).map(x => `<li>${badgeOf(x)}<span><b>${x.mw} MW</b> ${x.name}</span></li>`).join('')}${bc ? `<li>${A.sprite('batt')}<span><b>${p.charge} / ${bc} MW</b> ${L('van az akkumulátorban', 'stored in your batteries')}</span></li>` : ''}</ul>`);
   set($('#gz'), gauge(g, p));
   waitCta(g, p, `${th.length ? `<button class="btn" data-do="suggest">${L('Igényhez igazítom', 'Match demand')}</button>` : ''}<button class="btn main big" data-do="commit">${th.length ? L('Rögzítem a termelést', 'Lock in production') : L('Irány a piac', 'Go to the market')}</button>`, th.length > 0);
 }
@@ -3738,23 +3786,49 @@ function setLevel(id, v) {
 }
 
 /* Piac */
+/* Áramtőzsde-kártya: mai készlet és a mostani állás szerinti részem */
+function exCard(g, p) {
+  const X = E.RULES.ex, S0 = g.ex.sell, need = g.pl.map(q => E.exNeed(g, q)), rest = g.pl.map(E.exRest), inn = E.split(need, S0)[p.i], out = E.split(rest, g.ex.buy)[p.i];
+  const me = need[p.i] ? L(`Ha most zárna a piac, neked <b>${inn} MW</b> jutna belőle.`, `If the market closed now, you would get <b>${inn} MW</b> of it.`) : rest[p.i] ? L(`Ha most zárna a piac, tőled <b>${out} MW-ot</b> venne meg.`, `If the market closed now, it would buy <b>${out} MW</b> from you.`) : '';
+  return `<section class="exch ${S0 ? '' : 'nil'}"><h3>${L('Áramtőzsde', 'Power exchange')} <b>${S0 ? L(`ma ${S0} MW`, `${S0} MW today`) : L('ma zárva', 'closed today')}</b></h3>${S0 ? `<div class="exb"><span>${L('Elad', 'Sells at')} <b>${nf2(X.ask)}</b></span><span>${L('Vesz', 'Buys at')} <b>${nf2(X.bid)}</b></span></div><p>${L('A kereskedés lezárása után magától lép be, és arányosan osztja el a készletét azok között, akik rászorulnak.', 'It steps in by itself once trading ends and shares its stock proportionally among those who need it.')} ${me}</p>` : `<p>${L('Ebben a körben csak egymásra számíthattok.', 'This round you can only count on each other.')}</p>`}</section>`;
+}
+/* Ársáv: hol jár a mostani ajánlatok ára a külföldi, a tőzsdei és a méltányos árhoz képest */
+function band(g, p, fair) {
+  const lo = 0, hi = 1.6, x = v => (v - lo) / (hi - lo) * 100, X = E.RULES.ex, mk = (v, t, dn) => `<span class="bm ${dn ? 'dn' : ''}" style="left:${x(v)}%">${t} <b>${nf2(v)}</b></span>`;
+  return `<section class="band"><h3>${L('Méltányos ár most', 'Fair price now')} <b>${fair ? nf2(fair) : '–'}</b></h3><div class="bwrap">${mk(E.expPrice(g, p), L('Külföld vesz', 'Abroad buys'))}${mk(g.imp, L('Import', 'Import'))}${mk(E.RULES.blackout, L('Áramszünet', 'Blackout'))}<div class="bline">${[E.expPrice(g, p), g.imp, E.RULES.blackout, ...(g.ex.sell ? [X.bid, X.ask] : [])].map(v => `<u style="left:${x(v)}%"></u>`).join('')}${g.offers.map(o => `<i class="${o.side}" style="left:${x(o.price)}%;--pc:${g.pl[o.i].color}" title="${esc(who(g.pl[o.i]))}: ${nf2(o.price)}"></i>`).join('')}${fair ? `<em style="left:${x(fair)}%"></em>` : ''}</div>${g.ex.sell ? mk(X.bid, L('Tőzsde vesz', 'Exchange buys'), 1) + mk(X.ask, L('Tőzsde elad', 'Exchange sells'), 1) : ''}</div></section>`;
+}
+function preview(g, p, o, q) { // mit jelent nekem ez az üzlet?
+  const gain = E.dealGain(g, p.i, q, o.price), buy = o.side === 'sell';
+  return `<p><b>${q} MW, ${nf(q * o.price)} ${L('tallér', 'thalers')}.</b> <span class="${gain < 0 ? 'neg' : 'plus'}">${Math.abs(gain) < 0.05 ? L('Ugyanott tartasz, mint üzlet nélkül.', 'It makes no difference compared with no deal.') : gain > 0 ? L(`${nf(gain)} tallérral jobban jársz, mint üzlet nélkül.`, `You end up ${nf(gain)} thalers better off than with no deal.`) : L(`${nf(-gain)} tallérral rosszabbul jársz, mint üzlet nélkül!`, `You end up ${nf(-gain)} thalers worse off than with no deal!`)}</span></p>`;
+}
+function book(g, p, sells, buys, best, sel, mx) {
+  const d = p.pos, row = o => { const q = g.pl[o.i], mine = o.i === p.i, can = (d > 0 ? o.side === 'buy' : d < 0 && o.side === 'sell') && !p.ready && !mine, tag = can ? 'button' : 'div'; return `<li><${tag} class="ob ${can ? 'can' : ''} ${sel && o.id === sel.id ? 'sel' : ''} ${mine ? 'mine' : ''}" ${can ? `data-do="pickoffer" data-id="${o.id}"` : ''} style="--pc:${q.color}"><span><i class="flag"></i>${mine ? L('Te', 'You') : esc(who(q))}${best && o.id === best.id ? `<em>${L('legjobb', 'best')}</em>` : ''}</span><b>${nf2(o.price)}</b><small>${o.q} MW</small>${o.claims ? `<small class="cl">${L('Jelentkezett', 'Applied')}: ${o.claims.map(c => esc(who(g.pl[c.i]))).join(', ')}</small>` : ''}</${tag}></li>`; };
+  const col = (t, l, e) => `<div><h3>${t}</h3><ul>${l.map(row).join('') || `<li class="none">${g.prep ? L('Nyitáskor jelennek meg.', 'They appear when the market opens.') : e}</li>`}</ul></div>`;
+  let deal = '';
+  if (sel) {
+    const buy = sel.side === 'sell', cl = sel.claims && sel.claims.find(c => c.i === p.i);
+    deal = `<section class="deal"><h3>${sel.id === best.id ? L('Legjobb ajánlat neked', 'Best offer for you') : L('Kiválasztott ajánlat', 'Selected offer')}: ${esc(who(g.pl[sel.i]))}, ${nf2(sel.price)}/MW</h3>${cl ? `<p class="wait">${L(`Jelentkeztél ${cl.q} MW-ra. Pár másodpercig mások is jelentkezhetnek, aztán arányosan osztjuk el.`, `You applied for ${cl.q} MW. Others can apply for a few seconds, then it is shared proportionally.`)}</p>` : `<label>${L('Mennyiség', 'Amount')} <b id="ot">${ui.tq} MW</b><input type="range" id="rt" data-id="${sel.id}" min="1" max="${mx}" value="${ui.tq}"></label><div id="pv">${preview(g, p, sel, ui.tq)}</div><div class="cr"><button class="btn main" data-do="take" data-id="${sel.id}">${buy ? L('Megveszem', 'Buy it') : L('Eladom neki', 'Sell to them')}</button>${sel.id !== best.id ? `<button class="btn" data-do="bestoffer">${L('Vissza a legjobbhoz', 'Back to the best one')}</button>` : ''}</div>`}</section>`;
+  }
+  return `${deal}<div class="book">${col(L('Eladók', 'Sellers'), sells, L('Nincs eladó.', 'No sellers.'))}${col(L('Vevők', 'Buyers'), buys, L('Nincs vevő.', 'No buyers.'))}</div>`;
+}
 function pTrade(g, p, el) {
   const d = p.pos, side = d > 0 ? 'sell' : 'buy', mine = g.offers.find(o => o.i === p.i), bc = E.battCap(p);
   const up = g.pl.filter(q => q.pos > 0).reduce((a, q) => a + q.pos, 0), dn = -g.pl.filter(q => q.pos < 0).reduce((a, q) => a + q.pos, 0);
-  const danger = E.urgent(g, p), expP = E.expPrice(g, p), cap = E.impCap(g, p); if (ui.price == null) ui.price = danger ? 1.1 : 0.75; if (ui.q == null || ui.q > Math.abs(d)) ui.q = Math.abs(d);
-  const deals = g.offers.filter(o => o.i !== p.i).sort((a, b) => (a.side === side) - (b.side === side) || (side === 'sell' ? b.price - a.price : a.price - b.price));
-  const row = o => { const q = g.pl[o.i], can = d && o.side !== side && !p.ready, n = Math.min(o.q, Math.abs(d)); return `<li class="${can ? 'can' : ''}" style="--pc:${q.color}"><i class="flag"></i><span><b>${esc(who(q))}</b> ${o.side === 'sell' ? L('elad', 'is selling') : L('venne', 'wants')} <b class="nw">${L(o.q + ' MW-ot', o.q + ' MW')}</b>${L(',', ' at')} <span class="nw"><b>${nf2(o.price)}</b>/MW</span></span>${can ? `<button class="btn s main" data-do="take" data-id="${o.id}" data-q="${n}">${o.side === 'sell' ? L(`Veszek ${n} MW-ot`, `Buy ${n} MW`) : L(`Eladok ${n} MW-ot`, `Sell ${n} MW`)}</button>` : ''}</li>`; };
+  const danger = E.urgent(g, p), expP = E.expPrice(g, p), cap = E.impCap(g, p); const fair = E.fairPrice(g); if (ui.price == null) ui.price = fair || 0.75; if (ui.q == null || ui.q > Math.abs(d)) ui.q = Math.abs(d);
+  const sells = g.offers.filter(o => o.side === 'sell').sort((a, b) => a.price - b.price || b.q - a.q), buys = g.offers.filter(o => o.side === 'buy').sort((a, b) => b.price - a.price || b.q - a.q);
+  const open = d && !p.ready ? (d > 0 ? buys : sells) : [], best = open[0], sel = open.find(o => o.id === ui.sel) || best; if (sel && ui.selWas !== sel.id) { ui.selWas = sel.id; ui.tq = null; }
+  const mx = sel ? Math.min(sel.q, Math.abs(d)) : 0; if (sel && (ui.tq == null || ui.tq > mx)) ui.tq = mx;
   let body = '';
-  if (g.noMarket) body = `<p class="lead">${up ? L('Most minden országnak elég árama van, ezért nincs kivel üzletelni.', 'Every country has enough power right now, so there is no one to trade with.') : L('Most senkinek nincs eladó árama, ezért nincs kivel üzletelni.', 'No one has power to sell right now, so there is no one to trade with.')} ${d > 0 ? L(`A többletedet külföld veszi meg, ${nf2(expP)} tallér/MW áron.`, `Your surplus goes abroad at ${nf2(expP)} thalers per MW.`) : d < 0 ? L(`Külföld legfeljebb ${cap} MW-ot pótol, ${nf2(g.imp)} tallér/MW áron.`, `Up to ${cap} MW comes from abroad at ${nf2(g.imp)} thalers per MW.`) : ''}</p>`;
+  if (g.noMarket) body = `<p class="lead">${up ? L('Most minden országnak elég árama van, ezért nincs kivel üzletelni.', 'Every country has enough power right now, so there is no one to trade with.') : L('Most senkinek nincs eladó árama, ezért nincs kivel üzletelni.', 'No one has power to sell right now, so there is no one to trade with.')} ${d > 0 ? L(`A többletedet a tőzsde és külföld veszi meg.`, `Your surplus goes to the exchange and abroad.`) : d < 0 ? L(`Külföld legfeljebb ${cap} MW-ot pótol, ${nf2(g.imp)} tallér/MW áron.`, `Up to ${cap} MW comes from abroad at ${nf2(g.imp)} thalers per MW.`) : ''}</p>`;
   else if (!d) body = `<p class="lead">${L('Az országod pont annyi áramhoz jutott, amennyi kell. Figyeld, hogyan alkudoznak a többiek.', 'Your country has exactly the power it needs. Watch the others haggle.')}</p>`;
   else body = `<section class="compose"><h3>${side === 'sell' ? L('Eladási ajánlatom', 'My offer to sell') : L('Vételi ajánlatom', 'My offer to buy')}</h3>
      <div class="two"><label>${L('Mennyiség', 'Amount')} <b id="oq">${ui.q} MW</b><input type="range" id="rq" min="1" max="${Math.abs(d)}" value="${ui.q}" ${p.ready ? 'disabled' : ''}></label><label>${L('Ár', 'Price')} <b id="op">${nf2(ui.price)}/MW</b><input type="range" id="rp" min="0.5" max="${E.RULES.maxTrade}" step="0.05" value="${ui.price}" ${p.ready ? 'disabled' : ''}></label></div>
-     <p>${side === 'sell' ? L(`Ha nem kel el, külföld ${nf2(expP)} tallért ad érte${bc > p.charge ? `, de előbb az akkumulátor telik meg (${bc - p.charge} MW fér még bele)` : ''}.`, `If it doesn\'t sell, ${bc > p.charge ? `it fills your batteries first (room for ${bc - p.charge} MW), and the rest goes abroad at ${nf2(expP)}` : `it goes abroad at ${nf2(expP)}`} thalers per MW.`) : L(`Ha nem jön össze, külföld legfeljebb ${cap} MW-ot ad, darabját ${nf2(g.imp)} tallérért${p.charge ? `, de előbb az akkumulátor segít ki (${p.charge} MW van benne)` : ''}.`, `If no one sells, ${p.charge ? `your batteries help first (${p.charge} MW stored), and up to ${cap} MW comes from abroad at ${nf2(g.imp)}` : `up to ${cap} MW comes from abroad at ${nf2(g.imp)}`} thalers per MW.`)}</p>
+     <p>${side === 'sell' ? L(`Ami nem kel el, abból ${bc > p.charge ? `előbb az akkumulátor telik meg (${bc - p.charge} MW fér még bele), aztán ` : ''}a tőzsde vesz a készletéig, a maradékért külföld ${nf2(expP)} tallért ad.`, `Whatever doesn\'t sell ${bc > p.charge ? `fills your batteries first (room for ${bc - p.charge} MW), then ` : ''}goes to the exchange while it has room, and the rest goes abroad at ${nf2(expP)} thalers per MW.`) : L(`Ha nem jön össze, külföld legfeljebb ${cap} MW-ot ad, darabját ${nf2(g.imp)} tallérért${p.charge ? `, de előbb az akkumulátor segít ki (${p.charge} MW van benne)` : ''}.`, `If no one sells, ${p.charge ? `your batteries help first (${p.charge} MW stored), and up to ${cap} MW comes from abroad at ${nf2(g.imp)}` : `up to ${cap} MW comes from abroad at ${nf2(g.imp)}`} thalers per MW.`)}</p>
      <div class="cr"><button class="btn ${mine ? '' : 'main'}" data-do="offer" ${p.ready || g.prep ? 'disabled' : ''}>${mine ? L('Módosítom az ajánlatot', 'Update my offer') : L('Kiteszem a piacra', 'Post my offer')}</button>${mine ? `<span class="live">${L('Kint van:', 'Posted:')} ${mine.q} MW, ${nf2(mine.price)}/MW</span><button class="btn s" data-do="cancel">${L('Visszavonom', 'Withdraw')}</button>` : ''}</div></section>`;
   const tr = g.trades.slice(-4).reverse().map(t => L(`<li>${esc(g.pl[t.from].name)} eladott ${t.q} MW-ot, vevő: ${esc(g.pl[t.to].name)}, ${nf2(t.price)}/MW</li>`, `<li>${esc(who(g.pl[t.from]))} sold ${t.q} MW to ${esc(who(g.pl[t.to]))} at ${nf2(t.price)}/MW</li>`)).join('');
-  set(el, `<h2>${L('Árampiac', 'Power market')}</h2>${g.prep ? '<div id="prep"></div>' : ''}<p class="posline ${d < 0 ? 'neg' : d > 0 ? 'plus' : ''}">${d > 0 ? `<b>${d} MW</b> ${L('eladó többleted van', 'of surplus to sell')}` : d < 0 ? `<b>${-d} MW</b> ${L('hiányzik neked', 'short')}` : L('Egyensúlyban vagy', 'You are in balance')}</p>${danger ? `<p class="darknote">${L(`Szerezz legalább ${danger} MW-ot, különben áramszünet lesz! Minden hiányzó MW ${nf2(E.RULES.blackout)} tallérba kerül, ennél olcsóbban mindig megéri venni.`, `Get at least ${danger} MW or there will be a blackout! Every missing MW costs ${nf2(E.RULES.blackout)} thalers, so buying for less always pays off.`)}</p>` : ''}
-   ${g.noMarket ? '' : `<p class="mk">${L(`A kontinensen <b>${up} MW</b> eladó és <b>${dn} MW</b> hiányzik.`, `Across the continent, <b>${up} MW</b> is for sale and <b>${dn} MW</b> is missing.`)} ${up > dn ? L('Sok az áram, a vevők alkudhatnak.', 'Power is plentiful, so buyers can haggle.') : up < dn ? L('Kevés az áram, az eladók kérhetnek többet.', 'Power is scarce, so sellers can ask for more.') : ''}</p>${!g.prep && g.pl.some(q => q.bot || q.away) && !p.ready ? '<div id="hold"></div>' : ''}`}${body}
-   ${g.noMarket ? '' : `<h3 class="sub">${L('Ajánlatok', 'Offers')}</h3><ul class="offers">${deals.map(row).join('') || `<li class="none">${L('Még senki sem tett ajánlatot.', 'No offers yet.')}</li>`}</ul>${tr ? `<h3 class="sub">${L('Megkötött üzletek', 'Deals made')}</h3><ul class="log">${tr}</ul>` : ''}`}
+  set(el, `<h2>${L('Árampiac', 'Power market')}</h2>${g.prep ? '<div id="prep"></div>' : ''}<p class="posline ${d < 0 ? 'neg' : d > 0 ? 'plus' : ''}">${d > 0 ? `<b>${d} MW</b> ${L('eladó többleted van', 'of surplus to sell')}` : d < 0 ? `<b>${-d} MW</b> ${L('hiányzik neked', 'short')}` : L('Egyensúlyban vagy', 'You are in balance')}</p>${danger && E.split(g.pl.map(q => E.exNeed(g, q)), g.ex.sell)[p.i] >= danger ? `<p class="evnote">${L(`Még ${danger} MW-ot szerezz! Mostani állás szerint a tőzsde kisegít ${nf2(E.RULES.ex.ask)} tallérért, de ha mások is rászorulnak, kevesebb jut, és jön az áramszünet.`, `You still need ${danger} MW! As things stand, the exchange will cover it at ${nf2(E.RULES.ex.ask)} thalers, but if others need it too, you get less and face a blackout.`)}</p>` : danger ? `<p class="darknote">${L(`Szerezz legalább ${danger} MW-ot, különben áramszünet fenyeget! Minden sötétben maradó MW ${nf2(E.RULES.blackout)} tallérba kerül, ennél olcsóbban mindig megéri venni.`, `Get at least ${danger} MW or you risk a blackout! Every MW left in the dark costs ${nf2(E.RULES.blackout)} thalers, so buying for less always pays off.`)}</p>` : ''}
+   ${g.noMarket ? '' : `<p class="mk">${L(`A kontinensen <b>${up} MW</b> eladó és <b>${dn} MW</b> hiányzik.`, `Across the continent, <b>${up} MW</b> is for sale and <b>${dn} MW</b> is missing.`)} ${up > dn ? L('Sok az áram, a vevők alkudhatnak.', 'Power is plentiful, so buyers can haggle.') : up < dn ? L('Kevés az áram, az eladók kérhetnek többet.', 'Power is scarce, so sellers can ask for more.') : ''}</p>${band(g, p, fair)}${!g.prep && g.pl.some(q => q.bot || q.away) && !p.ready ? '<div id="hold"></div>' : ''}`}${g.noMarket ? '' : book(g, p, sells, buys, best, sel, mx)}${body}
+   ${exCard(g, p)}${g.noMarket ? '' : `${tr ? `<h3 class="sub">${L('Megkötött üzletek', 'Deals made')}</h3><ul class="log">${tr}</ul>` : ''}`}
    ${S.mode === 'online' ? `<div class="emo" aria-label="${L('Gyors üzenetek', 'Quick messages')}">${['👍', '👎', '😂', '😱', '🤝', '⚡'].map(e => `<button data-do="emo" data-e="${e}">${e}</button>`).join('')}</div>` : ''}`);
   holdBar();
   if (g.prep) { const w = g.pl.filter(q => !q.bot && !q.away && !q.go); return set($('#cta'), p.go ? `<p class="waitmsg">${w.length ? L('Még készül: ', 'Still getting ready: ') + w.map(q => esc(who(q))).join(', ') : L('Nyit a piac!', 'The market is opening!')}</p>` : `<button class="btn main big" data-do="go">${L('Kész vagyok', "I'm ready")}</button>`); }
@@ -3814,7 +3888,7 @@ function news() {
 }
 function gifts(c, q) { // az ország megújuló adottsága és a mostani megújuló termelése
   const g = G(), o = q && g.round ? E.breakdown(g, q) : null; if (o) o[c.bonus] += o.bonus;
-  return `<div class="gift">${A.icon('w_' + c.bonus)}<div><b>${L(`+10 MW ${SRC[c.bonus]()} minden körben`, `+10 MW of ${SRC[c.bonus]()} every round`)}</b><small>${L('Ez az ország adottsága, erőmű és jó idő sem kell hozzá.', 'This is the country\'s natural advantage. It needs no plant and no good weather.')}</small></div></div>${o ? `<p class="wx">${L('Megújuló termelés most:', 'Renewable output now:')} ${['hydro', 'wind', 'sun'].sort((a, b) => o[b] - o[a]).map(t => `<span>${A.icon('w_' + t)}${{ hydro: L('víz', 'hydro'), wind: L('szél', 'wind'), sun: L('nap', 'sun') }[t]} <b>${o[t]} MW</b></span>`).join('')}${o.therm ? `<span>${L('geotermikus', 'geothermal')} <b>${o.therm} MW</b></span>` : ''}${o.bio ? `<span>${L('biomassza', 'biomass')} <b>${o.bio} MW</b></span>` : ''}</p>` : ''}<div class="gift">${A.sprite(uniqT(c))}<div><b>${uniq(c)}</b></div></div>`;
+  return `<div class="gift ${q && !E.bonusOn(q) ? 'off' : ''}">${A.icon('w_' + c.bonus)}<div><b>${L(`+10 MW ${SRC[c.bonus]()} körönként`, `+10 MW of ${SRC[c.bonus]()} every round`)}</b><small>${q && E.bonusOn(q) ? L('Az ország adottsága működik, bármilyen időben.', 'The country\'s natural advantage is active, in any weather.') : q && E.bonusOn(q, true) ? L('Az adottság a következő körtől él, az erőmű már épül.', 'The natural advantage starts next round, the plant is being built.') : L(`Az ország adottsága. Csak akkor jár, ha legalább egy ${tlow(c.bonus)} működik.`, `The country\'s natural advantage. It needs at least one running ${tlow(c.bonus)}.`)}</small></div></div>${o ? `<p class="wx">${L('Megújuló termelés most:', 'Renewable output now:')} ${['hydro', 'wind', 'sun'].sort((a, b) => o[b] - o[a]).map(t => `<span>${A.icon('w_' + t)}${{ hydro: L('víz', 'hydro'), wind: L('szél', 'wind'), sun: L('nap', 'sun') }[t]} <b>${o[t]} MW</b></span>`).join('')}${o.therm ? `<span>${L('geotermikus', 'geothermal')} <b>${o.therm} MW</b></span>` : ''}${o.bio ? `<span>${L('biomassza', 'biomass')} <b>${o.bio} MW</b></span>` : ''}</p>` : ''}<div class="gift">${A.sprite(uniqT(c))}<div><b>${uniq(c)}</b></div></div>`;
 }
 /* Piaci összefoglaló: ki kinek, mennyit, mennyiért. Egy körben mindenki vagy elad, vagy vesz, ezért két oszlop elég. */
 const DEALS_SEC = 30;
@@ -3823,12 +3897,13 @@ function dealsBox(g, p, done) {
   const F = [...M.values()].sort((a, b) => a.from - b.from || a.to - b.to), Q = F.reduce((a, f) => a + f.q, 0), T = F.reduce((a, f) => a + f.m, 0), N = g.trades.length;
   const my = p ? F.filter(f => f.from === p.i || f.to === p.i) : [], mq = my.reduce((a, f) => a + f.q, 0), mm = my.reduce((a, f) => a + f.m, 0), sold = my.length && my[0].from === p.i;
   const mineTxt = !p ? '' : !my.length ? L('Te most nem kereskedtél.', 'You made no trades this time.') : sold ? L(`Eladtál ${mq} MW-ot, és ${nf(mm)} tallért kaptál érte.`, `You sold ${mq} MW and earned ${nf(mm)} thalers.`) : L(`Vettél ${mq} MW-ot, és ${nf(mm)} tallért fizettél érte.`, `You bought ${mq} MW and paid ${nf(mm)} thalers.`);
-  modal(`<h2>${L(`Üzletek ${[1, 5].includes(g.round) ? 'az' : 'a'} ${g.round}. körben`, `Deals in round ${g.round}`)}</h2><p class="evtext">${mineTxt ? `<b>${mineTxt}</b> ` : ''}${L(`Összesen ${Q} MW cserélt gazdát, ${nf(T)} tallér értékben.`, `In total, ${Q} MW changed hands for ${nf(T)} thalers.`)}</p>${flows(g, p, F, Q)}
+  modal(`<h2>${L(`Üzletek ${[1, 5].includes(g.round) ? 'az' : 'a'} ${g.round}. körben`, `Deals in round ${g.round}`)}</h2><p class="evtext">${mineTxt ? `<b>${mineTxt}</b> ` : ''}${L(`Összesen ${Q} MW cserélt gazdát, ${nf(T)} tallér értékben.`, `In total, ${Q} MW changed hands for ${nf(T)} thalers.`)}${exSum(g)}</p>${flows(g, p, F, Q)}
    <table class="tbl dl"><thead><tr><th>${L('Eladó', 'Seller')}</th><th>${L('Vevő', 'Buyer')}</th><th>MW</th><th>${L('Ár/MW', 'Price/MW')}</th><th>${L('Összeg', 'Total')}</th></tr></thead><tbody>${F.map((f, k) => `<tr data-f="${k}" class="${p && (f.from === p.i || f.to === p.i) ? 'me' : ''}">${[f.from, f.to].map(i => `<th style="--pc:${g.pl[i].color}"><i class="flag"></i>${esc(who(g.pl[i]))}</th>`).join('')}<td>${f.q}</td><td>${nf2(f.m / f.q)}</td><td><b>${nf(f.m)}</b></td></tr>`).join('')}</tbody></table>
    <div class="gob"><button class="btn main big go" data-close>${L('Tovább', 'Continue')} <span id="dsec">(${DEALS_SEC})</span></button></div>`, 'deals', () => { clearInterval(iv); done(); });
   $('#toast').className = ''; snd.play('coin'); const end = Date.now() + DEALS_SEC * 1000;
   const iv = setInterval(() => { const s = Math.ceil((end - Date.now()) / 1000), e = $('#dsec'); if (s <= 0) closeModal(); else if (e) e.textContent = `(${s})`; }, 200);
 }
+const exSum = g => { const a = g.pl.reduce((s, q) => s + (q.report ? q.report.exInMW : 0), 0), b = g.pl.reduce((s, q) => s + (q.report ? q.report.exOutMW : 0), 0); return a || b ? ' ' + L(`A tőzsde ${[a ? `${a} MW-ot adott el` : '', b ? `${b} MW-ot vett meg` : ''].filter(Boolean).join(', ')}.`, `The exchange ${[a ? `sold ${a} MW` : '', b ? `bought ${b} MW` : ''].filter(Boolean).join(' and ')}.`) : ''; };
 function flows(g, p, F, Q) { // folyamábra: a szalag vastagsága a MW-tal arányos
   const W = 330, X0 = 12, X1 = W - 12, k = 90 / Q, h = f => Math.max(3, f.q * k), side = key => { let y = 0; const out = []; for (const i of [...new Set(F.map(f => f[key]))].sort((a, b) => a - b)) { const fs = F.filter(f => f[key] === i).sort((a, b) => a.from - b.from || a.to - b.to); y += 19; const y0 = y; for (const f of fs) { f[key + 'Y'] = y; y += h(f); } out.push({ i, y0, h: y - y0, q: fs.reduce((a, f) => a + f.q, 0) }); y += 9; } return { out, y }; };
   const A0 = side('from'), B0 = side('to'), H = Math.max(A0.y, B0.y), da = (H - A0.y) / 2, db = (H - B0.y) / 2, mid = W / 2;
@@ -3848,15 +3923,21 @@ function rules() {
   const R = E.RULES;
   modal(`<h2>${L('Így játsszuk', 'How to play')}</h2>${langPick()}<div class="rules">${L(`  <p>Egy ország áramellátásáért felelsz. Az győz, akinek a végén a legnagyobb a vagyona: <b>pénz + erőművek értéke − hitel + díjak</b>.</p>
   <h3>Egy kör menete</h3><ol><li><b>Hírek.</b> Kiderül, mennyi áramot kér az országod, milyen az idő nálad, mennyi az üzemanyag, és jön egy mindenkit érintő esemény.</li><li><b>Termelés.</b> Beállítod az atom-, gáz- és szénerőműveidet. Egy kör alatt csak a megadott határig módosíthatók. A nap, a szél és a víz magától termel.</li><li><b>Piac.</b> A többletedet eladhatod, a hiányodat megveheted a többiektől ${nf2(R.minTrade)} és ${nf2(R.maxTrade)} tallér között. Ami megmarad, azt külföld veszi meg ${nf2(R.exportPrice)} tallérért, ami hiányzik, abból legfeljebb ${R.importCap} MW-ot ad ${nf2(R.importPrice)} tallérért. Ha ez sem elég, <b>áramszünet</b> lesz, és minden hiányzó MW ${nf2(R.blackout)} tallérba kerül. A termelés lezárása után 15 másodperc jut a felkészülésre, de a piac hamarabb is nyit, ha mindenki megnyomta a „Kész vagyok” gombot. Nyitáskor a gépi játékosok ajánlatai rögtön látszanak, de 30 másodpercig csak az emberek köthetnek üzletet.</li><li><b>Építés.</b> Megkapod a polgárok áramszámláját, minden MW igény után 1 tallért. Fizeted az üzemanyagot, aztán építkezhetsz.</li></ol>
+  <p>A méltányos ár segít az alkuban: a kínálatból, a hiányból és az áramszünet veszélyéből számoljuk. Ha ugyanazt az ajánlatot többen is vihetnétek, az első jelentkezés után 3 másodpercig mások is beszállhatnak, aztán arányosan osztjuk el, tehát nem a gyorsabb ujj nyer.</p>
+  <h3>Áramtőzsde</h3><p>A kereskedés lezárása után lép be. Körönként változó, országonként 0–3 MW-nyi készlete van. Az import után is hiányzó áramot ${nf2(R.ex.ask)} tallérért adja, az akkumulátorba már nem férő többletet ${nf2(R.ex.bid)} tallérért veszi meg. Ha nem jut mindenkinek, arányosan osztja el. Egymással szinte mindig jobb árat érhettek el.</p>
   <h3>Döntések és árverések</h3><p>Minden harmadik körben döntési kártya jön: mindenki titokban választ, a termelés lezárása után derül ki, ki hogyan járt. A 2., 5., 8., 11. és 14. kör végén egyedi nagyberuházásra licitálhattok zárt borítékban. A legmagasabb licit viszi, és csak a győztes fizet.</p>
   <h3>Erőművek</h3>`, `  <p>You are in charge of a country's power supply. The winner is whoever has the greatest wealth at the end: <b>cash + value of plants − loans + awards</b>.</p>
   <h3>One round</h3><ol><li><b>News.</b> You find out how much power your country needs, what your weather is like and what fuel costs. An event affects everyone.</li><li><b>Production.</b> Set your nuclear, gas and coal plants. Each can only change by a limited amount per round. Sun, wind and water run by themselves.</li><li><b>Market.</b> Sell your surplus to the others, or buy what you are missing, for ${nf2(R.minTrade)} to ${nf2(R.maxTrade)} thalers. Whatever is left goes abroad at ${nf2(R.exportPrice)} thalers, and up to ${R.importCap} missing MW comes from abroad at ${nf2(R.importPrice)} thalers. If that is not enough, there is a <b>blackout</b>, and every missing MW costs ${nf2(R.blackout)} thalers. You get 15 seconds to prepare once production is locked in, but the market opens sooner if everyone presses “I'm ready”. When the market opens, computer players post their offers right away, but for 30 seconds only humans can make deals.</li><li><b>Building.</b> Your citizens pay 1 thaler for every MW they need. You pay for the fuel, and then you can build.</li></ol>
+  <p>The fair price helps you bargain: it is worked out from supply, shortage and the risk of blackouts. If several of you could take the same offer, others can join for 3 seconds after the first application, and it is then shared proportionally, so the fastest finger does not win.</p>
+  <h3>Power exchange</h3><p>It steps in once trading ends. Its stock changes every round, between 0 and 3 MW per country. It sells power you still need after imports at ${nf2(R.ex.ask)} thalers, and buys surplus that no longer fits in your batteries at ${nf2(R.ex.bid)} thalers. If there is not enough for everyone, it shares proportionally. You can almost always get a better price from each other.</p>
   <h3>Decisions and auctions</h3><p>Every third round brings a decision card: everyone chooses in secret, and the outcome is revealed once production is locked in. At the end of rounds 2, 5, 8, 11 and 14 you make sealed bids for a unique project. The highest bid wins, and only the winner pays.</p>
   <h3>Power plants</h3>`)}<div class="tblw"><table class="tbl"><thead><tr><th></th><th>MW</th><th>${L('Ár', 'Price')}</th><th>${L('Üzemanyag', 'Fuel')}</th><th>${L('Állítható', 'Adjustable')}</th><th>${L('Hely', 'Sites')}</th><th>${L('Értékvesztés', 'Value lost')}</th></tr></thead><tbody>${E.ORDER.map(t => { const T = E.TYPES[t]; return `<tr><th>${T.name}${T.land ? ` (${LAND[T.land]()})` : ''}</th><td>${t === 'therm' ? '15' : t === 'batt' ? L('20 tárolás', '20 storage') : `${T.thermal ? T.min : 0}–${T.max}`}</td><td>${T.cost}</td><td>${T.fuel ? T.fuel.map(nf2).join('–') : L('nincs', 'none')}</td><td>${T.ramp ? '±' + T.ramp : L('nem', 'no')}</td><td>${T.limit}</td><td>${nf(T.dep * 100)}%</td></tr>`; }).join('')}</tbody></table></div>${L(`
+  <p>Minden országnak van adottsága: a hegyvidék víz-, a síkság nap-, a tengerpart szélenergiából kap körönként +10 MW-ot, bármilyen időben. Ez csak akkor jár, ha az országban működik legalább egy ilyen erőmű.</p>
   <p>Három erőmű tájegységhez kötött: geotermikust csak hegyvidéken, biomasszát csak síkságon, olajerőművet csak tengerparton építhettek. A geotermikus és a biomassza megújulónak számít.</p>
   <p>Ahogy fogynak a jó helyek, az azonos típusú erőművek egyre drágábbak. Egy új erőmű az alapára 70%-át éri, és körönként tovább veszít az értékéből, de 30% alá nem esik.</p>
   <h3>Díjak a játék végén</h3><p>Zöld nagydíj (legnagyobb megújuló arány), A piac királya (legtöbb adás-vétel), Önellátó ország (legkevesebb import és áramszünet), Energiamix-díj (legtöbbféle erőmű). Egy díj 6 körös játékban 20, 10 körösben 30, 15 körösben 40 tallér.</p>
   <h3>Négy út a győzelemhez</h3><ul><li><b>Zöld út:</b> olcsó megújulók és akkumulátor. Nincs üzemanyag, de az időjárás szeszélyes.</li><li><b>Atomhatalom:</b> hitelből korán atomerőmű. Lassan térül meg, viszont olcsón termel és őrzi az értékét. Hosszabb játékban jó.</li><li><b>Kereskedő:</b> gyorsan szabályozható gázerőművekkel akkor termelsz, amikor a többieknek hiányzik.</li><li><b>Olcsó rajt:</b> egy szénerőmű hamar pénzt hoz, amiből időben át kell állni másra, mert gyorsan veszít az értékéből.</li></ul>`, `
+  <p>Every country has a natural advantage: +10 MW per round, in any weather, from hydro in the mountains, solar on the plains and wind on the coast. You only get it while at least one plant of that kind is running in your country.</p>
   <p>Three plants depend on the landscape: geothermal can only be built in the mountains, biomass on the plains and oil on the coast. Geothermal and biomass count as renewable.</p>
   <p>As the good sites run out, plants of the same type get more and more expensive. A new plant is worth 70% of its base price and loses value every round, but never drops below 30%.</p>
   <h3>Awards at the end</h3><p>Green Grand Prize (highest share of renewables), Market Champion (most trading), Self-Sufficient Nation (fewest imports and blackouts), Energy Mix Award (most types of plant). Each award is worth 20 thalers in a 6-round game, 30 in a 10-round game and 40 in a 15-round game.</p>
@@ -3913,7 +3994,7 @@ const DO = {
   choose: b => { S.do({ a: 'choose', k: +b.dataset.k }); snd.play('card'); if ($('#modal').classList.contains('news')) closeModal(); }, bid: () => { snd.play('ready'); S.do({ a: 'bid', b: ui.bid }); }, pass: () => S.do({ a: 'bid', b: 0 }),
   commit: () => { const ev = E.eventOf(G()); if (ev && ev.opt && me().choice === null) return toast(L('Előbb dönts a kártyáról!', 'Decide about the card first!'), true); snd.play('ready'); commit(); }, step: b => { const id = +b.dataset.id; setLevel(id, (ui.levels[id] ?? 0) + +b.dataset.n); snd.play('tick'); },
   suggest: () => { const m = E.suggest(G(), me().i); for (const id in m) setLevel(+id, m[id]); }, offer: () => { if (!S.do({ a: 'offer', q: ui.q, price: ui.price })) snd.play('card'); }, cancel: () => S.do({ a: 'cancel' }),
-  take: b => S.do({ a: 'take', id: +b.dataset.id, q: +b.dataset.q }),
+  take: b => S.do({ a: 'take', id: +b.dataset.id, q: ui.tq }), pickoffer: b => { ui.sel = +b.dataset.id; render(); }, bestoffer: () => { ui.sel = null; render(); },
 };
 function commit() { const m = {}; for (const x of E.active(me())) if (E.TYPES[x.t].thermal) m[x.id] = ui.levels[x.id] ?? x.lvl; S.do({ a: 'commit', m }); }
 function refreshIcons() { document.querySelectorAll('.icons').forEach(el => { el._h = null; if (el.closest('#bar')) return; set(el, topIcons()); }); $('#bar')._h = null; if (S) render(); }
@@ -3926,7 +4007,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); if (e.key === 'Enter' && e.target.id === 'code') DO.join(); if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('#board .tile')) { e.preventDefault(); countrySheet(e.target.closest('.tile').dataset.c); } if (e.key === 'Tab' && $('#modal').classList.contains('open')) { const f = [...$('#modal').querySelectorAll('button')]; if (f.length && (!$('#modal').contains(document.activeElement) || (!e.shiftKey && document.activeElement === f[f.length - 1]))) { e.preventDefault(); f[0].focus(); } } });
 document.addEventListener('input', e => {
   const t = e.target; if (t.dataset.lvl) { setLevel(+t.dataset.lvl, +t.value); snd.play('tick'); }
-  else if (t.id === 'rb') { ui.bid = +t.value; $('#ob').textContent = ui.bid; } else if (t.id === 'rq') { ui.q = +t.value; $('#oq').textContent = ui.q + ' MW'; } else if (t.id === 'rp') { ui.price = +t.value; $('#op').textContent = nf2(ui.price) + '/MW'; }
+  else if (t.id === 'rt') { ui.tq = +t.value; $('#ot').textContent = ui.tq + ' MW'; const o = G().offers.find(x => x.id === +t.dataset.id); if (o) set($('#pv'), preview(G(), me(), o, ui.tq)); } else if (t.id === 'rb') { ui.bid = +t.value; $('#ob').textContent = ui.bid; } else if (t.id === 'rq') { ui.q = +t.value; $('#oq').textContent = ui.q + ' MW'; } else if (t.id === 'rp') { ui.price = +t.value; $('#op').textContent = nf2(ui.price) + '/MW'; }
 });
 document.addEventListener('change', e => { const t = e.target; if (t.dataset.bot) S.do({ a: 'bot', c: t.dataset.bot, level: t.value }); else if (t.id === 'timer') S.do({ a: 'cfg', timer: +t.value }); });
 document.addEventListener('pointerdown', e => { if (e.target.type === 'range') ui.drag = true; });
