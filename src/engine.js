@@ -119,7 +119,7 @@ function create({ players, rounds, seed, timer }) {
     offers: [], oid: 1, xid: 1, tick: 0, trades: [], pl: [], nxt: null, awards: null, dDeck: [], lots: [], lot: null, sale: null, reveal: null,
   };
   s.pl = players.map((q, i) => ({
-    i, pid: q.pid || null, name: q.name, bot: q.bot || null, c: q.c, color: q.color,
+    i, pid: q.pid || null, name: q.name, bot: q.bot || null, c: q.c, color: q.color, av: q.av || null,
     cash: RULES.startCash, loans: 0, plants: [], baseDemand: RULES.startDemand, demand: RULES.startDemand, dd: 0,
     w: { sun: 0.5, wind: 0.6, hydro: 0.7 }, lost: 0, charge: 0, ready: false, away: false,
     pos: 0, ownSupply: 0, report: null, hist: [], decks: {}, proj: [], choice: null, bid: 0, dark: 0,

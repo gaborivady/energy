@@ -18,7 +18,7 @@ function toast(msg, bad) { const t = $('#toast'); t.textContent = I.msg(msg); t.
 let modalClose = null, lastFocus = null;
 function modal(html, cls, onClose) { lastFocus = lastFocus || document.activeElement; const m = $('#modal'); m.className = 'open ' + (cls || ''); m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`; modalClose = onClose || null; const b = m.querySelector('[data-close].main') || m.querySelector('[data-close]'); if (b) b.focus({ preventScroll: true }); }
 function closeModal() { const m = $('#modal'); if (!m.classList.contains('open')) return; m.className = ''; m.innerHTML = ''; const f = modalClose; modalClose = null; if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true }); lastFocus = null; if (f) f(); }
-const show = id => { if (screen === id) return; screen = id; for (const s of ['home', 'lobby', 'game']) $('#' + s).hidden = s !== id; document.body.dataset.screen = id; window.scrollTo(0, 0); };
+const show = id => { if (screen === id) return; screen = id; for (const s of ['home', 'avatar', 'lobby', 'game']) $('#' + s).hidden = s !== id; document.body.dataset.screen = id; window.scrollTo(0, 0); };
 const topIcons = () => `<button class="ib lang" data-do="lang" data-l="${L('en', 'hu')}" aria-label="${L('Switch to English', 'Váltás magyarra')}" title="${L('English', 'Magyar')}" lang="${L('en', 'hu')}">${L('EN', 'HU')}</button><button class="ib" data-do="help" aria-label="${L('Szabályok', 'Rules')}" title="${L('Szabályok', 'Rules')}">${A.icon('help')}</button><button class="ib" data-do="sound" aria-label="${L('Hangok ki- és bekapcsolása', 'Turn sounds on or off')}" title="${L('Hangok', 'Sounds')}">${A.icon(snd.sound ? 'sound' : 'mute')}</button><button class="ib" data-do="music" aria-label="${L('Zene ki- és bekapcsolása', 'Turn music on or off')}" title="${L('Zene', 'Music')}">${A.icon(snd.music ? 'music' : 'nomusic')}</button>`;
 
 const uniqT = c => E.ORDER.find(t => E.TYPES[t].land === c.land), uniq = c => L(`Egyedi erőmű: ${E.TYPES[uniqT(c)].name.toLowerCase()}.`, `Unique plant: ${E.TYPES[uniqT(c)].name.toLowerCase()}.`);
@@ -31,6 +31,26 @@ function shine() {
 setTimeout(shine, 2000); setInterval(shine, 60000);
 const langPick = () => `<div class="langs" role="radiogroup" aria-label="Nyelv / Language">${[['hu', 'Magyar'], ['en', 'English']].map(([l, n]) => `<button role="radio" aria-checked="${I.lang === l}" lang="${l}" data-do="lang" data-l="${l}">${n}</button>`).join('')}</div>`;
 
+/* ---------- Avatárszerkesztő ---------- */
+const V = window.Avatar, tint = c => c + '55';
+function myAvatar() { const a = U.store.get('avatar'); if (a) return V.clean(a); const n = V.random(); U.store.set('avatar', n); return n; }
+const AVO = () => [
+  ['g', L('Nem', 'Gender'), L(['Férfi', 'Nő'], ['Man', 'Woman'])],
+  ['s', L('Bőrszín', 'Skin colour'), L(['Porcelán', 'Világos', 'Napbarnított', 'Barna', 'Sötétbarna'], ['Porcelain', 'Light', 'Tan', 'Brown', 'Dark brown']), V.SKIN],
+  ['h', L('Hajszín', 'Hair colour'), L(['Fekete', 'Barna', 'Szőke', 'Vörös', 'Ősz'], ['Black', 'Brown', 'Blond', 'Red', 'Grey']), V.HAIR],
+  ['l', L('Hajhossz', 'Hair length'), L(['Rövid', 'Félhosszú', 'Hosszú'], ['Short', 'Medium', 'Long'])],
+  ['c', L('Sapka', 'Hat'), L(['Nincs', 'Baseballsapka', 'Kötött sapka', 'Védősisak'], ['None', 'Baseball cap', 'Woolly hat', 'Hard hat'])],
+  ['v', L('Napszemüveg', 'Sunglasses'), L(['Nem', 'Igen'], ['No', 'Yes'])],
+  ['r', L('Ruha színe', 'Clothes colour'), L(['Piros', 'Narancs', 'Sárga', 'Zöld', 'Kék', 'Lila', 'Fehér'], ['Red', 'Orange', 'Yellow', 'Green', 'Blue', 'Purple', 'White']), V.CLOTH],
+];
+function avatar() {
+  show('avatar'); set($('#avatar .icons'), topIcons()); const a = myAvatar(), nm = U.store.get('name');
+  set($('#aved'), `<div class="card aved"><div class="idc"><div class="idp">${V.svg(a, '#BFE0E2', 'big')}</div><p>${esc(nm || L('Játékos', 'Player'))}</p><button class="btn" data-do="avrnd">${L('Véletlen arc', 'Random face')}</button></div>
+   <div class="ido"><h2>${L('Az avatárod', 'Your avatar')}</h2>${AVO().map(([k, n, o, col]) => `<div class="avr" role="radiogroup" aria-label="${n}"><b>${n}</b><div>${o.map((x, i) => `<button role="radio" aria-checked="${a[k] === i}" data-do="av" data-k="${k}" data-v="${i}" ${col ? `class="sw" style="--sw:${col[i]}" aria-label="${x}" title="${x}"` : ''}>${col ? '' : x}</button>`).join('')}</div></div>`).join('')}
+   <button class="btn main big" data-do="avok">${L('Kész, ez vagyok én', 'Done, this is me')}</button></div></div>`);
+}
+function setAv(a) { const f = document.activeElement, k = f && f.dataset.k, v = f && f.dataset.v; U.store.set('avatar', a); avatar(); if (k) { const b = $(`#avatar [data-k="${k}"][data-v="${v}"]`); if (b) b.focus({ preventScroll: true }); } }
+
 /* ---------- Kezdőképernyő ---------- */
 function home() {
   show('home'); const sv = U.store.get('save'), code = (params.get('szoba') || '').toUpperCase();
@@ -38,6 +58,7 @@ function home() {
   const name = U.store.get('name') || '';
   $('#start').innerHTML = `${langPick()}
     <label class="field"><span>${L('Hogy szólíthatunk?', 'What should we call you?')}</span><input id="nm" maxlength="16" autocomplete="nickname" value="${esc(name)}" placeholder="${L('A neved', 'Your name')}"></label>
+    <button class="btn avbtn" data-do="avatar">${V.svg(myAvatar(), '#BFE0E2')}<span>${L('Avatár', 'Avatar')}<small>${L('Alakítsd ki a saját arcodat', 'Create your own face')}</small></span></button>
     ${code ? `<button class="btn main" data-do="join">${L('Belépek a szobába', 'Join the room')} (${esc(code)})</button>` : ''}
     <button class="btn ${code ? '' : 'main'}" data-do="solo">${L('Egyedül játszom, gépi ellenfelekkel', 'Play alone against the computer')}</button>
     <button class="btn" data-do="host">${L('Online szobát nyitok', 'Open an online room')}</button>
@@ -58,7 +79,7 @@ const cb = {
   fatal: msg => { modal(`<h2>${L('Nem indul az online játék', 'Online play is not available')}</h2><p>${esc(I.msg(msg))}</p><button class="btn main" data-close>${L('Értem', 'Got it')}</button>`, '', () => leave()); },
 };
 function myName() { const v = (($('#nm') && $('#nm').value) || U.store.get('name') || '').trim().slice(0, 16); if (v) U.store.set('name', v); return v || L('Játékos', 'Player'); }
-function begin(o) { if (S) S.stop(); ui = {}; last = {}; S = new window.Session({ cb, name: myName(), ...o }); if (!S.doc) waiting(); }
+function begin(o) { if (S) S.stop(); ui = {}; last = {}; S = new window.Session({ cb, name: myName(), av: myAvatar(), ...o }); if (!S.doc) waiting(); }
 function waiting() { show('lobby'); set($('#lobby .icons'), topIcons()); set($('#lob'), `<div class="card wait"><div class="spinner"></div><h2>${L('Keresem a szobát', 'Looking for room')}: ${esc(S.code)}</h2><p>${ui.net === 0 || ui.net === undefined ? L('Kapcsolódás a hálózathoz…', 'Connecting to the network…') : L('Megvan a kapcsolat, várom a szoba gazdájának válaszát. Neki nyitva kell tartania a játékot.', 'Connected. Waiting for the host to answer. They need to keep the game open.')}</p><button class="btn" data-do="leave">${L('Vissza', 'Back')}</button></div>`); }
 function leave() { if (S) S.stop(); S = null; if (params.has('szoba')) { params.delete('szoba'); history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '')); } closeModal(); home(); }
 
@@ -66,21 +87,22 @@ function leave() { if (S) S.stop(); S = null; if (params.has('szoba')) { params.
 const inviteUrl = () => { const u = new URL(location.href.split('#')[0]); u.search = ''; if (params.get('broker')) u.searchParams.set('broker', params.get('broker')); u.searchParams.set('szoba', S.code); return u.href; };
 function lobby() {
   show('lobby'); set($('#lobby .icons'), topIcons()); const d = S.doc, host = S.isHost, on = S.mode === 'online', me = S.mySeat(), n = Object.keys(d.seats).length, dis = host ? '' : 'disabled';
+  const hum = Object.values(d.seats).filter(s => s.pid), wait = hum.filter(s => !s.ok), okd = !!(me && d.seats[me].ok);
   let qr = ''; if (on) { if (!ui.qr) { const q = window.qrcode(0, 'M'); q.addData(inviteUrl()); q.make(); ui.qr = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } qr = ui.qr; }
   const seat = c => {
     const s = d.seats[c.id], mine = c.id === me; let act = '';
-    if (!s) act = me ? `<button class="btn s" data-do="seat" data-c="${c.id}">${L('Ide ülök', 'Sit here')}</button>` : ''; else if (s.bot && !host) act = me ? `<button class="btn s" data-do="seat" data-c="${c.id}">${L('Ide ülök', 'Sit here')}</button>` : '';
+    if (mine && on) act = okd ? `<button class="btn s" data-do="unpick">${L('Mégis váltok', 'Change my mind')}</button>` : `<button class="btn s main" data-do="pick">${L('Ezt választom', 'Choose this one')}</button>`; else if (!s) act = me && !okd ? `<button class="btn s" data-do="seat" data-c="${c.id}">${L('Ide ülök', 'Sit here')}</button>` : ''; else if (s.bot && !host) act = me && !okd ? `<button class="btn s" data-do="seat" data-c="${c.id}">${L('Ide ülök', 'Sit here')}</button>` : '';
     const sel = host && !(s && s.pid) ? `<select data-bot="${c.id}" aria-label="${L(`${c.name} irányítója`, `Who controls ${c.name}`)}"><option value="" ${!s ? 'selected' : ''}>${L('Üres', 'Empty')}</option><option value="eros" ${s && s.bot === 'eros' ? 'selected' : ''}>${L('Gép: erős', 'Computer: strong')}</option><option value="konnyu" ${s && s.bot === 'konnyu' ? 'selected' : ''}>${L('Gép: könnyű', 'Computer: easy')}</option></select>` : '';
-    return `<li class="seat ${mine ? 'mine' : ''} ${s ? '' : 'empty'}" style="--pc:${U.COLORS[c.id]}"><i class="flag"></i><div><b>${c.name}</b><span class="who">${s ? esc(who({ ...s, c: c.id })) + (mine ? L(' (te)', ' (you)') : s.bot ? (s.bot === 'eros' ? L(' (gép, erős)', ' (computer, strong)') : L(' (gép, könnyű)', ' (computer, easy)')) : '') : L('Szabad ország', 'Free country')}</span><small>${L(`${LAND[c.land]()}, +10 MW ${SRC[c.bonus]()} minden körben.`, `${LAND[c.land]()}, +10 MW of ${SRC[c.bonus]()} every round.`)} ${c.perk} ${uniq(c)}</small></div><span class="acts">${act}${sel}</span></li>`;
+    return `<li class="seat ${mine ? 'mine' : ''} ${s ? '' : 'empty'}" style="--pc:${U.COLORS[c.id]}">${s ? V.svg(s.av, tint(U.COLORS[c.id])) : '<i class="flag"></i>'}<div><b>${c.name}</b><span class="who">${s ? esc(who({ ...s, c: c.id })) + (mine ? L(' (te)', ' (you)') : s.bot ? (s.bot === 'eros' ? L(' (gép, erős)', ' (computer, strong)') : L(' (gép, könnyű)', ' (computer, easy)')) : '') : L('Szabad ország', 'Free country')}</span>${on && s && s.pid ? `<span class="pick ${s.ok ? 'ok' : ''}">${A.icon(s.ok ? 'check' : 'dots')}${s.ok ? L('Választott', 'Chosen') : L('Még válogat', 'Still choosing')}</span>` : ''}<small>${L(`${LAND[c.land]()}, +10 MW ${SRC[c.bonus]()} minden körben.`, `${LAND[c.land]()}, +10 MW of ${SRC[c.bonus]()} every round.`)} ${c.perk} ${uniq(c)}</small></div><span class="acts">${act}${sel}</span></li>`;
   };
   set($('#lob'), `
   <div class="cols">
     ${on ? `<section class="card invite"><h2>${L('Hívd meg a többieket', 'Invite the others')}</h2><div class="qr" aria-label="${L('QR-kód a szobához', 'QR code for the room')}">${qr}</div><div><p class="code" aria-label="${L('Szobakód', 'Room code')}">${S.code}</p><p>${L('Olvassák be a kódot, vagy küldd el nekik a linket.', 'Let them scan the code, or send them the link.')}</p><button class="btn" data-do="share">${L('Meghívó link küldése', 'Send invite link')}</button><p class="net ${S.links ? 'ok' : ''}">${S.links ? L('Kapcsolódva, a szoba nyitva áll.', 'Connected, the room is open.') : L('Kapcsolódás a hálózathoz…', 'Connecting to the network…')}</p></div></section>` : ''}
     <section class="card"><h2>${L('A játék hossza', 'Length of the game')}</h2><div class="opts" role="radiogroup" aria-label="${L('Körök száma', 'Number of rounds')}">${[[6, L('Gyors', 'Quick'), 20], [10, L('Klasszikus', 'Classic'), 35], [15, L('Maraton', 'Marathon'), 50]].map(([r, a, b]) => `<button role="radio" aria-checked="${d.rounds === r}" class="opt" data-do="rounds" data-r="${r}" ${dis}><b>${r} ${L('kör', 'rounds')}</b><span>${a}</span><small>${L(`nagyjából ${b} perc`, `about ${b} minutes`)}</small></button>`).join('')}</div>
     <label class="field row"><span>${L('Gondolkodási idő szakaszonként', 'Time to think in each phase')}</span><select id="timer" ${dis}>${[[0, L('nincs korlát', 'no limit')], [120, L('2 perc', '2 minutes')], [90, L('90 másodperc', '90 seconds')], [45, L('45 másodperc', '45 seconds')]].map(([v, t]) => `<option value="${v}" ${d.timer === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label></section>
-    <section class="card wide"><h2>${L('Válassz országot', 'Choose a country')}</h2><ul class="seats">${E.COUNTRIES.map(seat).join('')}</ul>${host && n < 5 ? `<p class="hint">${L('Négy ország alatt ritkán alakul ki igazi árampiac. Öt-hat országgal a legjobb a játék, a hiányzó helyeket gépek is betölthetik.', 'With fewer than four countries there is rarely a real power market. The game is best with five or six, and computer players can fill the empty seats.')}</p>` : ''}</section>
+    <section class="card wide"><h2>${L('Válassz országot', 'Choose a country')}</h2>${on && hum.length ? `<p class="picks ${wait.length ? '' : 'ok'}">${wait.length ? L(`${hum.length - wait.length} / ${hum.length} játékos választott. Még válogat: ${wait.map(s => esc(s.name)).join(', ')}.`, `${hum.length - wait.length} of ${hum.length} players have chosen. Still choosing: ${wait.map(s => esc(s.name)).join(', ')}.`) : L('Minden játékos választott országot.', 'Every player has chosen a country.')}</p>` : ''}<ul class="seats">${E.COUNTRIES.map(seat).join('')}</ul>${host && n < 5 ? `<p class="hint">${L('Négy ország alatt ritkán alakul ki igazi árampiac. Öt-hat országgal a legjobb a játék, a hiányzó helyeket gépek is betölthetik.', 'With fewer than four countries there is rarely a real power market. The game is best with five or six, and computer players can fill the empty seats.')}</p>` : ''}</section>
   </div>
-  <div class="cta"><button class="btn" data-do="leave">${L('Kilépés', 'Leave')}</button>${host ? `<button class="btn main" data-do="start" ${n < 2 ? 'disabled' : ''}>${L(`Indul a játék ${n} országgal`, `Start with ${n} ${n === 1 ? 'country' : 'countries'}`)}</button>` : `<p class="waitmsg">${L('A szoba gazdája indítja a játékot.', 'The host will start the game.')}</p>`}</div>`);
+  <div class="cta"><button class="btn" data-do="leave">${L('Kilépés', 'Leave')}</button>${host ? `<button class="btn main" data-do="start" ${n < 2 ? 'disabled' : ''}>${L(`Indul a játék ${n} országgal`, `Start with ${n} ${n === 1 ? 'country' : 'countries'}`)}</button>` : okd || !me ? `<p class="waitmsg">${L('A szoba gazdája indítja a játékot.', 'The host will start the game.')}</p>` : `<button class="btn main" data-do="pick">${L(`${E.country(me).name}: ezt választom`, `Choose ${E.country(me).name}`)}</button>`}</div>`);
 }
 
 /* ---------- Játék ---------- */
@@ -134,7 +156,7 @@ function board(g, p) {
 function strip(g, p) {
   const ok = q => g.prep ? q.bot || q.away || q.go : q.ready;
   const T = q => g.phase === 'end' ? q.final : E.total(q);
-  set($('#strip'), E.ranking(g).map(q => `<button class="chip ${p && q.i === p.i ? 'me' : ''}" data-do="country" data-c="${q.c}" style="--pc:${q.color}"><i class="flag"></i><span><b>${esc(who(q))}</b><small>${nf(T(q), 0)}${C}</small></span>${g.phase === 'end' ? '' : `<em class="${ok(q) ? 'ok' : ''}" title="${ok(q) ? L('Kész', 'Ready') : q.away ? L('Nincs kapcsolat, a gép helyettesíti', 'Disconnected, the computer is filling in') : L('Gondolkodik', 'Thinking')}">${A.icon(ok(q) ? 'check' : q.away ? 'off' : 'dots')}</em>`}</button>`).join(''));
+  set($('#strip'), E.ranking(g).map(q => `<button class="chip ${p && q.i === p.i ? 'me' : ''}" data-do="country" data-c="${q.c}" style="--pc:${q.color}">${V.svg(q.av, tint(q.color))}<span><b>${esc(who(q))}</b><small>${nf(T(q), 0)}${C}</small></span>${g.phase === 'end' ? '' : `<em class="${ok(q) ? 'ok' : ''}" title="${ok(q) ? L('Kész', 'Ready') : q.away ? L('Nincs kapcsolat, a gép helyettesíti', 'Disconnected, the computer is filling in') : L('Gondolkodik', 'Thinking')}">${A.icon(ok(q) ? 'check' : q.away ? 'off' : 'dots')}</em>`}</button>`).join(''));
 }
 function panel(g, p) {
   const el = $('#panel'); if (!p) { set(el, `<h2>${L('Folyik a játék', 'Game in progress')}</h2><p>${L('Ebben a szobában már minden ország foglalt vagy géppel játszik. A térképen követheted, mi történik.', 'Every country in this room is already taken or played by the computer. You can follow the action on the map.')}</p>`); set($('#cta'), ''); return; }
@@ -259,7 +281,7 @@ function pAuction(g, p, el) {
 function pEnd(g, p, el) {
   const R = E.ranking(g), w = R[0];
   const pos = R.findIndex(q => q.i === p.i) + 1, ord = pos + ({ 1: 'st', 2: 'nd', 3: 'rd' }[pos] || 'th');
-  set(el, `<h2 class="winner">${w.i === p.i ? L('Te nyertél!', 'You won!') : L(`${esc(w.name)} nyert`, `${esc(who(w))} won`)}</h2><p class="lead">${L(`${E.country(w.c).name} lett a kontinens leggazdagabb energiahatalma ${nf(w.final, 0)} tallérral.`, `${E.country(w.c).name} became the richest energy power on the continent with ${nf(w.final, 0)} thalers.`)}${w.i === p.i ? '' : L(` Te ${[1, 5].includes(pos) ? 'az' : 'a'} ${pos}. helyen végeztél ${nf(p.final, 0)} tallérral.`, ` You finished ${ord} with ${nf(p.final, 0)} thalers.`)}</p>
+  set(el, `<div class="wav">${V.svg(w.av, tint(w.color), 'big')}</div><h2 class="winner">${w.i === p.i ? L('Te nyertél!', 'You won!') : L(`${esc(w.name)} nyert`, `${esc(who(w))} won`)}</h2><p class="lead">${L(`${E.country(w.c).name} lett a kontinens leggazdagabb energiahatalma ${nf(w.final, 0)} tallérral.`, `${E.country(w.c).name} became the richest energy power on the continent with ${nf(w.final, 0)} thalers.`)}${w.i === p.i ? '' : L(` Te ${[1, 5].includes(pos) ? 'az' : 'a'} ${pos}. helyen végeztél ${nf(p.final, 0)} tallérral.`, ` You finished ${ord} with ${nf(p.final, 0)} thalers.`)}</p>
    <div class="tblw"><table class="tbl"><thead><tr><th></th><th>${L('Összesen', 'Total')}</th><th>${L('Pénz', 'Cash')}</th><th>${L('Erőművek', 'Plants')}</th><th>${L('Hitel', 'Loans')}</th><th>${L('Díjak', 'Awards')}</th></tr></thead><tbody>${R.map((q, k) => `<tr class="${q.i === p.i ? 'me' : ''}"><th style="--pc:${q.color}"><i class="flag"></i>${k + 1}. ${esc(who(q))}</th><td><b>${nf(q.final, 0)}</b></td><td>${nf(q.cash, 0)}</td><td>${nf(E.portfolio(q), 0)}</td><td>${q.loans ? '−' + q.loans * 100 : '0'}</td><td>${q.award}</td></tr>`).join('')}</tbody></table></div>
    <h3 class="sub">${L(`Díjak, egyenként ${g.awards[0].money} tallér`, `Awards, ${g.awards[0].money} thalers each`)}</h3><ul class="aw">${g.awards.map(a => `<li>${A.icon('trophy')}<span><b>${I.award(a).name}</b> ${a.to.length ? a.to.map(i => esc(who(g.pl[i]))).join(', ') : L('nem kapta meg senki', 'not awarded')}<small>${I.award(a).text}</small></span></li>`).join('')}</ul>
    <h3 class="sub">${L('Így alakult a vagyon', 'How wealth changed')}</h3>${chart(g, p)}`);
@@ -309,7 +331,7 @@ function countrySheet(id) {
   const g = G(), c = E.country(id), q = g && g.pl.find(x => x.c === id); snd.play('click');
   if (!q) return modal(`<h2>${c.name}</h2><p>${LAND[c.land]().replace(/^./, x => x.toUpperCase())}. ${L('Ebben a játékban senki sem irányítja.', 'No one controls it in this game.')}</p>${gifts(c)}<button class="btn main" data-close>${L('Bezárom', 'Close')}</button>`);
   const cnt = E.ORDER.map(t => [t, E.count(q, t)]).filter(x => x[1]);
-  modal(`<h2><i class="flag" style="--pc:${q.color}"></i>${c.name}</h2><p>${esc(who(q))}${q.bot ? `, ${L('gépi játékos', 'computer player')} (${E.STYLES[q.bot.style].name})` : ''}. ${c.perk}</p>${gifts(c, q)}
+  modal(`<div class="idh"><div class="idp" style="--pc:${q.color}">${V.svg(q.av, tint(q.color), 'big')}</div><div><h2>${esc(who(q))}</h2><p class="idn"><i class="flag" style="--pc:${q.color}"></i>${c.name}</p><p>${q.bot ? `${L('Gépi játékos', 'Computer player')}, ${E.STYLES[q.bot.style].name}. ` : q.away ? L('Most nincs itt, gép helyettesíti. ', 'Away right now, the computer is filling in. ') : ''}${c.perk}</p></div></div>${gifts(c, q)}
    <dl class="kv"><div><dt>${L('Vagyon', 'Wealth')}</dt><dd>${money(E.total(q))}</dd></div><div><dt>${L('Pénz', 'Cash')}</dt><dd>${money(q.cash)}</dd></div><div><dt>${L('Erőművek értéke', 'Value of plants')}</dt><dd>${money(E.portfolio(q))}</dd></div><div><dt>${L('Hitel', 'Loans')}</dt><dd>${money(q.loans * 100)}</dd></div><div><dt>${L('Igény', 'Demand')}</dt><dd>${q.demand} MW</dd></div>${E.battCap(q) ? `<div><dt>${L('Tárolt energia', 'Stored energy')}</dt><dd>${q.charge} / ${E.battCap(q)} MW</dd></div>` : ''}</dl>
    <ul class="plist">${cnt.map(([t, n]) => `<li>${A.sprite(t)}<span>${n} × ${E.TYPES[t].name.toLowerCase()}</span></li>`).join('') || `<li>${L('Még nincs erőműve.', 'No plants yet.')}</li>`}</ul>${q.proj.length ? `<ul class="plist">${q.proj.map(E.project).map(x => `<li>${badgeOf(x)}<span>${x.name}</span></li>`).join('')}</ul>` : ''}<button class="btn main" data-close>${L('Bezárom', 'Close')}</button>`);
 }
@@ -353,7 +375,7 @@ function setLang(l) {
   if (l === I.lang) return; const typed = $('#nm') && $('#nm').value, code = $('#code') && $('#code').value, rulesOpen = $('#modal').classList.contains('rulesbox'); I.set(l); statics();
   if (params.has('lang')) { params.delete('lang'); history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '')); }
   $('#home .stage')._d = 0; $('#board').innerHTML = A.mapSvg(); $('#bar')._h = null;
-  if (S) render(); else { home(); if (typed) $('#nm').value = typed; if (code) $('#code').value = code; }
+  if (S) render(); else if (screen === 'avatar') avatar(); else { home(); if (typed) $('#nm').value = typed; if (code) $('#code').value = code; }
   if (rulesOpen) rules();
 }
 function statics() { // a sablon állandó szövegei
@@ -362,13 +384,19 @@ function statics() { // a sablon állandó szövegei
 }
 const DO = {
   lang: b => setLang(b.dataset.l),
+  avatar: () => { myName(); ui.code = $('#code').value; avatar(); }, avok: () => { home(); if (ui.code) $('#code').value = ui.code; }, avrnd: () => setAv(V.random()), av: b => setAv({ ...myAvatar(), [b.dataset.k]: +b.dataset.v }),
   help: rules, sound: () => { snd.toggle('sound'); refreshIcons(); }, music: () => { snd.toggle('music'); refreshIcons(); },
   solo: () => begin({ mode: 'solo', host: true }), host: () => begin({ mode: 'online', host: true, code: U.newCode() }),
   join: () => { const code = ($('#code').value || params.get('szoba') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (code.length !== 6) return toast(L('A szobakód hat betűből és számból áll.', 'A room code is six letters and numbers.'), true); const prev = U.store.get('room.' + code); begin({ mode: 'online', code, prev }); U.store.set('room.' + code, S.pid); },
   resume: () => { const sv = U.store.get('save'); if (!sv) return home(); begin({ mode: sv.doc.mode, code: sv.doc.code, host: true, doc: sv.doc, pid: sv.pid, name: sv.name }); },
   leave, quit: () => modal(`<h2>${L('Kilépsz a játékból?', 'Leave the game?')}</h2><p>${S.isHost ? L('Az állást ezen az eszközön elmentettük, a kezdőképernyőről folytathatod.', 'Your game is saved on this device, and you can continue it from the start screen.') : L('A helyedet gépi játékos veszi át. Ugyanezzel a kóddal és névvel visszatérhetsz.', 'A computer player takes your seat. You can come back with the same code and name.')}</p><div class="cr"><button class="btn" data-close>${L('Maradok', 'Stay')}</button><button class="btn main" data-do="leave">${L('Kilépek', 'Leave')}</button></div>`),
   share: async () => { const u = inviteUrl(); try { if (navigator.share && matchMedia('(pointer: coarse)').matches) return await navigator.share({ title: L('Feszültség', 'High Voltage'), text: L(`Gyere játszani! A szoba kódja: ${S.code}`, `Come and play! Room code: ${S.code}`), url: u }); await navigator.clipboard.writeText(u); toast(L('A meghívó linket a vágólapra másoltam.', 'Invite link copied to the clipboard.')); } catch (e) { if (e.name !== 'AbortError') modal(`<h2>${L('Meghívó link', 'Invite link')}</h2><p class="url">${esc(u)}</p><button class="btn main" data-close>${L('Bezárom', 'Close')}</button>`); } },
-  seat: b => S.do({ a: 'seat', c: b.dataset.c }), rounds: b => S.do({ a: 'cfg', rounds: +b.dataset.r }), start: () => { snd.play('round'); S.do({ a: 'start' }); }, again: () => S.do({ a: 'again' }),
+  seat: b => S.do({ a: 'seat', c: b.dataset.c }), rounds: b => S.do({ a: 'cfg', rounds: +b.dataset.r }), pick: () => { snd.play('ready'); S.do({ a: 'pick' }); }, unpick: () => S.do({ a: 'pick', on: false }),
+  start: b => {
+    const w = S.mode === 'online' ? Object.values(S.doc.seats).filter(s => s.pid && s.pid !== S.pid && !s.ok).map(s => esc(s.name)) : [];
+    if (w.length && !b.dataset.force) return modal(`<h2>${L('Még nem mindenki választott', 'Not everyone has chosen yet')}</h2><p>${L(`Még válogat: ${w.join(', ')}. Ha most indítod, azzal az országgal játszik, amelyiken éppen áll.`, `Still choosing: ${w.join(', ')}. If you start now, they play with the country they are on.`)}</p><div class="cr"><button class="btn main" data-close>${L('Megvárom', 'Wait')}</button><button class="btn" data-do="start" data-force="1">${L('Indítom így is', 'Start anyway')}</button></div>`);
+    closeModal(); snd.play('round'); S.do({ a: 'start' });
+  }, again: () => S.do({ a: 'again' }),
   country: b => countrySheet(b.dataset.c), emo: b => S.fx(b.dataset.e),
   buy: b => { if (!S.do({ a: 'buy', t: b.dataset.t })) snd.play('b_' + b.dataset.t); }, undo: b => { S.do({ a: 'undo', t: b.dataset.t }); }, loan: b => { if (!S.do({ a: 'loan', n: +b.dataset.n })) snd.play(+b.dataset.n > 0 ? 'coin' : 'loan'); },
   go: () => { snd.play('ready'); S.do({ a: 'go' }); },

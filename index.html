@@ -12,7 +12,7 @@
 :root { --sea: #2B8F93; --deep: #0E4A50; --ink: #0B2B33; --paper: #F4F8F3; --tint: #DDEBE5; --red: #C9301C; --green: #17734B; --sun: #FFC629; --line: 2.5px solid var(--ink); --disp: 'Sansita', 'Trebuchet MS', sans-serif; --body: 'Signika', 'Segoe UI', sans-serif; }
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
-body { font: 400 16px/1.4 var(--body); color: var(--ink); background: var(--sea); min-height: 100vh; min-height: 100dvh; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+body { font: 400 16px/1.4 var(--body); color: var(--ink); background: var(--sea); min-height: 100vh; min-height: 100dvh; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
 /* Lassan változó háttér: két átmenet úszik egymásba (csak az átlátszóság mozog, ez telefonon is takarékos) */
 body::before, body::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
@@ -103,6 +103,11 @@ input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; hei
 .sank { padding: 10px 12px 12px; background: #fff; border: var(--line); border-radius: 10px; } .sank div { display: flex; justify-content: space-between; max-width: 440px; margin: auto; } .sank svg { display: block; width: 100%; max-width: 440px; margin: auto; overflow: visible; } .sank text { font: 12px var(--body); fill: var(--ink); stroke: #fff; stroke-width: 3.5; stroke-linejoin: round; paint-order: stroke fill; } .sank .me { font-weight: 700; }
 .fl { animation: flowin .6s ease-out both; } @keyframes flowin { from { opacity: 0; } } .rb { opacity: .42; transition: opacity .15s; } .ln { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 4 9; opacity: .7; animation: goflow 1s linear infinite; } @keyframes goflow { to { stroke-dashoffset: -13; } } .fl.hi .rb { opacity: .85; } .fl.lo { opacity: .3; }
 .dl th:nth-child(2) { text-align: left; } .dl tr.hi { background: var(--tint); }
+.av { display: block; flex: none; width: 33px; height: 38px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; } .av.big { width: 100%; height: auto; border: 0; border-radius: 0; } .av.big .eye { transform-origin: 60px 66px; animation: blink2 5s infinite; } @keyframes blink2 { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.08); } } .seat .av { width: 52px; height: 61px; }
+.avbtn { display: flex; align-items: center; gap: 14px; padding: 6px 14px; text-align: left; } .avbtn .av { width: 44px; height: 51px; } .avbtn small { display: block; font-weight: 400; }
+#avatar { position: relative; max-width: 900px; margin: auto; padding: 62px 16px 30px; } #avatar > .icons { position: absolute; top: 12px; right: 14px; } .aved { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 28px; align-items: start; } .idc { display: grid; gap: 12px; text-align: center; } .idc p { font: 800 1.5rem/1.1 var(--disp); overflow-wrap: anywhere; } .idp { overflow: hidden; background: #fff; border: var(--line); border-radius: 12px; box-shadow: 0 5px 0 var(--ink); } .ido { display: grid; gap: 13px; }
+.avr > b { display: block; margin-bottom: 5px; } .avr > div { display: flex; flex-wrap: wrap; gap: 8px; } .avr button { min-height: 42px; padding: 4px 14px; border: var(--line); border-radius: 10px; background: #fff; font-weight: 600; } .avr [aria-checked=true] { background: var(--ink); color: #fff; } .avr .sw { width: 46px; height: 46px; padding: 0; border-radius: 50%; background: var(--sw) !important; } .avr .sw[aria-checked=true] { box-shadow: 0 0 0 3px var(--paper), 0 0 0 7px var(--ink); } .avr .sw { margin: 3px; }
+.idh { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 18px; align-items: center; } .idh .idp { border-color: var(--ink); } .idh h2 { overflow-wrap: anywhere; } .idn { display: flex; align-items: center; margin: 5px 0 6px; font-weight: 700; } .wav { width: 130px; margin: 0 auto 10px; overflow: hidden; border: var(--line); border-radius: 12px; box-shadow: 0 5px 0 var(--ink); }
 #hold { margin: 10px 0; } #hold.on { padding: 10px 14px; background: #FFF1C2; border-radius: 10px; } #hold b { white-space: nowrap; } #hold i { display: block; height: 10px; margin-top: 8px; border: 2px solid var(--ink); border-radius: 99px; background: #fff; overflow: hidden; } #hold u { display: block; height: 100%; background: var(--red); transition: width .25s linear; }
 .posline { font-size: 1.15rem; margin-top: 6px; } .posline b { font: 800 2.2rem/1 var(--disp); } .mk { margin: 8px 0 12px; }
 .compose { padding: 14px; background: var(--tint); border-radius: 10px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 6px; } .two b { float: right; } .compose p { font-size: .9rem; margin: 2px 0 10px; } .cr { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .live { font-weight: 600; }
@@ -145,6 +150,7 @@ input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; hei
   #board { padding: 0 2px; } #board svg.map { height: auto; } .name { font-size: 33px; stroke-width: 17; } .pos { font-size: 40px; stroke-width: 14; } .cnt { font-size: 25px; } .plants circle[r="14"] { r: 18px; } .lbl { font-size: 28px; }
   #strip { padding: 4px 10px 10px; } .chip { padding: 4px 9px; } #side { border-left: 0; border-top: var(--line); } #panel { overflow: visible; padding: 16px 14px 24px; } #cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9; } #net { top: 54px; }
   .dl { font-size: .8rem; table-layout: fixed; } .tbl.dl th, .tbl.dl td { padding: 5px 2px; overflow: hidden; text-overflow: ellipsis; } .dl thead th { font-size: .74rem; } .dl th:nth-child(1), .dl th:nth-child(2) { width: 31%; } .dl th:nth-child(3) { width: 9%; } .tbl.dl tbody th { white-space: normal; line-height: 1.2; font-weight: 600; } .dl .flag { width: 9px; height: 13px; margin-right: 4px; border-width: 1.5px; } .sank text { font-size: 13px; }
+  .aved { grid-template-columns: minmax(0, 1fr); gap: 16px; } .idc { grid-template-columns: 104px minmax(0, 1fr); text-align: left; align-items: center; gap: 8px 16px; position: sticky; top: 0; z-index: 3; margin: -18px -18px 0; padding: 14px 18px 12px; background: var(--paper); border-bottom: 2px dashed #8fb0ae; border-radius: 14px 14px 0 0; } .avr .sw { width: 40px; height: 40px; } .avr > div { gap: 6px; } .idc .idp { grid-row: 1 / 3; } .idc p { align-self: end; } .idc .btn { align-self: start; } .idh { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; }
   .mini > b { font-size: 1.35rem; } .tbl { font-size: .9rem; } .tbl th, .tbl td { padding: 6px 4px; }
   .sheet { padding: 18px 16px; } .evcard { width: 204px; height: 222px; gap: 8px; } .evcard svg { width: 112px; height: 112px; }
 }
@@ -158,6 +164,7 @@ input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; hei
   <div><h1>Feszültség</h1><p class="tagline">Építs erőműveket, tartsd fényben az országodat, és add el a szomszédaidnak, ami megmarad.</p><div class="stage"></div></div>
   <div class="card" id="start"></div>
 </main>
+<main id="avatar" hidden><div class="icons"></div><div id="aved"></div></main>
 <main id="lobby" hidden><div class="icons"></div><div id="lob"></div></main>
 <main id="game" hidden>
   <header id="bar"></header><div id="mine"></div><div id="board"></div><div id="strip"></div>
@@ -2586,7 +2593,7 @@ function create({ players, rounds, seed, timer }) {
     offers: [], oid: 1, xid: 1, tick: 0, trades: [], pl: [], nxt: null, awards: null, dDeck: [], lots: [], lot: null, sale: null, reveal: null,
   };
   s.pl = players.map((q, i) => ({
-    i, pid: q.pid || null, name: q.name, bot: q.bot || null, c: q.c, color: q.color,
+    i, pid: q.pid || null, name: q.name, bot: q.bot || null, c: q.c, color: q.color, av: q.av || null,
     cash: RULES.startCash, loans: 0, plants: [], baseDemand: RULES.startDemand, demand: RULES.startDemand, dd: 0,
     w: { sun: 0.5, wind: 0.6, hydro: 0.7 }, lost: 0, charge: 0, ready: false, away: false,
     pos: 0, ownSupply: 0, report: null, hist: [], decks: {}, proj: [], choice: null, bid: 0, dark: 0,
@@ -3012,6 +3019,44 @@ window.Channel = Channel;
 })();
 
 ;
+/* Avatárok: igazolványkép-szerű mellkép, néhány számból rajzolva. Kép nem utazik a hálózaton, csak a beállítások. */
+(function () {
+'use strict';
+const INK = '#0B2B33', S = `stroke="${INK}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"`;
+const SKIN = ['#FBE0C8', '#F1C39B', '#D99E6C', '#A86B42', '#6B4028'], HAIR = ['#2A2524', '#6B4226', '#E3B655', '#C2562B', '#B9BEC3'];
+const CLOTH = ['#E4412B', '#F08A24', '#FFC629', '#1E9E6A', '#2C7BE5', '#7A4FBF', '#F4F8F3'];
+/* g: nem (0 férfi, 1 nő), s: bőr, h: hajszín, l: hajhossz, c: sapka (0 nincs), v: napszemüveg, r: ruha */
+const SIZE = { g: 2, s: 5, h: 5, l: 3, c: 4, v: 2, r: 7 };
+const clean = o => { const a = {}; for (const k in SIZE) { const n = o && Math.floor(+o[k]); a[k] = n >= 0 && n < SIZE[k] ? n : 0; } return a; };
+const random = g => { const a = {}; for (const k in SIZE) a[k] = Math.floor(Math.random() * SIZE[k]); if (Math.random() < 0.35) a.c = 0; a.v = Math.random() < 0.3 ? 1 : 0; if (g !== undefined) a.g = g; return a; };
+const HAT = ['', // 1 baseballsapka, 2 kötött sapka, 3 védősisak
+  `<path d="M33 52 Q32 17 60 17 Q88 17 87 52Z" fill="#E4412B" ${S}/><path d="M60 17 Q50 30 50 50 M60 17 Q70 30 70 50" fill="none" ${S} stroke-opacity=".45"/><path d="M33 52 Q60 40 88 50 Q104 54 101 60 Q80 51 33 57Z" fill="#B92F1C" ${S}/><circle cx="60" cy="17" r="2.600" fill="${INK}"/>`,
+  `<circle cx="60" cy="13" r="7" fill="#fff" ${S}/><path d="M33 50 Q32 17 60 17 Q88 17 87 50Z" fill="#2C7BE5" ${S}/><path d="M36 35 H84" stroke="#fff" stroke-width="5"/><rect x="29" y="43" width="62" height="13" rx="6" fill="#fff" ${S}/><path d="M40 44 V55 M50 44 V55 M60 44 V55 M70 44 V55 M80 44 V55" stroke="${INK}" stroke-opacity=".3" stroke-width="2"/>`,
+  `<path d="M32 50 Q31 16 60 16 Q89 16 88 50Z" fill="#FFC629" ${S}/><path d="M53 17 Q52 32 53 48 H67 Q68 32 67 17 Q60 14 53 17Z" fill="#FFE08A" ${S}/><path d="M28 48 H92 Q97 49 95 54 Q60 50 25 54 Q23 49 28 48Z" fill="#FFC629" ${S}/>`];
+function svg(o, bg, cls) {
+  const a = clean(o), f = a.g === 1, sk = SKIN[a.s], ha = HAIR[a.h], cl = CLOTH[a.r], hat = a.c > 0;
+  const body = f ? 'M15 142 Q16 116 42 109 L51 105 Q60 114 69 105 L78 109 Q104 116 105 142Z' : 'M7 142 Q8 114 38 107 L49 103 Q60 112 71 103 L82 107 Q112 114 113 142Z';
+  const neck = f ? 'M52 84 V106 Q60 120 68 106 V84Z' : 'M49 84 V104 Q60 118 71 104 V84Z';
+  const back = a.l === 0 ? '' : a.l === 1 ? (f ? 'M31 60 Q27 23 60 23 Q93 23 89 60 L91 90 Q84 97 74 94 H46 Q36 97 29 90Z' : 'M33 60 Q30 25 60 25 Q90 25 87 60 V80 Q83 86 76 84 H44 Q37 86 33 80Z')
+    : (f ? 'M30 60 Q26 22 60 22 Q94 22 90 60 Q90 92 97 122 Q84 130 74 122 H46 Q36 130 23 122 Q30 92 30 60Z' : 'M32 60 Q28 24 60 24 Q92 24 88 60 Q88 88 92 108 Q82 114 74 108 H46 Q38 114 28 108 Q32 88 32 60Z');
+  const head = f ? 'M37 58 Q37 33 60 33 Q83 33 83 58 Q83 79 69 89 Q60 95 51 89 Q37 79 37 58Z' : 'M36 57 Q36 32 60 32 Q84 32 84 57 V69 Q83 82 73 89 Q60 96 47 89 Q37 82 36 69Z';
+  const side = a.l === 0 ? (f ? 'M35 54 Q33 64 36 74 Q40 68 40 54Z M85 54 Q87 64 84 74 Q80 68 80 54Z' : 'M35 52 V63 L40 58 V50Z M85 52 V63 L80 58 V50Z') : 'M33 52 Q31 70 34 84 Q40 72 41 52Z M87 52 Q89 70 86 84 Q80 72 79 52Z';
+  const top = f ? 'M33 62 Q29 23 60 23 Q91 23 87 62 Q84 47 72 41 Q54 56 38 50 Q35 54 33 62Z' : 'M34 57 Q29 30 44 27 Q54 19 70 23 Q89 25 86 57 Q84 47 78 43 Q64 47 52 40 Q46 46 40 46 Q36 50 34 57Z';
+  const brow = f ? `<path d="M43 58 Q48 55 53 57 M67 57 Q72 55 77 58" fill="none" stroke="${a.h === 2 || a.h === 4 ? '#7d6a4a' : ha}" stroke-width="2.200" stroke-linecap="round"/>` : `<path d="M42 58 Q48 54.500 54 57.500 M66 57.500 Q72 54.500 78 58" fill="none" stroke="${a.h === 2 || a.h === 4 ? '#7d6a4a' : ha}" stroke-width="3.600" stroke-linecap="round"/>`;
+  const eyes = `<g class="eye"><ellipse cx="49" cy="66" rx="3.200" ry="3.900" fill="${INK}"/><ellipse cx="71" cy="66" rx="3.200" ry="3.900" fill="${INK}"/><circle cx="50.200" cy="64.600" r="1.200" fill="#fff"/><circle cx="72.200" cy="64.600" r="1.200" fill="#fff"/>${f ? `<path d="M44.500 64 L41.500 61.500 M46 61.800 L44 59.300 M75.500 64 L78.500 61.500 M74 61.800 L76 59.300" ${S} stroke-width="1.800"/>` : ''}</g>`;
+  const mouth = f ? `<path d="M52 80 Q60 77.500 68 80 Q60 88 52 80Z" fill="#C8324A" ${S} style="stroke-width:1.600"/>` : `<path d="M51 80 Q60 87 69 80" fill="none" ${S}/>`;
+  const shades = a.v ? `<path d="M36 61 L42 63 M84 61 L78 63 M56 64 Q60 61 64 64" fill="none" ${S}/><path d="M39 60 H57 Q58 74 48 75 Q39 74 39 60Z M63 60 H81 Q81 74 72 75 Q62 74 63 60Z" fill="#14252B" ${S}/><path d="M44 63 L41.500 69 M68 63 L65.500 69" stroke="#fff" stroke-opacity=".75" stroke-width="2.400" stroke-linecap="round"/>` : '';
+  return `<svg class="av ${cls || ''}" viewBox="0 0 120 140" aria-hidden="true"><rect width="120" height="140" fill="${bg || '#CFE6E4'}"/>
+    <path d="${body}" fill="${cl}" ${S}/>${f ? '' : `<path d="M60 112 V140" ${S} stroke-opacity=".35"/>`}${back ? `<path d="${back}" fill="${ha}" ${S}/>` : ''}
+    <path d="${neck}" fill="${sk}" ${S}/><path d="M50 91 Q60 101 70 91 V96 Q60 105 50 96Z" fill="${INK}" opacity=".18"/>
+    <ellipse cx="36" cy="67" rx="5" ry="7" fill="${sk}" ${S}/><ellipse cx="84" cy="67" rx="5" ry="7" fill="${sk}" ${S}/><path d="${head}" fill="${sk}" ${S}/>
+    <circle cx="43" cy="76" r="4.500" fill="#E4412B" opacity=".2"/><circle cx="77" cy="76" r="4.500" fill="#E4412B" opacity=".2"/>${a.v ? '' : brow + eyes}<path d="M60 67 Q56.500 74 61 75" fill="none" ${S} style="stroke-width:2.200"/>${mouth}
+    <path d="${side}" fill="${ha}" ${S}/>${hat ? '' : `<path d="${top}" fill="${ha}" ${S}/>`}${shades}${HAT[a.c]}</svg>`;
+}
+window.Avatar = { svg, clean, random, SIZE, SKIN, HAIR, CLOTH };
+})();
+
+;
 /* Játékmenet-vezérlés: egy gép (a gazda) számol, a többiek kéréseket küldenek neki.
    Ha a gazda eltűnik, a következő jelen lévő játékos gépe veszi át a szerepét. */
 (function () {
@@ -3028,16 +3073,17 @@ const rid = () => Math.random().toString(36).slice(2, 10) + Math.random().toStri
 const newCode = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const r = new Uint32Array(6); crypto.getRandomValues(r); return [...r].map(x => A[x % A.length]).join(''); };
 const COLORS = { sziklavar: '#7A4FBF', fenyves: '#1E9E6A', ronasag: '#F08A24', napfold: '#F2B705', szelfok: '#2C7BE5', kagylopart: '#E4412B' };
 const BOT_NAMES = { sziklavar: 'Gránit Gerda', fenyves: 'Toboz Tódor', ronasag: 'Puszta Pál', napfold: 'Napsugár Nóra', szelfok: 'Huzat Huba', kagylopart: 'Kagyló Kata' };
+const BOT_SEX = { sziklavar: 1, fenyves: 0, ronasag: 0, napfold: 1, szelfok: 0, kagylopart: 1 }; // az avatár a névhez illik
 const BOT_STYLE = { sziklavar: 'atom', fenyves: 'zold', ronasag: 'keresk', napfold: 'zold', szelfok: 'vegyes', kagylopart: 'vegyes' };
 
 class Session {
   constructor(o) { // {mode:'solo'|'online', code, name, host, doc}
     this.mode = o.mode; this.code = o.code || null; this.name = o.name; this.cb = o.cb;
     this.pid = o.pid || rid(); this.isHost = !!o.host; this.seen = {}; this.pending = []; this.seq = Date.now(); this.lastHost = Date.now(); this.jobs = {}; this.links = 0; this.stopped = false;
-    this.doc = o.doc || null; this.leftAt = Date.now(); this.wantName = o.name; this.prev = o.prev || null;
+    this.doc = o.doc || null; this.leftAt = Date.now(); this.wantName = o.name; this.av = window.Avatar.clean(o.av); this.prev = o.prev || null;
     if (this.isHost && !this.doc) {
       this.doc = { epoch: 1, v: 1, host: this.pid, mode: this.mode, code: this.code, rounds: 10, timer: 0, seats: {}, game: null, acks: {}, left: 0 };
-      const first = E.COUNTRIES[Math.floor(Math.random() * 6)].id; this.doc.seats[first] = { pid: this.pid, name: this.name };
+      const first = E.COUNTRIES[Math.floor(Math.random() * 6)].id; this.doc.seats[first] = { pid: this.pid, name: this.name, av: this.av };
       if (this.mode === 'solo') { for (const c of E.COUNTRIES) if (Object.keys(this.doc.seats).length < 5 && !this.doc.seats[c.id]) this.doc.seats[c.id] = { bot: Object.keys(this.doc.seats).length % 2 ? 'konnyu' : 'eros', name: BOT_NAMES[c.id] }; }
     }
     if (this.isHost && o.doc) { this.doc.epoch++; this.doc.host = this.pid; this.enterPhase(); }
@@ -3060,7 +3106,7 @@ class Session {
   leftMs() { return this.doc && this.doc.left ? Math.max(0, this.doc.left - (Date.now() - this.leftAt)) : null; }
 
   /* ---- üzenetek ---- */
-  hello() { if (!this.isHost) this.ch.send({ t: 'hello', pid: this.pid, name: this.wantName, prev: this.prev }); }
+  hello() { if (!this.isHost) this.ch.send({ t: 'hello', pid: this.pid, name: this.wantName, prev: this.prev, av: this.av }); }
   beat() {
     if (this.stopped || this.mode !== 'online') return;
     this.ch.send({ t: 'hb', pid: this.pid, h: this.isHost, e: this.doc ? this.doc.epoch : 0, v: this.doc ? this.doc.v : 0 });
@@ -3101,12 +3147,12 @@ class Session {
       if (d.game.pl.some(p => p.pid === m.pid)) return this.push();
       const free = p => p.pid && p.pid !== this.pid && Date.now() - (this.seen[p.pid] || 0) > 9000;
       const p = d.game.pl.find(p => m.prev && p.pid === m.prev && free(p)) || d.game.pl.find(p => p.name.toLowerCase() === name.toLowerCase() && free(p));
-      if (p) { p.pid = m.pid; p.away = false; for (const c in d.seats) if (c === p.c) d.seats[c].pid = m.pid; }
+      if (p) { p.pid = m.pid; p.away = false; p.av = window.Avatar.clean(m.av); for (const c in d.seats) if (c === p.c) d.seats[c].pid = m.pid; }
       return this.changed();
     }
     if (Object.values(d.seats).some(s => s.pid === m.pid)) return this.push();
     const c = E.COUNTRIES.find(c => !d.seats[c.id]) || E.COUNTRIES.find(c => d.seats[c.id].bot);
-    if (c) d.seats[c.id] = { pid: m.pid, name: this.unique(name) }; this.changed();
+    if (c) d.seats[c.id] = { pid: m.pid, name: this.unique(name), av: window.Avatar.clean(m.av) }; this.changed();
   }
   unique(n) { const used = Object.values(this.doc.seats).map(s => s.name); let k = 2, x = n; while (used.includes(x)) x = n + ' ' + k++; return x; }
 
@@ -3123,10 +3169,11 @@ class Session {
       if (a.a === 'seat') { const cur = Object.keys(d.seats).find(c => d.seats[c].pid === pid), t = d.seats[a.c]; if (!cur || !E.country(a.c) || a.c === cur || d.seats[cur].ok) return null; if (t && t.pid) return 'Ez az ország már foglalt.'; const mine = d.seats[cur]; delete d.seats[cur]; if (t) d.seats[cur] = { bot: t.bot, name: BOT_NAMES[cur] }; d.seats[a.c] = mine; return null; }
       if (!host) return null;
       if (a.a === 'cfg') { if (a.rounds) d.rounds = a.rounds; if (a.timer !== undefined) d.timer = a.timer; return null; }
-      if (a.a === 'bot') { const t = d.seats[a.c]; if (t && t.pid) return null; if (a.level) d.seats[a.c] = { bot: a.level, name: BOT_NAMES[a.c] }; else delete d.seats[a.c]; return null; }
+      if (a.a === 'bot') { const t = d.seats[a.c]; if (t && t.pid) return null; if (a.level) d.seats[a.c] = { bot: a.level, name: BOT_NAMES[a.c], av: t && t.av }; else delete d.seats[a.c]; return null; }
       if (a.a === 'start') {
+        this.faces();
         const list = E.COUNTRIES.filter(c => d.seats[c.id]); if (list.length < 2) return 'Legalább két ország kell a játékhoz.';
-        d.game = E.create({ rounds: d.rounds, players: list.map(c => { const s = d.seats[c.id]; return { pid: s.pid || null, name: s.name, c: c.id, color: COLORS[c.id], bot: s.bot ? { level: s.bot, style: BOT_STYLE[c.id] } : null }; }) });
+        d.game = E.create({ rounds: d.rounds, players: list.map(c => { const s = d.seats[c.id]; return { pid: s.pid || null, name: s.name, av: s.av, c: c.id, color: COLORS[c.id], bot: s.bot ? { level: s.bot, style: BOT_STYLE[c.id] } : null }; }) });
         this.enterPhase(); return null;
       }
       return null;
@@ -3135,8 +3182,9 @@ class Session {
     const p = d.game.pl.find(p => p.pid === pid); if (!p) return 'Ebben a játékban nincs országod.';
     return E.act(d.game, p.i, a);
   }
+  faces() { for (const c in this.doc.seats) { const s = this.doc.seats[c]; if (s.bot && !s.av) s.av = window.Avatar.random(BOT_SEX[c]); } } // a gépek véletlen arcot kapnak
   changed() { // csak a gazdánál fut
-    if (!this.isHost || this.stopped) return; this.doc.v++; this.leftAt = Date.now(); this.stamp();
+    if (!this.isHost || this.stopped) return; this.faces(); this.doc.v++; this.leftAt = Date.now(); this.stamp();
     clearTimeout(this.pt); this.pt = setTimeout(() => this.push(), 60);
     if (this.doc.game) store.set('save', { doc: this.doc, pid: this.pid, name: this.name, at: Date.now() });
     this.cb.state();
@@ -3479,7 +3527,7 @@ function toast(msg, bad) { const t = $('#toast'); t.textContent = I.msg(msg); t.
 let modalClose = null, lastFocus = null;
 function modal(html, cls, onClose) { lastFocus = lastFocus || document.activeElement; const m = $('#modal'); m.className = 'open ' + (cls || ''); m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true">${html}</div>`; modalClose = onClose || null; const b = m.querySelector('[data-close].main') || m.querySelector('[data-close]'); if (b) b.focus({ preventScroll: true }); }
 function closeModal() { const m = $('#modal'); if (!m.classList.contains('open')) return; m.className = ''; m.innerHTML = ''; const f = modalClose; modalClose = null; if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll: true }); lastFocus = null; if (f) f(); }
-const show = id => { if (screen === id) return; screen = id; for (const s of ['home', 'lobby', 'game']) $('#' + s).hidden = s !== id; document.body.dataset.screen = id; window.scrollTo(0, 0); };
+const show = id => { if (screen === id) return; screen = id; for (const s of ['home', 'avatar', 'lobby', 'game']) $('#' + s).hidden = s !== id; document.body.dataset.screen = id; window.scrollTo(0, 0); };
 const topIcons = () => `<button class="ib lang" data-do="lang" data-l="${L('en', 'hu')}" aria-label="${L('Switch to English', 'Váltás magyarra')}" title="${L('English', 'Magyar')}" lang="${L('en', 'hu')}">${L('EN', 'HU')}</button><button class="ib" data-do="help" aria-label="${L('Szabályok', 'Rules')}" title="${L('Szabályok', 'Rules')}">${A.icon('help')}</button><button class="ib" data-do="sound" aria-label="${L('Hangok ki- és bekapcsolása', 'Turn sounds on or off')}" title="${L('Hangok', 'Sounds')}">${A.icon(snd.sound ? 'sound' : 'mute')}</button><button class="ib" data-do="music" aria-label="${L('Zene ki- és bekapcsolása', 'Turn music on or off')}" title="${L('Zene', 'Music')}">${A.icon(snd.music ? 'music' : 'nomusic')}</button>`;
 
 const uniqT = c => E.ORDER.find(t => E.TYPES[t].land === c.land), uniq = c => L(`Egyedi erőmű: ${E.TYPES[uniqT(c)].name.toLowerCase()}.`, `Unique plant: ${E.TYPES[uniqT(c)].name.toLowerCase()}.`);
@@ -3492,6 +3540,26 @@ function shine() {
 setTimeout(shine, 2000); setInterval(shine, 60000);
 const langPick = () => `<div class="langs" role="radiogroup" aria-label="Nyelv / Language">${[['hu', 'Magyar'], ['en', 'English']].map(([l, n]) => `<button role="radio" aria-checked="${I.lang === l}" lang="${l}" data-do="lang" data-l="${l}">${n}</button>`).join('')}</div>`;
 
+/* ---------- Avatárszerkesztő ---------- */
+const V = window.Avatar, tint = c => c + '55';
+function myAvatar() { const a = U.store.get('avatar'); if (a) return V.clean(a); const n = V.random(); U.store.set('avatar', n); return n; }
+const AVO = () => [
+  ['g', L('Nem', 'Gender'), L(['Férfi', 'Nő'], ['Man', 'Woman'])],
+  ['s', L('Bőrszín', 'Skin colour'), L(['Porcelán', 'Világos', 'Napbarnított', 'Barna', 'Sötétbarna'], ['Porcelain', 'Light', 'Tan', 'Brown', 'Dark brown']), V.SKIN],
+  ['h', L('Hajszín', 'Hair colour'), L(['Fekete', 'Barna', 'Szőke', 'Vörös', 'Ősz'], ['Black', 'Brown', 'Blond', 'Red', 'Grey']), V.HAIR],
+  ['l', L('Hajhossz', 'Hair length'), L(['Rövid', 'Félhosszú', 'Hosszú'], ['Short', 'Medium', 'Long'])],
+  ['c', L('Sapka', 'Hat'), L(['Nincs', 'Baseballsapka', 'Kötött sapka', 'Védősisak'], ['None', 'Baseball cap', 'Woolly hat', 'Hard hat'])],
+  ['v', L('Napszemüveg', 'Sunglasses'), L(['Nem', 'Igen'], ['No', 'Yes'])],
+  ['r', L('Ruha színe', 'Clothes colour'), L(['Piros', 'Narancs', 'Sárga', 'Zöld', 'Kék', 'Lila', 'Fehér'], ['Red', 'Orange', 'Yellow', 'Green', 'Blue', 'Purple', 'White']), V.CLOTH],
+];
+function avatar() {
+  show('avatar'); set($('#avatar .icons'), topIcons()); const a = myAvatar(), nm = U.store.get('name');
+  set($('#aved'), `<div class="card aved"><div class="idc"><div class="idp">${V.svg(a, '#BFE0E2', 'big')}</div><p>${esc(nm || L('Játékos', 'Player'))}</p><button class="btn" data-do="avrnd">${L('Véletlen arc', 'Random face')}</button></div>
+   <div class="ido"><h2>${L('Az avatárod', 'Your avatar')}</h2>${AVO().map(([k, n, o, col]) => `<div class="avr" role="radiogroup" aria-label="${n}"><b>${n}</b><div>${o.map((x, i) => `<button role="radio" aria-checked="${a[k] === i}" data-do="av" data-k="${k}" data-v="${i}" ${col ? `class="sw" style="--sw:${col[i]}" aria-label="${x}" title="${x}"` : ''}>${col ? '' : x}</button>`).join('')}</div></div>`).join('')}
+   <button class="btn main big" data-do="avok">${L('Kész, ez vagyok én', 'Done, this is me')}</button></div></div>`);
+}
+function setAv(a) { const f = document.activeElement, k = f && f.dataset.k, v = f && f.dataset.v; U.store.set('avatar', a); avatar(); if (k) { const b = $(`#avatar [data-k="${k}"][data-v="${v}"]`); if (b) b.focus({ preventScroll: true }); } }
+
 /* ---------- Kezdőképernyő ---------- */
 function home() {
   show('home'); const sv = U.store.get('save'), code = (params.get('szoba') || '').toUpperCase();
@@ -3499,6 +3567,7 @@ function home() {
   const name = U.store.get('name') || '';
   $('#start').innerHTML = `${langPick()}
     <label class="field"><span>${L('Hogy szólíthatunk?', 'What should we call you?')}</span><input id="nm" maxlength="16" autocomplete="nickname" value="${esc(name)}" placeholder="${L('A neved', 'Your name')}"></label>
+    <button class="btn avbtn" data-do="avatar">${V.svg(myAvatar(), '#BFE0E2')}<span>${L('Avatár', 'Avatar')}<small>${L('Alakítsd ki a saját arcodat', 'Create your own face')}</small></span></button>
     ${code ? `<button class="btn main" data-do="join">${L('Belépek a szobába', 'Join the room')} (${esc(code)})</button>` : ''}
     <button class="btn ${code ? '' : 'main'}" data-do="solo">${L('Egyedül játszom, gépi ellenfelekkel', 'Play alone against the computer')}</button>
     <button class="btn" data-do="host">${L('Online szobát nyitok', 'Open an online room')}</button>
@@ -3519,7 +3588,7 @@ const cb = {
   fatal: msg => { modal(`<h2>${L('Nem indul az online játék', 'Online play is not available')}</h2><p>${esc(I.msg(msg))}</p><button class="btn main" data-close>${L('Értem', 'Got it')}</button>`, '', () => leave()); },
 };
 function myName() { const v = (($('#nm') && $('#nm').value) || U.store.get('name') || '').trim().slice(0, 16); if (v) U.store.set('name', v); return v || L('Játékos', 'Player'); }
-function begin(o) { if (S) S.stop(); ui = {}; last = {}; S = new window.Session({ cb, name: myName(), ...o }); if (!S.doc) waiting(); }
+function begin(o) { if (S) S.stop(); ui = {}; last = {}; S = new window.Session({ cb, name: myName(), av: myAvatar(), ...o }); if (!S.doc) waiting(); }
 function waiting() { show('lobby'); set($('#lobby .icons'), topIcons()); set($('#lob'), `<div class="card wait"><div class="spinner"></div><h2>${L('Keresem a szobát', 'Looking for room')}: ${esc(S.code)}</h2><p>${ui.net === 0 || ui.net === undefined ? L('Kapcsolódás a hálózathoz…', 'Connecting to the network…') : L('Megvan a kapcsolat, várom a szoba gazdájának válaszát. Neki nyitva kell tartania a játékot.', 'Connected. Waiting for the host to answer. They need to keep the game open.')}</p><button class="btn" data-do="leave">${L('Vissza', 'Back')}</button></div>`); }
 function leave() { if (S) S.stop(); S = null; if (params.has('szoba')) { params.delete('szoba'); history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '')); } closeModal(); home(); }
 
@@ -3533,7 +3602,7 @@ function lobby() {
     const s = d.seats[c.id], mine = c.id === me; let act = '';
     if (mine && on) act = okd ? `<button class="btn s" data-do="unpick">${L('Mégis váltok', 'Change my mind')}</button>` : `<button class="btn s main" data-do="pick">${L('Ezt választom', 'Choose this one')}</button>`; else if (!s) act = me && !okd ? `<button class="btn s" data-do="seat" data-c="${c.id}">${L('Ide ülök', 'Sit here')}</button>` : ''; else if (s.bot && !host) act = me && !okd ? `<button class="btn s" data-do="seat" data-c="${c.id}">${L('Ide ülök', 'Sit here')}</button>` : '';
     const sel = host && !(s && s.pid) ? `<select data-bot="${c.id}" aria-label="${L(`${c.name} irányítója`, `Who controls ${c.name}`)}"><option value="" ${!s ? 'selected' : ''}>${L('Üres', 'Empty')}</option><option value="eros" ${s && s.bot === 'eros' ? 'selected' : ''}>${L('Gép: erős', 'Computer: strong')}</option><option value="konnyu" ${s && s.bot === 'konnyu' ? 'selected' : ''}>${L('Gép: könnyű', 'Computer: easy')}</option></select>` : '';
-    return `<li class="seat ${mine ? 'mine' : ''} ${s ? '' : 'empty'}" style="--pc:${U.COLORS[c.id]}"><i class="flag"></i><div><b>${c.name}</b><span class="who">${s ? esc(who({ ...s, c: c.id })) + (mine ? L(' (te)', ' (you)') : s.bot ? (s.bot === 'eros' ? L(' (gép, erős)', ' (computer, strong)') : L(' (gép, könnyű)', ' (computer, easy)')) : '') : L('Szabad ország', 'Free country')}</span>${on && s && s.pid ? `<span class="pick ${s.ok ? 'ok' : ''}">${A.icon(s.ok ? 'check' : 'dots')}${s.ok ? L('Választott', 'Chosen') : L('Még válogat', 'Still choosing')}</span>` : ''}<small>${L(`${LAND[c.land]()}, +10 MW ${SRC[c.bonus]()} minden körben.`, `${LAND[c.land]()}, +10 MW of ${SRC[c.bonus]()} every round.`)} ${c.perk} ${uniq(c)}</small></div><span class="acts">${act}${sel}</span></li>`;
+    return `<li class="seat ${mine ? 'mine' : ''} ${s ? '' : 'empty'}" style="--pc:${U.COLORS[c.id]}">${s ? V.svg(s.av, tint(U.COLORS[c.id])) : '<i class="flag"></i>'}<div><b>${c.name}</b><span class="who">${s ? esc(who({ ...s, c: c.id })) + (mine ? L(' (te)', ' (you)') : s.bot ? (s.bot === 'eros' ? L(' (gép, erős)', ' (computer, strong)') : L(' (gép, könnyű)', ' (computer, easy)')) : '') : L('Szabad ország', 'Free country')}</span>${on && s && s.pid ? `<span class="pick ${s.ok ? 'ok' : ''}">${A.icon(s.ok ? 'check' : 'dots')}${s.ok ? L('Választott', 'Chosen') : L('Még válogat', 'Still choosing')}</span>` : ''}<small>${L(`${LAND[c.land]()}, +10 MW ${SRC[c.bonus]()} minden körben.`, `${LAND[c.land]()}, +10 MW of ${SRC[c.bonus]()} every round.`)} ${c.perk} ${uniq(c)}</small></div><span class="acts">${act}${sel}</span></li>`;
   };
   set($('#lob'), `
   <div class="cols">
@@ -3596,7 +3665,7 @@ function board(g, p) {
 function strip(g, p) {
   const ok = q => g.prep ? q.bot || q.away || q.go : q.ready;
   const T = q => g.phase === 'end' ? q.final : E.total(q);
-  set($('#strip'), E.ranking(g).map(q => `<button class="chip ${p && q.i === p.i ? 'me' : ''}" data-do="country" data-c="${q.c}" style="--pc:${q.color}"><i class="flag"></i><span><b>${esc(who(q))}</b><small>${nf(T(q), 0)}${C}</small></span>${g.phase === 'end' ? '' : `<em class="${ok(q) ? 'ok' : ''}" title="${ok(q) ? L('Kész', 'Ready') : q.away ? L('Nincs kapcsolat, a gép helyettesíti', 'Disconnected, the computer is filling in') : L('Gondolkodik', 'Thinking')}">${A.icon(ok(q) ? 'check' : q.away ? 'off' : 'dots')}</em>`}</button>`).join(''));
+  set($('#strip'), E.ranking(g).map(q => `<button class="chip ${p && q.i === p.i ? 'me' : ''}" data-do="country" data-c="${q.c}" style="--pc:${q.color}">${V.svg(q.av, tint(q.color))}<span><b>${esc(who(q))}</b><small>${nf(T(q), 0)}${C}</small></span>${g.phase === 'end' ? '' : `<em class="${ok(q) ? 'ok' : ''}" title="${ok(q) ? L('Kész', 'Ready') : q.away ? L('Nincs kapcsolat, a gép helyettesíti', 'Disconnected, the computer is filling in') : L('Gondolkodik', 'Thinking')}">${A.icon(ok(q) ? 'check' : q.away ? 'off' : 'dots')}</em>`}</button>`).join(''));
 }
 function panel(g, p) {
   const el = $('#panel'); if (!p) { set(el, `<h2>${L('Folyik a játék', 'Game in progress')}</h2><p>${L('Ebben a szobában már minden ország foglalt vagy géppel játszik. A térképen követheted, mi történik.', 'Every country in this room is already taken or played by the computer. You can follow the action on the map.')}</p>`); set($('#cta'), ''); return; }
@@ -3721,7 +3790,7 @@ function pAuction(g, p, el) {
 function pEnd(g, p, el) {
   const R = E.ranking(g), w = R[0];
   const pos = R.findIndex(q => q.i === p.i) + 1, ord = pos + ({ 1: 'st', 2: 'nd', 3: 'rd' }[pos] || 'th');
-  set(el, `<h2 class="winner">${w.i === p.i ? L('Te nyertél!', 'You won!') : L(`${esc(w.name)} nyert`, `${esc(who(w))} won`)}</h2><p class="lead">${L(`${E.country(w.c).name} lett a kontinens leggazdagabb energiahatalma ${nf(w.final, 0)} tallérral.`, `${E.country(w.c).name} became the richest energy power on the continent with ${nf(w.final, 0)} thalers.`)}${w.i === p.i ? '' : L(` Te ${[1, 5].includes(pos) ? 'az' : 'a'} ${pos}. helyen végeztél ${nf(p.final, 0)} tallérral.`, ` You finished ${ord} with ${nf(p.final, 0)} thalers.`)}</p>
+  set(el, `<div class="wav">${V.svg(w.av, tint(w.color), 'big')}</div><h2 class="winner">${w.i === p.i ? L('Te nyertél!', 'You won!') : L(`${esc(w.name)} nyert`, `${esc(who(w))} won`)}</h2><p class="lead">${L(`${E.country(w.c).name} lett a kontinens leggazdagabb energiahatalma ${nf(w.final, 0)} tallérral.`, `${E.country(w.c).name} became the richest energy power on the continent with ${nf(w.final, 0)} thalers.`)}${w.i === p.i ? '' : L(` Te ${[1, 5].includes(pos) ? 'az' : 'a'} ${pos}. helyen végeztél ${nf(p.final, 0)} tallérral.`, ` You finished ${ord} with ${nf(p.final, 0)} thalers.`)}</p>
    <div class="tblw"><table class="tbl"><thead><tr><th></th><th>${L('Összesen', 'Total')}</th><th>${L('Pénz', 'Cash')}</th><th>${L('Erőművek', 'Plants')}</th><th>${L('Hitel', 'Loans')}</th><th>${L('Díjak', 'Awards')}</th></tr></thead><tbody>${R.map((q, k) => `<tr class="${q.i === p.i ? 'me' : ''}"><th style="--pc:${q.color}"><i class="flag"></i>${k + 1}. ${esc(who(q))}</th><td><b>${nf(q.final, 0)}</b></td><td>${nf(q.cash, 0)}</td><td>${nf(E.portfolio(q), 0)}</td><td>${q.loans ? '−' + q.loans * 100 : '0'}</td><td>${q.award}</td></tr>`).join('')}</tbody></table></div>
    <h3 class="sub">${L(`Díjak, egyenként ${g.awards[0].money} tallér`, `Awards, ${g.awards[0].money} thalers each`)}</h3><ul class="aw">${g.awards.map(a => `<li>${A.icon('trophy')}<span><b>${I.award(a).name}</b> ${a.to.length ? a.to.map(i => esc(who(g.pl[i]))).join(', ') : L('nem kapta meg senki', 'not awarded')}<small>${I.award(a).text}</small></span></li>`).join('')}</ul>
    <h3 class="sub">${L('Így alakult a vagyon', 'How wealth changed')}</h3>${chart(g, p)}`);
@@ -3771,7 +3840,7 @@ function countrySheet(id) {
   const g = G(), c = E.country(id), q = g && g.pl.find(x => x.c === id); snd.play('click');
   if (!q) return modal(`<h2>${c.name}</h2><p>${LAND[c.land]().replace(/^./, x => x.toUpperCase())}. ${L('Ebben a játékban senki sem irányítja.', 'No one controls it in this game.')}</p>${gifts(c)}<button class="btn main" data-close>${L('Bezárom', 'Close')}</button>`);
   const cnt = E.ORDER.map(t => [t, E.count(q, t)]).filter(x => x[1]);
-  modal(`<h2><i class="flag" style="--pc:${q.color}"></i>${c.name}</h2><p>${esc(who(q))}${q.bot ? `, ${L('gépi játékos', 'computer player')} (${E.STYLES[q.bot.style].name})` : ''}. ${c.perk}</p>${gifts(c, q)}
+  modal(`<div class="idh"><div class="idp" style="--pc:${q.color}">${V.svg(q.av, tint(q.color), 'big')}</div><div><h2>${esc(who(q))}</h2><p class="idn"><i class="flag" style="--pc:${q.color}"></i>${c.name}</p><p>${q.bot ? `${L('Gépi játékos', 'Computer player')}, ${E.STYLES[q.bot.style].name}. ` : q.away ? L('Most nincs itt, gép helyettesíti. ', 'Away right now, the computer is filling in. ') : ''}${c.perk}</p></div></div>${gifts(c, q)}
    <dl class="kv"><div><dt>${L('Vagyon', 'Wealth')}</dt><dd>${money(E.total(q))}</dd></div><div><dt>${L('Pénz', 'Cash')}</dt><dd>${money(q.cash)}</dd></div><div><dt>${L('Erőművek értéke', 'Value of plants')}</dt><dd>${money(E.portfolio(q))}</dd></div><div><dt>${L('Hitel', 'Loans')}</dt><dd>${money(q.loans * 100)}</dd></div><div><dt>${L('Igény', 'Demand')}</dt><dd>${q.demand} MW</dd></div>${E.battCap(q) ? `<div><dt>${L('Tárolt energia', 'Stored energy')}</dt><dd>${q.charge} / ${E.battCap(q)} MW</dd></div>` : ''}</dl>
    <ul class="plist">${cnt.map(([t, n]) => `<li>${A.sprite(t)}<span>${n} × ${E.TYPES[t].name.toLowerCase()}</span></li>`).join('') || `<li>${L('Még nincs erőműve.', 'No plants yet.')}</li>`}</ul>${q.proj.length ? `<ul class="plist">${q.proj.map(E.project).map(x => `<li>${badgeOf(x)}<span>${x.name}</span></li>`).join('')}</ul>` : ''}<button class="btn main" data-close>${L('Bezárom', 'Close')}</button>`);
 }
@@ -3815,7 +3884,7 @@ function setLang(l) {
   if (l === I.lang) return; const typed = $('#nm') && $('#nm').value, code = $('#code') && $('#code').value, rulesOpen = $('#modal').classList.contains('rulesbox'); I.set(l); statics();
   if (params.has('lang')) { params.delete('lang'); history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '')); }
   $('#home .stage')._d = 0; $('#board').innerHTML = A.mapSvg(); $('#bar')._h = null;
-  if (S) render(); else { home(); if (typed) $('#nm').value = typed; if (code) $('#code').value = code; }
+  if (S) render(); else if (screen === 'avatar') avatar(); else { home(); if (typed) $('#nm').value = typed; if (code) $('#code').value = code; }
   if (rulesOpen) rules();
 }
 function statics() { // a sablon állandó szövegei
@@ -3824,6 +3893,7 @@ function statics() { // a sablon állandó szövegei
 }
 const DO = {
   lang: b => setLang(b.dataset.l),
+  avatar: () => { myName(); ui.code = $('#code').value; avatar(); }, avok: () => { home(); if (ui.code) $('#code').value = ui.code; }, avrnd: () => setAv(V.random()), av: b => setAv({ ...myAvatar(), [b.dataset.k]: +b.dataset.v }),
   help: rules, sound: () => { snd.toggle('sound'); refreshIcons(); }, music: () => { snd.toggle('music'); refreshIcons(); },
   solo: () => begin({ mode: 'solo', host: true }), host: () => begin({ mode: 'online', host: true, code: U.newCode() }),
   join: () => { const code = ($('#code').value || params.get('szoba') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (code.length !== 6) return toast(L('A szobakód hat betűből és számból áll.', 'A room code is six letters and numbers.'), true); const prev = U.store.get('room.' + code); begin({ mode: 'online', code, prev }); U.store.set('room.' + code, S.pid); },

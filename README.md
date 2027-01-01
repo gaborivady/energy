@@ -29,6 +29,10 @@ A termelés lezárása után 15 másodperc felkészülés következik (döntési
 
 A kereskedés lezárása után egy összefoglaló mutatja folyamábrán és táblázatban, ki kinek, mennyi áramot, mennyiért adott el. 30 másodperc után magától bezárul, a Tovább gombbal hamarabb is. Ha a körben nem volt üzlet, kimarad.
 
+## Avatár
+
+A kezdőképernyő Avatár gombjával mindenki saját arcot állíthat össze: nem, bőrszín, hajszín, hajhossz, sapka, napszemüveg, ruhaszín. Az eszközön tárolódik, a többieknek csak a beállítások mennek át, kép nem. A gépi játékosok véletlen arcot kapnak. Rajzok: `src/avatar.js`.
+
 ## Nyelv
 
 - A nyelv a kezdőképernyőn választható, játék közben pedig a felső sávban (számítógépen) vagy a **?** gomb alatt a szabályoknál (telefonon is) váltható.

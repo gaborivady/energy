@@ -14,16 +14,17 @@ const rid = () => Math.random().toString(36).slice(2, 10) + Math.random().toStri
 const newCode = () => { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; const r = new Uint32Array(6); crypto.getRandomValues(r); return [...r].map(x => A[x % A.length]).join(''); };
 const COLORS = { sziklavar: '#7A4FBF', fenyves: '#1E9E6A', ronasag: '#F08A24', napfold: '#F2B705', szelfok: '#2C7BE5', kagylopart: '#E4412B' };
 const BOT_NAMES = { sziklavar: 'Gránit Gerda', fenyves: 'Toboz Tódor', ronasag: 'Puszta Pál', napfold: 'Napsugár Nóra', szelfok: 'Huzat Huba', kagylopart: 'Kagyló Kata' };
+const BOT_SEX = { sziklavar: 1, fenyves: 0, ronasag: 0, napfold: 1, szelfok: 0, kagylopart: 1 }; // az avatár a névhez illik
 const BOT_STYLE = { sziklavar: 'atom', fenyves: 'zold', ronasag: 'keresk', napfold: 'zold', szelfok: 'vegyes', kagylopart: 'vegyes' };
 
 class Session {
   constructor(o) { // {mode:'solo'|'online', code, name, host, doc}
     this.mode = o.mode; this.code = o.code || null; this.name = o.name; this.cb = o.cb;
     this.pid = o.pid || rid(); this.isHost = !!o.host; this.seen = {}; this.pending = []; this.seq = Date.now(); this.lastHost = Date.now(); this.jobs = {}; this.links = 0; this.stopped = false;
-    this.doc = o.doc || null; this.leftAt = Date.now(); this.wantName = o.name; this.prev = o.prev || null;
+    this.doc = o.doc || null; this.leftAt = Date.now(); this.wantName = o.name; this.av = window.Avatar.clean(o.av); this.prev = o.prev || null;
     if (this.isHost && !this.doc) {
       this.doc = { epoch: 1, v: 1, host: this.pid, mode: this.mode, code: this.code, rounds: 10, timer: 0, seats: {}, game: null, acks: {}, left: 0 };
-      const first = E.COUNTRIES[Math.floor(Math.random() * 6)].id; this.doc.seats[first] = { pid: this.pid, name: this.name };
+      const first = E.COUNTRIES[Math.floor(Math.random() * 6)].id; this.doc.seats[first] = { pid: this.pid, name: this.name, av: this.av };
       if (this.mode === 'solo') { for (const c of E.COUNTRIES) if (Object.keys(this.doc.seats).length < 5 && !this.doc.seats[c.id]) this.doc.seats[c.id] = { bot: Object.keys(this.doc.seats).length % 2 ? 'konnyu' : 'eros', name: BOT_NAMES[c.id] }; }
     }
     if (this.isHost && o.doc) { this.doc.epoch++; this.doc.host = this.pid; this.enterPhase(); }
@@ -46,7 +47,7 @@ class Session {
   leftMs() { return this.doc && this.doc.left ? Math.max(0, this.doc.left - (Date.now() - this.leftAt)) : null; }
 
   /* ---- üzenetek ---- */
-  hello() { if (!this.isHost) this.ch.send({ t: 'hello', pid: this.pid, name: this.wantName, prev: this.prev }); }
+  hello() { if (!this.isHost) this.ch.send({ t: 'hello', pid: this.pid, name: this.wantName, prev: this.prev, av: this.av }); }
   beat() {
     if (this.stopped || this.mode !== 'online') return;
     this.ch.send({ t: 'hb', pid: this.pid, h: this.isHost, e: this.doc ? this.doc.epoch : 0, v: this.doc ? this.doc.v : 0 });
@@ -87,12 +88,12 @@ class Session {
       if (d.game.pl.some(p => p.pid === m.pid)) return this.push();
       const free = p => p.pid && p.pid !== this.pid && Date.now() - (this.seen[p.pid] || 0) > 9000;
       const p = d.game.pl.find(p => m.prev && p.pid === m.prev && free(p)) || d.game.pl.find(p => p.name.toLowerCase() === name.toLowerCase() && free(p));
-      if (p) { p.pid = m.pid; p.away = false; for (const c in d.seats) if (c === p.c) d.seats[c].pid = m.pid; }
+      if (p) { p.pid = m.pid; p.away = false; p.av = window.Avatar.clean(m.av); for (const c in d.seats) if (c === p.c) d.seats[c].pid = m.pid; }
       return this.changed();
     }
     if (Object.values(d.seats).some(s => s.pid === m.pid)) return this.push();
     const c = E.COUNTRIES.find(c => !d.seats[c.id]) || E.COUNTRIES.find(c => d.seats[c.id].bot);
-    if (c) d.seats[c.id] = { pid: m.pid, name: this.unique(name) }; this.changed();
+    if (c) d.seats[c.id] = { pid: m.pid, name: this.unique(name), av: window.Avatar.clean(m.av) }; this.changed();
   }
   unique(n) { const used = Object.values(this.doc.seats).map(s => s.name); let k = 2, x = n; while (used.includes(x)) x = n + ' ' + k++; return x; }
 
@@ -105,23 +106,26 @@ class Session {
   handle(pid, a) {
     const d = this.doc, host = pid === this.pid;
     if (!d.game) {
-      if (a.a === 'seat') { const cur = Object.keys(d.seats).find(c => d.seats[c].pid === pid), t = d.seats[a.c]; if (!cur || !E.country(a.c) || a.c === cur) return null; if (t && t.pid) return 'Ez az ország már foglalt.'; const mine = d.seats[cur]; delete d.seats[cur]; if (t) d.seats[cur] = { bot: t.bot, name: BOT_NAMES[cur] }; d.seats[a.c] = mine; return null; }
+      if (a.a === 'pick') { const s = Object.values(d.seats).find(s => s.pid === pid); if (s) s.ok = a.on !== false; return null; }
+      if (a.a === 'seat') { const cur = Object.keys(d.seats).find(c => d.seats[c].pid === pid), t = d.seats[a.c]; if (!cur || !E.country(a.c) || a.c === cur || d.seats[cur].ok) return null; if (t && t.pid) return 'Ez az ország már foglalt.'; const mine = d.seats[cur]; delete d.seats[cur]; if (t) d.seats[cur] = { bot: t.bot, name: BOT_NAMES[cur] }; d.seats[a.c] = mine; return null; }
       if (!host) return null;
       if (a.a === 'cfg') { if (a.rounds) d.rounds = a.rounds; if (a.timer !== undefined) d.timer = a.timer; return null; }
-      if (a.a === 'bot') { const t = d.seats[a.c]; if (t && t.pid) return null; if (a.level) d.seats[a.c] = { bot: a.level, name: BOT_NAMES[a.c] }; else delete d.seats[a.c]; return null; }
+      if (a.a === 'bot') { const t = d.seats[a.c]; if (t && t.pid) return null; if (a.level) d.seats[a.c] = { bot: a.level, name: BOT_NAMES[a.c], av: t && t.av }; else delete d.seats[a.c]; return null; }
       if (a.a === 'start') {
+        this.faces();
         const list = E.COUNTRIES.filter(c => d.seats[c.id]); if (list.length < 2) return 'Legalább két ország kell a játékhoz.';
-        d.game = E.create({ rounds: d.rounds, players: list.map(c => { const s = d.seats[c.id]; return { pid: s.pid || null, name: s.name, c: c.id, color: COLORS[c.id], bot: s.bot ? { level: s.bot, style: BOT_STYLE[c.id] } : null }; }) });
+        d.game = E.create({ rounds: d.rounds, players: list.map(c => { const s = d.seats[c.id]; return { pid: s.pid || null, name: s.name, av: s.av, c: c.id, color: COLORS[c.id], bot: s.bot ? { level: s.bot, style: BOT_STYLE[c.id] } : null }; }) });
         this.enterPhase(); return null;
       }
       return null;
     }
-    if (a.a === 'again') { if (!host || d.game.phase !== 'end') return null; d.game = null; this.deadline = 0; return null; }
+    if (a.a === 'again') { if (!host || d.game.phase !== 'end') return null; d.game = null; this.deadline = 0; for (const c in d.seats) delete d.seats[c].ok; return null; }
     const p = d.game.pl.find(p => p.pid === pid); if (!p) return 'Ebben a játékban nincs országod.';
     return E.act(d.game, p.i, a);
   }
+  faces() { for (const c in this.doc.seats) { const s = this.doc.seats[c]; if (s.bot && !s.av) s.av = window.Avatar.random(BOT_SEX[c]); } } // a gépek véletlen arcot kapnak
   changed() { // csak a gazdánál fut
-    if (!this.isHost || this.stopped) return; this.doc.v++; this.leftAt = Date.now(); this.stamp();
+    if (!this.isHost || this.stopped) return; this.faces(); this.doc.v++; this.leftAt = Date.now(); this.stamp();
     clearTimeout(this.pt); this.pt = setTimeout(() => this.push(), 60);
     if (this.doc.game) store.set('save', { doc: this.doc, pid: this.pid, name: this.name, at: Date.now() });
     this.cb.state();
