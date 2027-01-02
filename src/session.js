@@ -21,7 +21,7 @@ class Session {
   constructor(o) { // {mode:'solo'|'online', code, name, host, doc}
     this.mode = o.mode; this.code = o.code || null; this.name = o.name; this.cb = o.cb;
     this.pid = o.pid || rid(); this.isHost = !!o.host; this.seen = {}; this.pending = []; this.seq = Date.now(); this.lastHost = Date.now(); this.jobs = {}; this.claims = {}; this.links = 0; this.stopped = false;
-    this.doc = o.doc || null; this.leftAt = Date.now(); this.wantName = o.name; this.av = window.Avatar.clean(o.av); this.prev = o.prev || null;
+    this.doc = o.doc || null; this.born = this.leftAt = Date.now(); this.wantName = o.name; this.av = window.Avatar.clean(o.av); this.prev = o.prev || null;
     if (this.isHost && !this.doc) {
       this.doc = { epoch: 1, v: 1, host: this.pid, mode: this.mode, code: this.code, map: 6, rounds: 10, timer: 0, seats: {}, game: null, acks: {}, left: 0 };
       const first = E.COUNTRIES[Math.floor(Math.random() * 6)].id; this.doc.seats[first] = { pid: this.pid, name: this.name, av: this.av };
@@ -54,7 +54,7 @@ class Session {
   beat() {
     if (this.stopped || this.mode !== 'online') return;
     this.ch.send({ t: 'hb', pid: this.pid, h: this.isHost, e: this.doc ? this.doc.epoch : 0, v: this.doc ? this.doc.v : 0 });
-    if (!this.isHost && !this.doc) this.hello();
+    if (!this.isHost && (!this.doc || (this.game && !this.me && this.game.phase !== 'end' && Date.now() - this.born < 60000))) this.hello(); // gyors újratöltés után a régi hely csak pár másodperc múlva szabadul fel
   }
   push() { if (this.mode !== 'online' || !this.isHost) return; this.stamp(); this.ch.send({ t: 'st', pid: this.pid, d: this.doc }); }
   onMsg(m) {
@@ -91,8 +91,8 @@ class Session {
       if (d.game.pl.some(p => p.pid === m.pid)) return this.push();
       const free = p => p.pid && p.pid !== this.pid && Date.now() - (this.seen[p.pid] || 0) > 9000;
       const p = d.game.pl.find(p => m.prev && p.pid === m.prev && free(p)) || d.game.pl.find(p => p.name.toLowerCase() === name.toLowerCase() && free(p));
-      if (p) { p.pid = m.pid; p.away = false; p.av = window.Avatar.clean(m.av); for (const c in d.seats) if (c === p.c) d.seats[c].pid = m.pid; }
-      return this.changed();
+      if (p) { p.pid = m.pid; p.away = false; p.av = window.Avatar.clean(m.av); for (const c in d.seats) if (c === p.c) d.seats[c].pid = m.pid; return this.changed(); }
+      return this.push();
     }
     if (Object.values(d.seats).some(s => s.pid === m.pid)) return this.push();
     const all = E.onMap(d.map), c = all.find(c => !d.seats[c.id]) || all.find(c => d.seats[c.id].bot);

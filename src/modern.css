@@ -1,0 +1,88 @@
+/* „Modern” megjelenés. A build.js minden szabály elé .mod-ot tesz; a klasszikus stíluslapra épül rá. */
+:root { --sea: #16263B; --deep: #0F1C2E; --ink: #15212F; --paper: #FFFFFF; --tint: #EFF3F7; --sel: #E7EEF6; --red: #C23A2E; --green: #187552; --sun: #F2B441; --edge: #C7D1DB; --soft: #556474; --line: 1px solid var(--edge); --disp: 'Instrument Sans', 'Segoe UI', sans-serif; --body: 'Instrument Sans', 'Segoe UI', sans-serif; }
+body::before { background: linear-gradient(165deg, #1B3049, #132238 65%); }
+body::after { background: linear-gradient(165deg, #18324A, #15303B 65%); }
+h1, h2, h3 { font-weight: 600; letter-spacing: -.012em; line-height: 1.18; }
+h2 { font-size: 1.5rem; } h3 { font-size: 1.05rem; }
+:focus-visible { outline: 2px solid #2D74C9; outline-offset: 2px; box-shadow: none; }
+.coin circle { fill: none; stroke: currentColor; } .coin path { fill: currentColor; } .coin { opacity: .62; }
+.flag, .tbl .flag, .ob .flag, .dl .flag { width: 11px; height: 11px; border: 0; clip-path: none; border-radius: 3px; vertical-align: -1px; }
+
+/* Gombok, mezők, kártyák */
+.btn { border-radius: 7px; box-shadow: none; font-weight: 600; border-color: #AEBBC8; transition: background .15s, border-color .15s; }
+.btn:hover:not(:disabled) { border-color: var(--ink); } .btn:active:not(:disabled) { transform: none; background: var(--sel); box-shadow: none; }
+.btn.main { background: var(--ink); border-color: var(--ink); color: #fff; } .btn.main:hover:not(:disabled) { background: #2B4058; } .btn.main:active:not(:disabled) { background: #000; }
+.btn.s { box-shadow: none; } .btn.big { font-size: 1.08rem; } .btn:disabled, .btn.main:disabled { background: #E3E9EF; color: #66737F; border-color: #D3DBE3; }
+.cta .btn.main, #cta .btn.main { background: var(--sun); border-color: var(--sun); color: #1D1503; } .cta .btn.main:hover:not(:disabled), #cta .btn.main:hover:not(:disabled) { background: #FFC75C; } .cta .btn.main:disabled { background: #33465C; border-color: #33465C; color: #A9B8C7; }
+.cta .btn:not(.main), #cta .btn:not(.main) { background: transparent; color: #fff; border-color: #6F849A; } .cta .btn:not(.main):hover, #cta .btn:not(.main):hover { border-color: #fff; }
+.ib { border-radius: 7px; } .langs { border-radius: 7px; border-color: #AEBBC8; } .langs button + button { border-left-color: #AEBBC8; }
+.sets { font-size: .95rem; }
+input:not([type=range]), select { border-radius: 7px; border-color: #AEBBC8; } .card { border: 0; border-radius: 10px; box-shadow: none; }
+.join, .loan, .ledger { border-color: var(--edge); border-style: solid; border-width: 0; } .join, .loan { border-top-width: 1px; } .ledger { border-bottom-width: 1px; } .compose + .ledger { border: 0; }
+input[type=range]::-webkit-slider-runnable-track { height: 6px; border: 0; } input[type=range]::-moz-range-track { height: 6px; border: 0; }
+input[type=range]::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -9px; background: #fff; border: 2px solid var(--ink); } input[type=range]::-moz-range-thumb { width: 20px; height: 20px; background: #fff; border: 2px solid var(--ink); }
+.stp { border-radius: 7px; border-color: #AEBBC8; } .stp:active { background: var(--sel); }
+
+/* Kezdőképernyő, váróterem */
+#home h1 { color: #fff; font-weight: 600; font-stretch: 86%; letter-spacing: -.035em; -webkit-text-stroke: 0; text-shadow: none; } .lt { transition: color .25s; } .lt.w { color: var(--sun); }
+#home .tagline { color: #C5D3E1; }
+.opt { border-radius: 7px; border-color: #AEBBC8; } .opt[aria-checked=true] { background: var(--sel); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); } .opt b { font-weight: 600; } .opt small, .opt span { color: var(--soft); }
+.seat { border-radius: 7px; } .seat b { font-weight: 600; font-size: 1.08rem; } .seat.mine { background: var(--sel); border-color: var(--ink); } .seat small { color: var(--soft); } .code { font-weight: 600; } .qr { border: 0; padding: 0; }
+.cta { background: var(--deep); }
+
+/* Fejléc és mutatók */
+#bar { border-bottom: 1px solid #2C415A; } .brand { color: #fff; font-weight: 600; font-size: 1.28rem; letter-spacing: -.02em; } .rnd b { font-weight: 600; font-size: 1.28rem; }
+.steps { gap: 20px; } .steps li { padding: 15px 0 12px; border-radius: 0; color: #93A7BB; border-bottom: 3px solid transparent; margin: -6px 0 -7px; } .steps .on { background: none; color: #fff; border-color: var(--sun); } .steps .done { text-decoration: none; color: #C5D3E1; }
+#mine small { color: #A9BBCD; } #mine b { font-weight: 600; font-stretch: 88%; font-variant-numeric: tabular-nums; } #mine .neg { color: #FF9D8F; }
+.akku i { border: 0; height: 5px; background: #33485F; } .akku u { background: #6FD3A4; }
+#clock:not(:empty) { font-weight: 600; } #cta { border-top: 1px solid #2C415A; }
+#side { border-left: 0; }
+.chip { background: #1E324A; color: #fff; border: 0; border-radius: 7px; } .chip small { color: #B7C7D7; } .chip em { color: #8399AF; } .chip em.ok { color: #6FD3A4; } .chip.me { background: #2D4562; box-shadow: inset 0 0 0 1.5px var(--sun); } .chip b { font-weight: 600; } .chip:hover { background: #2D4562; }
+
+/* Avatár: körvonal nélkül, nyugodtabb portré */
+.av { border: 0; border-radius: 6px; } .av path[fill]:not([fill=none]), .av ellipse { stroke: rgba(8, 18, 28, .34) !important; stroke-width: 1.5 !important; } .av .eye *, .av circle, .av rect, .av path[opacity] { stroke: none !important; } .av path[fill=none] { stroke-width: 2.2; } .av circle[opacity] { opacity: .09; }
+.idp, .wav { border: 0; border-radius: 10px; box-shadow: none; } .avr button { border-radius: 7px; border-color: #AEBBC8; } .avr .sw { border-radius: 50%; }
+
+/* Panel */
+.evnote, .choice, .deal, #hold.on, #prep { background: #FDF5E4; border: 0; border-radius: 7px; } .choice button { border-radius: 7px; border-color: #AEBBC8; } #prep b { font-weight: 600; font-stretch: 85%; }
+.outlook, .compose, .lot { border-radius: 7px; } .pc { border-radius: 7px; border-left: 1px solid var(--edge); } .pc .own, .ctl p, .aw small, .ledger dt small { color: var(--soft); } .pc h3 em { border-radius: 4px; }
+.pc .spr { width: 52px; height: 52px; justify-self: center; } .auto .spr { width: 44px; height: 44px; margin: -2px; } .dot { border: 0; background: #8DB35E; } .auto .locked .dot { border: 1px dashed #93A3B3; }
+.gauge { background: none; padding: 34px 0 4px; border-radius: 0; } .gbar { height: 26px; border: 0; background: #E3E9EF; border-radius: 4px; } .gbar i { border-right: 2px solid #fff; } .gbar i:first-child { border-radius: 4px 0 0 4px; } .gbar u { width: 2px; margin-left: -1px; background: var(--ink); } .gbar u span { color: var(--ink); font-weight: 600; } .leg i { width: 11px; height: 11px; border: 0; border-radius: 3px; } .gsum strong, .ctl h3 b, .ledger h2 b, .posline b { font-weight: 600; font-stretch: 88%; font-variant-numeric: tabular-nums; }
+.darknote { background: var(--deep); border-left: 0; border-radius: 7px; box-shadow: inset 4px 0 0 var(--red); }
+.band, .sank, .exch { border: 1px solid var(--edge); border-radius: 7px; } .exch { background: #F3F1FA; } .exch.nil { background: #F4F6F8; } .exb b { font-weight: 600; }
+.bline { height: 6px; border: 0; background: #D5DDE5; } .bline u { width: 1px; margin-left: 0; background: #7C8A98; } .bline i { border: 2px solid #fff; width: 15px; height: 15px; margin: -7.5px; } .bline em { top: -7px; width: 4px; height: 20px; margin-left: -2px; border: 0; outline: 0; border-radius: 2px; background: var(--ink); } .bline em b, .band h3 b { background: var(--ink); color: #fff; border: 0; border-radius: 5px; font-weight: 600; } .bm { color: var(--soft); width: auto; white-space: nowrap; font-stretch: 84%; } .bwrap { margin-top: 10px; } .bm b { color: var(--ink); }
+.ob, .offers li, .res li, .mini, .book .none { border: 1px solid var(--edge); border-radius: 7px; } .ob.can { border-color: #8D9CAB; } .ob.can:hover { border-color: var(--ink); } .ob.sel { background: var(--sel); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); } .ob > b { font-weight: 600; } .ob em { border-radius: 4px; } .book .none { border-style: dashed; color: var(--soft); }
+.res .me, .tbl .me, .dl tr.hi { background: var(--sel); border-color: var(--edge); } .res .won { background: #FDF5E4; border-color: var(--sun); } #hold i { border: 0; height: 5px; background: #E8DCC0; } #hold u { background: var(--ink); }
+.gift { background: #EAF4EE; border: 0; border-radius: 7px; } .gift.off { background: #F1F4F7; } .emo button { background: var(--tint); border-radius: 7px; }
+.tbl th, .tbl td { border-bottom: 1px solid #DDE4EB; } .tbl thead th { color: var(--soft); } .winner { font-weight: 600; }
+.sank rect { stroke: none; } .ln { stroke: #fff; opacity: .9; } .rb { opacity: .6; }
+.chart path[stroke-opacity] { stroke-opacity: .2; }
+.bdg { border: 0; border-radius: 9px; } .bdg svg { width: 26px; height: 26px; } .proj .bdg svg { width: 42px; height: 42px; }
+
+/* Ablakok, eseménykártya */
+#modal { background: rgba(9, 17, 28, .74); } .sheet { border: 0; border-radius: 12px; box-shadow: 0 24px 60px rgba(4, 10, 18, .45); animation-duration: .18s; }
+.flip { perspective: none; justify-self: stretch; } .evcard { width: auto; height: auto; grid-template-columns: 56px minmax(0, 1fr); justify-items: start; align-items: center; gap: 16px; padding: 18px 20px; border: 0; outline: 0; border-radius: 8px; animation: rise .25s ease-out; } .evcard svg { width: 56px; height: 56px; } .evcard h2 { font-size: 1.4rem; text-align: left; -webkit-text-stroke: 0; } .rays { display: none; }
+.news h2, .evtext { text-align: left; } .mini > b { font-weight: 600; font-stretch: 88%; } .mini em { color: var(--soft); }
+#toast { border-radius: 7px; border: 1px solid #40566F; background: #1B2E47; } #toast.bad { background: var(--red); border-color: var(--red); } #net { border-radius: 7px; }
+
+/* Térkép */
+.map text { font-weight: 600; } .name, .name.dk { fill: #fff; stroke: #101C2C; stroke-width: 5; font-size: 26px; letter-spacing: -.01em; } .nb { display: block; }
+.pos { font-stretch: 88%; fill: #fff; stroke: #101C2C; stroke-width: 7; font-size: 31px; } .pos.plus { fill: #7FE3B1; } .pos.neg { fill: #FF9D8F; } .cnt { fill: var(--ink); font-size: 18px; } .lbl { font-size: 20px; fill: #C5D3E1; }
+.gain { stroke: #101C2C; stroke-width: 8; fill: #7FE3B1; } .gain.neg { fill: #FF9D8F; }
+.tile:hover .land, .tile:focus-visible .land { filter: brightness(1.14); } .tile.mine .land { filter: brightness(1.2); } .tile:focus-visible .rim { stroke: var(--sun); stroke-width: 5; } .tile.void { filter: none; opacity: .5; } .live.void { opacity: 1; } .live.void .lights { opacity: 0; }
+.lights { opacity: .06; transition: opacity .9s; } .lit .lights { opacity: 1; } .dim .lights { opacity: .42; animation: brown 2.2s steps(3) infinite; }
+.night { fill: #070E18; opacity: .6; }
+.own .o1 { stroke: var(--sun); stroke-width: 18; opacity: .22; animation: halo 2.4s ease-in-out infinite alternate; } .own .o2 { stroke: var(--sun); stroke-width: 5.5; } .own .o3 { stroke: #fff !important; stroke-width: 5.5; stroke-dasharray: 1 24; }
+.amp { animation: amp 5s linear infinite; } .arc { stroke-width: 3; opacity: .8; } .fxlayer path:not(.arc) { stroke: none; fill: #FFF4DA; } .rotor { transform-origin: 12px 9px; } .spr .rotor { animation-duration: 6s; }
+@keyframes brown { 50% { opacity: .2; } } @keyframes halo { to { opacity: .42; } } @keyframes amp { to { stroke-dashoffset: -192; } }
+
+@media (min-width: 900px) { #home { grid-template-columns: minmax(0, 1fr) 392px; } }
+@media (max-width: 899px) {
+  h2 { font-size: 1.38rem; } #home h1 { font-size: 17.5vw; } .steps li { padding: 10px 0 8px; } .name, .name.dk { font-size: 34px; stroke-width: 7; } .pos { font-size: 37px; stroke-width: 9; } .cnt { font-size: 24px; } .lbl { font-size: 27px; } .nb { height: 7px; }
+  #side { border-top: 0; } .idc { border-bottom: 1px solid var(--edge); border-radius: 10px 10px 0 0; } .rnd b { font-size: 1.2rem; } #mine b { font-size: 1.18rem; } #mine:has(.akku) b { font-size: 1.05rem; }
+  .evcard { grid-template-columns: 44px minmax(0, 1fr); padding: 14px 16px; } .evcard svg { width: 44px; height: 44px; } .evcard h2 { font-size: 1.25rem; } .mini > b { font-size: 1.3rem; }
+}
+@media (max-width: 420px) { .pc { border-left-width: 1px; } .pc .spr { width: 46px; height: 46px; } #cta .btn.big { font-size: 1.02rem; } .sets { gap: 8px; font-size: .88rem; grid-template-columns: 1fr 1.15fr; } .langs button { padding: 0 3px; } }
+@media (prefers-reduced-motion: reduce) { .amp, .own .o1, .dim .lights { animation: none; } }
+
+:lang(en) #home h1 { letter-spacing: -.04em; }

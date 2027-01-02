@@ -33,6 +33,10 @@ A kereskedés lezárása után egy összefoglaló mutatja folyamábrán és táb
 
 A váróteremben a szoba gazdája választ. A kilencországos térképen három új ország is van: Jégorom (hegyvidék, a vízerőmű 5%-kal olcsóbb), Kalászföld (síkság, a biomassza-erőmű 15%-kal olcsóbb) és Ködrév (tengerpart, az olajerőmű 15%-kal olcsóbb). Az üres országok kimaradnak a játékból, vagy egy gombbal gépi játékosok ülnek a helyükre. Egyensúlypróba: `node tools/szimulacio.js 1000 9`.
 
+## Megjelenés: klasszikus vagy modern
+
+A nyelv mellett a megjelenés is váltható: a kezdőképernyőn, a szabályok ablakában, asztali gépen pedig a fejléc félig teli kör ikonjával is. A böngésző megjegyzi, és online mindenki a saját választását látja. Linkben is megadható: `?design=modern` vagy `?design=klasszikus`. A modern nézet rajzai a `src/modern.js`, a stílusai a `src/modern.css` fájlban vannak; ez utóbbi elé a build teszi oda a `.mod` előtagot.
+
 ## Avatár
 
 A kezdőképernyő Avatár gombjával mindenki saját arcot állíthat össze: nem, bőrszín, hajszín, hajhossz, sapka, napszemüveg, ruhaszín. Az eszközön tárolódik, a többieknek csak a beállítások mennek át, kép nem. A gépi játékosok véletlen arcot kapnak. Rajzok: `src/avatar.js`.
@@ -56,18 +60,18 @@ Egy kör: **hírek** (igény, időjárás, üzemanyagárak, esemény vagy dönt�
 
 | Erőmű | MW | Ár | Üzemanyag/MW | Állítható körönként | Legfeljebb | Értékvesztés/kör |
 |---|---|---|---|---|---|---|
-| Atom | 20–100 | 450 | 0,15–0,25 | ±10 | 3 | 1% |
-| Gáz | 10–50 | 120 | 0,20–0,40 | ±25 | 4 | 3% |
-| Szén | 10–60 | 100 | 0,25–0,45 | ±15 | 3 | 5% |
-| Víz | 0–30, átlag 21 | 80 | – | – | 3 | 1% |
-| Szél | 0–20, átlag 12 | 50 | – | – | 5 | 3% |
-| Nap | 0–10, átlag 6 | 20 | – | – | 8 | 3% |
+| Atom | 20–100 | 350 | 0,15–0,25 | ±20 | 3 | 1% |
+| Gáz | 10–50 | 100 | 0,18–0,36 | ±25 | 4 | 3% |
+| Szén | 10–60 | 82 | 0,22–0,40 | ±15 | 3 | 5% |
+| Víz | 0–30, átlag 21 | 92 | – | – | 3 | 1% |
+| Szél | 0–20, átlag 12 | 45 | – | – | 5 | 2% |
+| Nap | 0–10, átlag 6 | 20 | – | – | 8 | 2% |
 | Akkumulátor | 20 tárolás | 40 | – | – | 4 | 4% |
 | **Geotermikus** (csak hegyvidék) | mindig 15 | 70 | – | – | 3 | 3% |
 | **Biomassza** (csak síkság) | 10–30 | 80 | 0,15–0,25 | ±10 | 3 | 3% |
 | **Olaj** (csak tengerpart) | 0–40 | 45 | 0,30–0,50 | ±40 | 3 | 3% |
 
-- Az azonos típusú erőművek egyre drágábbak (atom +5%, gáz és szén +8%, nap és akkumulátor +15%, szél +20%, víz +35%, geotermikus +35%, biomassza +30%, olaj +5% darabonként).
+- Az azonos típusú erőművek egyre drágábbak (atom +5%, gáz és szén +8%, nap +12%, akkumulátor +15%, szél +20%, víz +35%, geotermikus +35%, biomassza +30%, olaj +5% darabonként).
 - Az ország adottsága (+10 MW víz-, nap- vagy szélenergia körönként) csak akkor jár, ha működik legalább egy hozzá illő erőmű.
 - Új erőmű értéke az alapár 70%-a, utána körönként csökken, de 30% alá nem megy.
 - Külföld 1,00 tallérért ad és 0,20 tallérért vesz áramot, de egy országnak körönként legfeljebb 10 MW-ot ad.
@@ -92,11 +96,11 @@ Egy kör: **hírek** (igény, időjárás, üzemanyagárak, esemény vagy dönt�
 
 - `src/engine.js`: szabályok, számok, események, gépi játékosok. **Az értékeket itt lehet átírni.**
 - `src/i18n.js`: az országok, erőművek és események angol szövegei. A felület szövegei a `src/ui.js`-ben állnak `L('magyar', 'English')` párokban.
-- `src/session.js`, `src/net.js`: online játék. `src/ui.js`, `src/art.js`, `src/audio.js`, `src/style.css`: felület, rajzok, hangok.
+- `src/session.js`, `src/net.js`: online játék. `src/ui.js`, `src/art.js`, `src/audio.js`, `src/style.css`, `src/modern.js`, `src/modern.css`: felület, rajzok, hangok.
 - `node tools/build.js` újra összerakja az `index.html`-t. Csak Node kell hozzá, külső csomag nem.
 - `node tools/szimulacio.js 1500` gépi játékosokat játszat egymás ellen, és kiírja a stratégiák és országok győzelmi arányát. Szabálymódosítás után érdemes lefuttatni.
 
 ## Felhasznált munkák
 
 - QR-kód: [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), Kazuhiko Arase, MIT licenc.
-- Betűtípusok: Sansita és Signika, SIL Open Font License 1.1 (`src/fonts`).
+- Betűtípusok: Sansita, Signika és Instrument Sans, SIL Open Font License 1.1 (`src/fonts`).

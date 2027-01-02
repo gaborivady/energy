@@ -60,6 +60,7 @@ const COIN = '<svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle c
 const UI = {
   sound: '<path d="M4 9 H8 L13 5 V19 L8 15 H4Z"/><path d="M16 9 A4 4 0 0 1 16 15 M18.500 6.500 A8 8 0 0 1 18.500 17.500"/>', mute: '<path d="M4 9 H8 L13 5 V19 L8 15 H4Z"/><path d="M16 9.500 L21 14.500 M21 9.500 L16 14.500"/>',
   music: '<path d="M9 18 V6 L19 4 V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/>', nomusic: '<path d="M9 18 V6 L19 4 V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/><path d="M3 3 L21 21"/>',
+  look: '<circle cx="12" cy="12" r="8.500"/><path d="M12 3.500 A8.500 8.500 0 0 1 12 20.500Z" fill="currentColor"/>',
   help: '<path d="M9 9 A3 3 0 1 1 12 12.500 V14.500"/><path d="M12 18 V18.200"/><circle cx="12" cy="12" r="9.500"/>', exit: '<path d="M10 4 H5 V20 H10 M14 8 L18.500 12 L14 16 M18 12 H9"/>',
   check: '<path d="M5 12.500 L10 17.500 L19 7"/>', dots: '<path d="M6 12 V12.100 M12 12 V12.100 M18 12 V12.100"/>', off: '<path d="M4 8 A12 12 0 0 1 20 8 M7.500 12 A7 7 0 0 1 16.500 12 M12 17 V17.100 M4 4 L20 20"/>',
   w_sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3 V5 M12 19 V21 M3 12 H5 M19 12 H21 M5.600 5.600 L7 7 M17 17 L18.400 18.400 M5.600 18.400 L7 17 M17 7 L18.400 5.600"/>', w_wind: '<path d="M3 9 H14 A3 3 0 1 0 11 6 M3 13 H18 A3 3 0 1 1 15 16 M3 17 H9"/>', w_hydro: '<path d="M12 3 Q18.500 11 18.500 15 A6.500 6 0 0 1 5.500 15 Q5.500 11 12 3Z"/>',
@@ -139,5 +140,5 @@ function skySvg(id, w) {
 }
 /* Nagyberuházások jelvényei a város mellett */
 const medals = (id, list) => { const [x, y] = T0(id); return list.map((pid, i) => { const [bg, g] = IC[window.Engine.project(pid).icon]; return `<g class="medal" transform="translate(${x - 40} ${y + 24 - i * 38})"><circle r="19" fill="${bg}" stroke="${INK}" stroke-width="3"/><g transform="translate(-12 -12) scale(.24)">${g}</g></g>`; }).join(''); };
-window.Art = { medals, INK, TC, SPR, sprite, eventArt, COIN, icon, mapSvg, plantsSvg, skySvg, TILES, cityPos, FOREIGN, wire, SPOTS, LANDC, shape };
+window.Art = { medals, INK, TC, SPR, sprite, eventArt, COIN, icon, mapSvg, plantsSvg, skySvg, TILES, cityPos, FOREIGN, wire, LINES, SPOTS, LANDC, shape, spark: 'M3 -16 L-10 3 H-1 L-5 17 L10 -3 H1Z' };
 })();

@@ -10,7 +10,7 @@ const EN = {
   types: { atom: 'Nuclear plant', gas: 'Gas plant', coal: 'Coal plant', sun: 'Solar farm', wind: 'Wind farm', hydro: 'Hydro plant', batt: 'Battery', therm: 'Geothermal plant', bio: 'Biomass plant', oil: 'Oil plant' },
   countries: {
     sziklavar: ['Stonekeep', 'Nuclear plants cost 6% less here.'], fenyves: ['Pinewood', 'Batteries cost 30% less here.'],
-    ronasag: ['Meadowland', 'Gas plants cost 10% less here.'], napfold: ['Sunfloria', 'Solar farms cost 15% less here.'],
+    ronasag: ['Meadowland', 'Gas plants cost 10% less here.'], napfold: ['Sunfloria', 'Solar farms cost 10% less here.'],
     szelfok: ['Cape Gale', 'Wind farms cost 10% less here.'], kagylopart: ['Shellshore', 'Coal plants cost 10% less here.'],
     jegorom: ['Frostpeak', 'Hydro plants cost 5% less here.'], kalaszfold: ['Barleyfield', 'Biomass plants cost 15% less here.'], kodrev: ['Mistport', 'Oil plants cost 15% less here.'],
   },

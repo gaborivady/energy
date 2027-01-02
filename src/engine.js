@@ -4,16 +4,16 @@
 
 /* ---------- Beállítható értékek ---------- */
 const TYPES = {
-  atom:  { name: 'Atomerőmű',    min: 20, max: 100, start: 80, ramp: 10, cost: 450, fuel: [0.15, 0.25], esc: 0.05, limit: 3, dep: 0.010, thermal: true },
-  gas:   { name: 'Gázerőmű',     min: 10, max: 50,  start: 40, ramp: 25, cost: 120, fuel: [0.20, 0.40], esc: 0.08, limit: 4, dep: 0.030, thermal: true },
-  coal:  { name: 'Szénerőmű',    min: 10, max: 60,  start: 48, ramp: 15, cost: 100, fuel: [0.25, 0.45], esc: 0.08, limit: 3, dep: 0.05, thermal: true },
+  atom:  { name: 'Atomerőmű',    min: 20, max: 100, start: 80, ramp: 20, cost: 350, fuel: [0.15, 0.25], esc: 0.05, limit: 3, dep: 0.010, thermal: true },
+  gas:   { name: 'Gázerőmű',     min: 10, max: 50,  start: 40, ramp: 25, cost: 100, fuel: [0.18, 0.36], esc: 0.08, limit: 4, dep: 0.030, thermal: true },
+  coal:  { name: 'Szénerőmű',    min: 10, max: 60,  start: 48, ramp: 15, cost: 82,  fuel: [0.22, 0.40], esc: 0.08, limit: 3, dep: 0.05, thermal: true },
   // tájegységhez kötött erőművek: csak az ilyen földrajzú országok építhetik
   therm: { name: 'Geotermikus erőmű', land: 'mountain', min: 15, max: 15, avg: 1, cost: 70, esc: 0.35, limit: 3, dep: 0.03 },
   bio:   { name: 'Biomassza-erőmű', land: 'plain', min: 10, max: 30, start: 25, ramp: 10, cost: 80, fuel: [0.15, 0.25], esc: 0.30, limit: 3, dep: 0.03, thermal: true, green: true },
   oil:   { name: 'Olajerőmű', land: 'coast', min: 0, max: 40, start: 20, ramp: 40, cost: 45, fuel: [0.30, 0.50], esc: 0.05, limit: 3, dep: 0.03, thermal: true },
-  sun:   { name: 'Naperőmű',     min: 2,  max: 10,  avg: 0.55, cost: 20,  esc: 0.15, limit: 8, dep: 0.030 },
-  wind:  { name: 'Szélerőmű',    min: 2,  max: 20,  avg: 0.60, cost: 50,  esc: 0.20, limit: 5,  dep: 0.030 },
-  hydro: { name: 'Vízerőmű',     min: 5,  max: 30,  avg: 0.70, cost: 80,  esc: 0.35, limit: 3,  dep: 0.010 },
+  sun:   { name: 'Naperőmű',     min: 2,  max: 10,  avg: 0.55, cost: 20,  esc: 0.12, limit: 8, dep: 0.020 },
+  wind:  { name: 'Szélerőmű',    min: 2,  max: 20,  avg: 0.60, cost: 45,  esc: 0.20, limit: 5,  dep: 0.020 },
+  hydro: { name: 'Vízerőmű',     min: 5,  max: 30,  avg: 0.70, cost: 92,  esc: 0.35, limit: 3,  dep: 0.010 },
   batt:  { name: 'Akkumulátor',  min: 0,  max: 20,  cost: 40,  esc: 0.15, limit: 4,  dep: 0.040 },
 };
 const ORDER = ['therm', 'bio', 'oil', 'atom', 'gas', 'coal', 'hydro', 'wind', 'sun', 'batt'];
@@ -24,7 +24,7 @@ const COUNTRIES = [
   { id: 'sziklavar', name: 'Sziklavár',     land: 'mountain', bonus: 'hydro', disc: { atom: 0.94 }, perk: 'Az atomerőmű itt 6%-kal olcsóbb.' },
   { id: 'fenyves',   name: 'Fenyvesföld',   land: 'mountain', bonus: 'hydro', disc: { batt: 0.7 },  perk: 'Az akkumulátor itt 30%-kal olcsóbb.' },
   { id: 'ronasag',   name: 'Rónaság',       land: 'plain',    bonus: 'sun',   disc: { gas: 0.9 },   perk: 'A gázerőmű itt 10%-kal olcsóbb.' },
-  { id: 'napfold',   name: 'Napraforgónia', land: 'plain',    bonus: 'sun',   disc: { sun: 0.85 },  perk: 'A naperőmű itt 15%-kal olcsóbb.' },
+  { id: 'napfold',   name: 'Napraforgónia', land: 'plain',    bonus: 'sun',   disc: { sun: 0.9 },   perk: 'A naperőmű itt 10%-kal olcsóbb.' },
   { id: 'szelfok',   name: 'Szélfok',       land: 'coast',    bonus: 'wind',  disc: { wind: 0.9 },  perk: 'A szélerőmű itt 10%-kal olcsóbb.' },
   { id: 'kagylopart',name: 'Kagylópart',    land: 'coast',    bonus: 'wind',  disc: { coal: 0.9 },  perk: 'A szénerőmű itt 10%-kal olcsóbb.' },
   // a kilencországos térkép harmadik sora
@@ -120,7 +120,7 @@ function create({ players, rounds, seed, timer, map }) {
   const s = {
     v: 4, map: map === 9 ? 9 : 6, rng: (seed || Math.floor(Math.random() * 2 ** 31)) | 0, rounds, timer: timer || 0,
     phase: 'setup', round: 0, event: null, seen: [], eventDeck: [], eventTarget: null,
-    base: { atom: 0.2, gas: 0.3, coal: 0.35, bio: 0.2, oil: 0.4 }, fuel: { atom: 0.2, gas: 0.3, coal: 0.35, bio: 0.2, oil: 0.4 },
+    base: { atom: 0.2, gas: 0.27, coal: 0.31, bio: 0.2, oil: 0.4 }, fuel: { atom: 0.2, gas: 0.27, coal: 0.31, bio: 0.2, oil: 0.4 },
     imp: RULES.importPrice, exp: RULES.exportPrice,
     offers: [], oid: 1, xid: 1, tick: 0, trades: [], pl: [], nxt: null, awards: null, dDeck: [], lots: [], lot: null, sale: null, reveal: null,
   };
